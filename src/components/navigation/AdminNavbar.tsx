@@ -6,17 +6,9 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Users,
-  Palette,
   Package,
-  ShoppingCart,
-  CreditCard,
   FileText,
   MessageSquare,
-  Star,
-  Truck,
-  AlertTriangle,
-  HeadphonesIcon,
-  Settings,
   LogOut,
   Menu,
   X,
@@ -24,13 +16,6 @@ import {
   ChevronDown,
   Home,
   Shield,
-  ChartLine,
-  Building2,
-  Ticket,
-  Blocks,
-  Activity,
-  PieChart,
-  Briefcase,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -83,17 +68,7 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
   {
     title: "Catalog",
     items: [
-      { href: "/admin/portfolios", label: "Portfolios", icon: Palette },
       { href: "/admin/products", label: "Products", icon: Package },
-      {
-        href: "/admin/gigs",
-        label: "Gigs",
-        icon: Briefcase,
-        children: [
-          { href: "/admin/gigs", label: "All Gigs" },
-          { href: "/admin/categories?tab=GIG", label: "Gig Categories" },
-        ],
-      },
       {
         href: "/admin/categories",
         label: "Categories",
@@ -101,67 +76,16 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
         children: [
           { href: "/admin/categories?tab=PRODUCT", label: "Product Categories" },
           { href: "/admin/categories?tab=ARTISAN", label: "Artisan Categories" },
-          { href: "/admin/categories?tab=GIG", label: "Gig Categories" },
         ],
       },
     ],
   },
   {
-    title: "Content",
+    title: "Custom Orders & Chat",
     items: [
-      {
-        href: "/admin/content-management",
-        label: "Content Management",
-        icon: Blocks,
-      },
-    ],
-  },
-  {
-    title: "Orders & Payments",
-    items: [
-      { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
       { href: "/admin/custom-orders", label: "Custom Orders", icon: FileText },
-      { href: "/admin/coupons", label: "Coupons", icon: Ticket },
-      { href: "/admin/payments", label: "Payments", icon: CreditCard },
-      { href: "/admin/shipments", label: "Shipments", icon: Truck },
-    ],
-  },
-
-  {
-    title: "Engagement",
-    items: [
-      {
-        href: "/admin/analytics/tracking",
-        label: "User Tracking",
-        icon: Activity,
-      },
-      {
-        href: "/admin/analytics/users",
-        label: "User Analytics",
-        icon: PieChart,
-      },
-      { href: "/admin/reviews", label: "Review Moderation", icon: Star },
       { href: "/admin/chats", label: "Chat Threads", icon: MessageSquare },
     ],
-  },
-  {
-    title: "Support & Security",
-    items: [
-      {
-        href: "/admin/support-tickets",
-        label: "Support Tickets",
-        icon: HeadphonesIcon,
-      },
-      {
-        href: "/admin/fraud-alerts",
-        label: "Fraud Alerts",
-        icon: AlertTriangle,
-      },
-    ],
-  },
-  {
-    title: "System",
-    items: [{ href: "/admin/settings", label: "Settings", icon: Settings }],
   },
 ];
 
@@ -247,7 +171,7 @@ export default function AdminNavbar() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle className="text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent" />
-          <div className="h-8 w-8 rounded-full bg-purple-500 flex items-center justify-center text-white text-sm font-semibold">
+          <div className="h-8 w-8 rounded-full bg-indigo-600 flex items-center justify-center text-white text-sm font-semibold">
             {userInitial}
           </div>
         </div>
@@ -269,10 +193,10 @@ export default function AdminNavbar() {
         {/* Sidebar Header */}
         <div className="h-16 px-4 flex items-center justify-between border-b border-sidebar-border flex-shrink-0">
           <div className="flex items-center gap-2">
-            <div className="h-8 w-8 bg-purple-500 rounded-lg flex items-center justify-center">
+            <div className="h-8 w-8 bg-indigo-600 rounded-lg flex items-center justify-center">
               <Shield className="h-5 w-5 text-white" />
             </div>
-            <span className="text-sidebar-foreground font-bold">Admin Panel</span>
+            <span className="text-sidebar-foreground font-bold">KarigorHaat Admin</span>
           </div>
           <button
             onClick={() => setIsSidebarOpen(false)}
@@ -285,14 +209,14 @@ export default function AdminNavbar() {
         {/* User Info */}
         <div className="p-4 border-b border-sidebar-border flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-semibold">
+            <div className="h-10 w-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-semibold">
               {userInitial}
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-sidebar-foreground truncate">
                 {userName}
               </p>
-              <p className="text-xs text-purple-400 font-medium">
+              <p className="text-xs text-indigo-400 font-medium">
                 Administrator
               </p>
             </div>
@@ -319,12 +243,12 @@ export default function AdminNavbar() {
                         <button
                           onClick={() => toggleExpanded(item.href)}
                           className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${active
-                            ? "bg-purple-500/20 text-purple-400"
+                            ? "bg-indigo-500/20 text-indigo-400"
                             : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
                             }`}
                         >
                           <Icon
-                            className={`h-5 w-5 ${active ? "text-purple-400" : "text-sidebar-foreground/50"
+                            className={`h-5 w-5 ${active ? "text-indigo-400" : "text-sidebar-foreground/50"
                               }`}
                           />
                           {item.label}
@@ -337,17 +261,17 @@ export default function AdminNavbar() {
                         <Link
                           href={item.href}
                           className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${active
-                            ? "bg-purple-500/20 text-purple-400"
+                            ? "bg-indigo-500/20 text-indigo-400"
                             : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
                             }`}
                         >
                           <Icon
-                            className={`h-5 w-5 ${active ? "text-purple-400" : "text-sidebar-foreground/50"
+                            className={`h-5 w-5 ${active ? "text-indigo-400" : "text-sidebar-foreground/50"
                               }`}
                           />
                           {item.label}
                           {active && (
-                            <ChevronRight className="h-4 w-4 ml-auto text-purple-400" />
+                            <ChevronRight className="h-4 w-4 ml-auto text-indigo-400" />
                           )}
                         </Link>
                       )}
@@ -368,7 +292,7 @@ export default function AdminNavbar() {
                                 key={child.href}
                                 href={child.href}
                                 className={`block px-3 py-2 rounded-lg text-sm transition-all ${childActive
-                                  ? "text-purple-400 bg-purple-500/10"
+                                  ? "text-indigo-400 bg-indigo-500/10"
                                   : "text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent"
                                   }`}
                               >

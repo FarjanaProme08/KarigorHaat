@@ -2,7 +2,6 @@
 
 import {
   ShoppingBag,
-  HeadphonesIcon,
   Palette,
   ShoppingCart,
   User,
@@ -21,14 +20,14 @@ export default function BuyerNavbar() {
 
   const navItems: NavItem[] = [
     { href: "/buyer/profile", label: "Profile", icon: User, exact: true },
-    { href: "/buyer/orders", label: "My Orders", icon: ShoppingBag },
+    { href: "/products", label: "Products", icon: ShoppingBag },
     {
       href: "/cart",
       label: "My Cart",
       icon: ShoppingCart,
       badge:
         mounted && itemCount > 0 ? (
-          <span className="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+          <span className="ml-auto bg-orange-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
             {itemCount}
           </span>
         ) : undefined,
@@ -39,14 +38,13 @@ export default function BuyerNavbar() {
       label: "Custom Orders",
       icon: Palette,
     },
-    { href: "/buyer/support", label: "Support", icon: HeadphonesIcon },
   ];
 
   return (
     <DashboardNavbar
       role="BUYER"
       roleLabel="Buyer"
-      accentColor="emerald"
+      accentColor="indigo"
       navItems={navItems}
       messagesHref="/buyer/messages"
       editProfileHref="/buyer/profile/edit"

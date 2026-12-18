@@ -31,7 +31,7 @@ export default function NewProductPage() {
             <div className="min-h-screen bg-background p-8">
                 <div className="max-w-4xl mx-auto">
                     <div className="flex items-center justify-center py-12">
-                        <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+                        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
                         <span className="ml-3 text-muted-foreground">Loading...</span>
                     </div>
                 </div>

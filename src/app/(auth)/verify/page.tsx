@@ -112,7 +112,7 @@ function VerifyForm() {
                   <Input
                     placeholder="123456"
                     maxLength={6}
-                    className="h-14 text-center text-3xl tracking-[0.5em] font-mono rounded-xl border-stone-200 bg-stone-50 text-stone-900 placeholder:text-stone-300 focus:border-emerald-500 focus:ring-emerald-500/20 transition-all"
+                    className="h-14 text-center text-3xl tracking-[0.5em] font-mono rounded-xl border-stone-200 bg-stone-50 text-stone-900 placeholder:text-stone-300 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all"
                     {...field}
                   />
                 </FormControl>
@@ -133,7 +133,7 @@ function VerifyForm() {
       <div className="mt-6 text-center">
         <p className="text-sm text-stone-500">
           Didn't receive the code?{" "}
-          <button className="font-medium text-emerald-600 hover:text-emerald-700 hover:underline underline-offset-4">
+          <button className="font-medium text-indigo-600 hover:text-indigo-700 hover:underline underline-offset-4">
             Resend
           </button>
         </p>

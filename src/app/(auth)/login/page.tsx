@@ -130,9 +130,9 @@ export default function LoginPage() {
           </Label>
           <div className="relative group">
             {isPhoneInput ? (
-              <Phone className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-stone-400 group-focus-within:text-emerald-600 transition-colors" />
+              <Phone className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-stone-400 group-focus-within:text-indigo-600 transition-colors" />
             ) : (
-              <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-stone-400 group-focus-within:text-emerald-600 transition-colors" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-stone-400 group-focus-within:text-indigo-600 transition-colors" />
             )}
             <Input
               id="identifier"
@@ -140,7 +140,7 @@ export default function LoginPage() {
               placeholder="you@example.com or 01XXXXXXXXX"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-emerald-500 focus:ring-emerald-500/20 transition-all"
+              className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all"
               required
               autoComplete="username"
             />
@@ -154,20 +154,20 @@ export default function LoginPage() {
             </Label>
             <Link
               href="/forgot-password"
-              className="text-sm font-bold text-emerald-600 hover:text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md transition-colors"
+              className="text-sm font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md transition-colors"
             >
               Forgot password?
             </Link>
           </div>
           <div className="relative group">
-            <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-stone-400 group-focus-within:text-emerald-600 transition-colors" />
+            <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-stone-400 group-focus-within:text-indigo-600 transition-colors" />
             <Input
               id="password"
               type="password"
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-emerald-500 focus:ring-emerald-500/20 transition-all"
+              className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all"
               required
             />
           </div>
@@ -196,7 +196,7 @@ export default function LoginPage() {
           </div>
           <div className="relative flex justify-center text-xs uppercase">
             <span className="bg-white px-2 text-stone-400">
-              New to Sampurna?
+              New to KarigorHaat?
             </span>
           </div>
         </div>
@@ -214,7 +214,7 @@ export default function LoginPage() {
             <Link href="/signup-artisan">
               <Button
                 variant="ghost"
-                className="w-full h-10 rounded-xl text-stone-500 hover:text-emerald-700 hover:bg-emerald-50 border border-transparent hover:border-emerald-100"
+                className="w-full h-10 rounded-xl text-stone-500 hover:text-indigo-700 hover:bg-indigo-50 border border-transparent hover:border-indigo-100"
               >
                 Join as Artisan
               </Button>

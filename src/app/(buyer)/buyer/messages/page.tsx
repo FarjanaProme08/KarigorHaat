@@ -62,8 +62,8 @@ function BuyerMessagesContent() {
         }`}
       >
         {/* Header */}
-        <div className="p-4 border-b bg-emerald-500/10">
-          <h1 className="text-xl font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+        <div className="p-4 border-b bg-indigo-500/10">
+          <h1 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
             <MessageSquare className="h-5 w-5" />
             Messages
           </h1>
@@ -78,14 +78,14 @@ function BuyerMessagesContent() {
               placeholder="Search conversations..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 bg-muted/50"
+              className="w-full pl-9 pr-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 bg-muted/50"
             />
           </div>
         </div>
 
         {loading && threads.length === 0 ? (
           <div className="flex-1 flex items-center justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600" />
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
           </div>
         ) : error ? (
           <div className="flex-1 flex items-center justify-center text-red-500 p-4">
@@ -109,7 +109,7 @@ function BuyerMessagesContent() {
               </p>
               <Link
                 href="/artisans"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors"
               >
                 <Palette className="h-4 w-4" />
                 Browse Artisans
@@ -121,7 +121,7 @@ function BuyerMessagesContent() {
             threads={filteredThreads}
             selectedId={selectedThread}
             onSelect={handleSelectThread}
-            accentColor="emerald"
+            accentColor="indigo"
             onlineUserIds={onlineUsers}
           />
         )}
@@ -142,7 +142,7 @@ function BuyerMessagesContent() {
                   setSelectedThread(null);
                   router.replace("/buyer/messages", { scroll: false });
                 }}
-                className="flex items-center gap-1 text-emerald-600 hover:text-emerald-700"
+                className="flex items-center gap-1 text-indigo-600 hover:text-indigo-700"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span className="text-sm">Back</span>
@@ -151,7 +151,7 @@ function BuyerMessagesContent() {
             <ChatWindow
               key={selectedThread}
               threadId={selectedThread}
-              accentColor="emerald"
+              accentColor="indigo"
               className="flex-1 border-0 rounded-none"
             />
           </>
@@ -176,7 +176,7 @@ export default function BuyerMessagesPage() {
     <Suspense
       fallback={
         <div className="h-screen flex items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+          <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
         </div>
       }
     >

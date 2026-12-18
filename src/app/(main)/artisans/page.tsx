@@ -10,9 +10,9 @@ import { UserModel } from "@/model/User";
 import PageContentBlocks from "@/components/home/PageContentBlocks";
 
 export const metadata: Metadata = {
-  title: "Discover Artisans | Sampurna",
+  title: "Discover Artisans | KarigorHaat",
   description:
-    "Explore talented rural artisans showcasing traditional craftsmanship. Find the perfect artisan for your custom orders.",
+    "Explore talented artisans on KarigorHaat showcasing traditional craftsmanship. Find the perfect artisan for your custom orders.",
 };
 
 // Force dynamic rendering to ensure fresh data
@@ -405,7 +405,7 @@ export default async function ArtisansPage({ searchParams }: PageProps) {
               </span>
             )}
             {params.customOrderOnly === "true" && (
-              <span className="inline-flex items-center gap-1 px-3 py-1 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-full text-sm font-medium border border-teal-500/20">
+              <span className="inline-flex items-center gap-1 px-3 py-1 bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded-full text-sm font-medium border border-orange-500/20">
                 Custom Orders
               </span>
             )}

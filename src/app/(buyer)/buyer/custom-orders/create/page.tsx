@@ -102,7 +102,7 @@ function GigInfoCard({ gig }: { gig: GigData }) {
             {gig.title}
           </h3>
           <div className="flex items-center gap-2 mt-2">
-            <div className="relative w-6 h-6 rounded-full overflow-hidden bg-emerald-100 flex-shrink-0">
+            <div className="relative w-6 h-6 rounded-full overflow-hidden bg-indigo-100 flex-shrink-0">
               {gig.artisan?.profile?.avatar?.url ? (
                 <Image
                   src={gig.artisan.profile.avatar.url}
@@ -112,7 +112,7 @@ function GigInfoCard({ gig }: { gig: GigData }) {
                   unoptimized
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-emerald-700 text-xs font-bold">
+                <div className="w-full h-full flex items-center justify-center text-indigo-700 text-xs font-bold">
                   {artisanName.charAt(0).toUpperCase()}
                 </div>
               )}
@@ -134,7 +134,7 @@ function GigInfoCard({ gig }: { gig: GigData }) {
           )}
         </div>
         <div className="flex items-center gap-1 px-4 text-gray-600">
-          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+          <CheckCircle2 className="h-3.5 w-3.5 text-indigo-500" />
           <span>{gig.completedOrders || 0} orders</span>
         </div>
         <div className="flex items-center gap-1 pl-4 text-gray-600">
@@ -164,7 +164,7 @@ function RequirementField({
   const typeIcon = {
     TEXT: <FileText className="h-4 w-4 text-blue-500" />,
     FILE: <Upload className="h-4 w-4 text-purple-500" />,
-    MULTIPLE_CHOICE: <ListChecks className="h-4 w-4 text-emerald-500" />,
+    MULTIPLE_CHOICE: <ListChecks className="h-4 w-4 text-indigo-500" />,
   };
 
   const typeLabel = {
@@ -174,10 +174,10 @@ function RequirementField({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5 hover:border-emerald-200 transition-colors">
+    <div className="bg-white rounded-xl border border-gray-200 p-5 hover:border-indigo-200 transition-colors">
       {/* Question Header */}
       <div className="flex items-start gap-3 mb-3">
-        <span className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex-shrink-0 mt-0.5">
+        <span className="flex items-center justify-center w-7 h-7 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold flex-shrink-0 mt-0.5">
           {index + 1}
         </span>
         <div className="flex-1">
@@ -200,7 +200,7 @@ function RequirementField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={3}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all resize-none text-sm bg-gray-50 focus:bg-white placeholder:text-gray-400"
+          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-sm bg-gray-50 focus:bg-white placeholder:text-gray-400"
           placeholder="Type your answer here..."
         />
       )}
@@ -220,7 +220,7 @@ function RequirementField({
               key={optIdx}
               className={`flex items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition-all ${
                 value === option
-                  ? "border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500"
+                  ? "border-indigo-500 bg-indigo-50 ring-1 ring-indigo-500"
                   : "border-gray-200 bg-gray-50 hover:border-gray-300"
               }`}
             >
@@ -230,7 +230,7 @@ function RequirementField({
                 value={option}
                 checked={value === option}
                 onChange={() => onChange(option)}
-                className="w-4 h-4 text-emerald-600 focus:ring-emerald-500 border-gray-300"
+                className="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-gray-300"
               />
               <span className="text-sm text-gray-700">{option}</span>
             </label>
@@ -513,11 +513,11 @@ function CreateCustomOrderForm() {
   // Loading state
   if (gigLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-emerald-50/30 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50/30 flex items-center justify-center">
         <div className="text-center">
           <div className="relative inline-flex">
-            <div className="w-16 h-16 rounded-full border-4 border-emerald-100 animate-pulse" />
-            <Sparkles className="h-6 w-6 text-emerald-600 absolute inset-0 m-auto animate-spin" />
+            <div className="w-16 h-16 rounded-full border-4 border-indigo-100 animate-pulse" />
+            <Sparkles className="h-6 w-6 text-indigo-600 absolute inset-0 m-auto animate-spin" />
           </div>
           <p className="text-gray-500 mt-4 text-sm">Loading gig details...</p>
         </div>
@@ -532,7 +532,7 @@ function CreateCustomOrderForm() {
       `${gig.artisan?.firstName || ""} ${gig.artisan?.lastName || ""}`.trim();
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-emerald-50/30">
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50/30">
         {/* Header */}
         <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10">
           <div className="container mx-auto px-4 py-3 flex items-center justify-between">
@@ -546,7 +546,7 @@ function CreateCustomOrderForm() {
             <div className="flex items-center gap-2 text-xs text-gray-400">
               <span>Custom Order</span>
               <ChevronRight className="h-3 w-3" />
-              <span className="text-emerald-600 font-medium">Fill Requirements</span>
+              <span className="text-indigo-600 font-medium">Fill Requirements</span>
             </div>
           </div>
         </div>
@@ -557,7 +557,7 @@ function CreateCustomOrderForm() {
             {/* Section 1: Gig Info */}
             <section>
               <div className="flex items-center gap-2 mb-3">
-                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold">1</span>
+                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold">1</span>
                 <h2 className="text-lg font-semibold text-gray-900">Selected Service</h2>
               </div>
               <GigInfoCard gig={gig} />
@@ -567,7 +567,7 @@ function CreateCustomOrderForm() {
             {gig.requirements && gig.requirements.length > 0 && (
               <section>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold">2</span>
+                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold">2</span>
                   <h2 className="text-lg font-semibold text-gray-900">
                     Requirements
                   </h2>
@@ -594,7 +594,7 @@ function CreateCustomOrderForm() {
             {/* Section 3: Budget & Delivery (locked from gig) */}
             <section>
               <div className="flex items-center gap-2 mb-3">
-                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold">
+                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold">
                   {gig.requirements?.length > 0 ? 3 : 2}
                 </span>
                 <h2 className="text-lg font-semibold text-gray-900">
@@ -603,20 +603,20 @@ function CreateCustomOrderForm() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Budget Card */}
-                <div className="bg-emerald-50/60 border border-emerald-200 rounded-xl p-5 relative">
+                <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-5 relative">
                   <div className="absolute top-3 right-3">
-                    <Lock className="h-4 w-4 text-emerald-400" />
+                    <Lock className="h-4 w-4 text-indigo-400" />
                   </div>
-                  <p className="text-xs font-medium text-emerald-600 uppercase tracking-wider mb-1">
+                  <p className="text-xs font-medium text-indigo-600 uppercase tracking-wider mb-1">
                     Price Range
                   </p>
-                  <p className="text-2xl font-bold text-emerald-700">
+                  <p className="text-2xl font-bold text-indigo-700">
                     ৳{Number(budgetMin).toLocaleString()}
                     {budgetMax && budgetMax !== budgetMin && (
                       <span> - ৳{Number(budgetMax).toLocaleString()}</span>
                     )}
                   </p>
-                  <p className="text-xs text-emerald-500 mt-1">
+                  <p className="text-xs text-indigo-500 mt-1">
                     Based on gig pricing
                   </p>
                 </div>
@@ -642,7 +642,7 @@ function CreateCustomOrderForm() {
             {/* Section 4: Additional Notes & Design References */}
             <section>
               <div className="flex items-center gap-2 mb-3">
-                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold">
+                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold">
                   {gig.requirements?.length > 0 ? 4 : 3}
                 </span>
                 <h2 className="text-lg font-semibold text-gray-900">
@@ -661,7 +661,7 @@ function CreateCustomOrderForm() {
                     value={additionalNotes}
                     onChange={(e) => setAdditionalNotes(e.target.value)}
                     rows={3}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all resize-none text-sm bg-gray-50 focus:bg-white placeholder:text-gray-400"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-sm bg-gray-50 focus:bg-white placeholder:text-gray-400"
                     placeholder="Any additional information for the artisan..."
                   />
                 </div>
@@ -709,7 +709,7 @@ function CreateCustomOrderForm() {
               <button
                 type="submit"
                 disabled={submitting || !isFormValid()}
-                className="px-8 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold rounded-xl hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl text-sm"
+                className="px-8 py-3 bg-gradient-to-r from-indigo-600 to-orange-600 text-white font-semibold rounded-xl hover:from-indigo-700 hover:to-orange-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl text-sm"
               >
                 {submitting ? (
                   <span className="flex items-center gap-2">
@@ -729,7 +729,7 @@ function CreateCustomOrderForm() {
 
   /* ====== DIRECT / PRODUCT MODE ====== */
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-emerald-50/30">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50/30">
       {/* Header */}
       <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3">
@@ -758,7 +758,7 @@ function CreateCustomOrderForm() {
           {/* Section 1: Basic Info */}
           <section className="bg-white rounded-2xl border border-gray-200 p-6">
             <div className="flex items-center gap-2 mb-4">
-              <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold">1</span>
+              <span className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold">1</span>
               <h2 className="text-lg font-semibold text-gray-900">Basic Information</h2>
             </div>
 
@@ -773,7 +773,7 @@ function CreateCustomOrderForm() {
                   id="title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all text-sm bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm bg-gray-50 focus:bg-white"
                   placeholder="e.g., Custom Handwoven Wall Tapestry"
                   required
                 />
@@ -788,7 +788,7 @@ function CreateCustomOrderForm() {
                   id="category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all text-sm bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm bg-gray-50 focus:bg-white"
                 >
                   <option value="">Select a category</option>
                   {categories.map((cat) => (
@@ -810,7 +810,7 @@ function CreateCustomOrderForm() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   rows={6}
-                  className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all resize-none text-sm bg-gray-50 focus:bg-white placeholder:text-gray-400"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-sm bg-gray-50 focus:bg-white placeholder:text-gray-400"
                   placeholder="Describe exactly what you need: size, colors, patterns, materials, intended use, etc. (minimum 50 characters)"
                   required
                 />
@@ -824,7 +824,7 @@ function CreateCustomOrderForm() {
           {/* Section 2: Design References */}
           <section className="bg-white rounded-2xl border border-gray-200 p-6">
             <div className="flex items-center gap-2 mb-1">
-              <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold">2</span>
+              <span className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold">2</span>
               <h2 className="text-lg font-semibold text-gray-900">
                 Design References
               </h2>
@@ -842,7 +842,7 @@ function CreateCustomOrderForm() {
           {/* Section 3: Budget & Timeline */}
           <section className="bg-white rounded-2xl border border-gray-200 p-6">
             <div className="flex items-center gap-2 mb-4">
-              <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold">3</span>
+              <span className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold">3</span>
               <h2 className="text-lg font-semibold text-gray-900">Budget & Timeline</h2>
             </div>
 
@@ -859,7 +859,7 @@ function CreateCustomOrderForm() {
                     onChange={(e) => setBudgetMin(e.target.value)}
                     min="0"
                     step="100"
-                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm bg-gray-50 focus:bg-white"
+                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm bg-gray-50 focus:bg-white"
                     placeholder="Min (৳)"
                   />
                   <span className="text-gray-300">—</span>
@@ -869,7 +869,7 @@ function CreateCustomOrderForm() {
                     onChange={(e) => setBudgetMax(e.target.value)}
                     min="0"
                     step="100"
-                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm bg-gray-50 focus:bg-white"
+                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm bg-gray-50 focus:bg-white"
                     placeholder="Max (৳)"
                   />
                 </div>
@@ -886,7 +886,7 @@ function CreateCustomOrderForm() {
                   value={desiredDeliveryDate}
                   onChange={(e) => setDesiredDeliveryDate(e.target.value)}
                   min={new Date().toISOString().split("T")[0]}
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm bg-gray-50 focus:bg-white"
                 />
               </div>
             </div>
@@ -921,7 +921,7 @@ function CreateCustomOrderForm() {
             <button
               type="submit"
               disabled={submitting || !isFormValid()}
-              className="px-8 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold rounded-xl hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl text-sm"
+              className="px-8 py-3 bg-gradient-to-r from-indigo-600 to-orange-600 text-white font-semibold rounded-xl hover:from-indigo-700 hover:to-orange-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl text-sm"
             >
               {submitting ? (
                 <span className="flex items-center gap-2">
@@ -947,9 +947,9 @@ export default function CreateCustomOrderPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-emerald-50/30 flex items-center justify-center">
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50/30 flex items-center justify-center">
           <div className="text-center">
-            <div className="w-16 h-16 rounded-full border-4 border-emerald-100 animate-pulse mx-auto" />
+            <div className="w-16 h-16 rounded-full border-4 border-indigo-100 animate-pulse mx-auto" />
             <p className="text-gray-500 mt-4 text-sm">Loading...</p>
           </div>
         </div>

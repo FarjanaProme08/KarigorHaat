@@ -81,8 +81,8 @@ export default function ProductImageGallery({ images, title }: ProductImageGalle
                             key={index}
                             onClick={() => setSelectedIndex(index)}
                             className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedIndex === index
-                                    ? "border-emerald-500 ring-2 ring-emerald-200"
-                                    : "border-gray-200 hover:border-emerald-300"
+                                    ? "border-indigo-500 ring-2 ring-indigo-200"
+                                    : "border-gray-200 hover:border-indigo-300"
                                 }`}
                         >
                             <Image

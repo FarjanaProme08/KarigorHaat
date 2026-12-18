@@ -30,10 +30,10 @@ export default function ArtisanCard({ artisan }: ArtisanCardProps) {
   return (
     <Link
       href={`/${artisan.slug}`}
-      className="group block bg-card rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-lg hover:border-emerald-500/50 dark:hover:border-emerald-400/50 transition-all duration-300"
+      className="group block bg-card rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-500/50 dark:hover:border-indigo-400/50 transition-all duration-300"
     >
       {/* Hero Image or Gradient */}
-      <div className="relative h-32 bg-linear-to-br from-emerald-500/20 to-teal-500/20 overflow-hidden">
+      <div className="relative h-32 bg-linear-to-br from-indigo-500/20 to-orange-500/20 overflow-hidden">
         {artisan.heroImage?.url && (
           <Image
             src={artisan.heroImage.url}
@@ -70,7 +70,7 @@ export default function ArtisanCard({ artisan }: ArtisanCardProps) {
                 unoptimized
               />
             ) : (
-              <div className="w-full h-full bg-linear-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white text-lg font-bold">
+              <div className="w-full h-full bg-linear-to-br from-indigo-600 to-orange-700 flex items-center justify-center text-white text-lg font-bold">
                 {initials}
               </div>
             )}
@@ -79,7 +79,7 @@ export default function ArtisanCard({ artisan }: ArtisanCardProps) {
 
         {/* Info */}
         <div className="mt-3">
-          <h3 className="font-semibold text-foreground text-lg group-hover:text-emerald-600 dark:group-hover:text-emerald-500 transition-colors">
+          <h3 className="font-semibold text-foreground text-lg group-hover:text-indigo-600 dark:group-hover:text-indigo-500 transition-colors">
             {artisan.displayName}
           </h3>
 
@@ -144,10 +144,10 @@ export default function ArtisanCard({ artisan }: ArtisanCardProps) {
         )}
 
         <div className="mt-4 pt-3 border-t border-border flex items-center justify-between group/link">
-          <span className="text-sm font-medium text-emerald-600 dark:text-emerald-500 group-hover/link:underline transition-all">
+          <span className="text-sm font-medium text-indigo-600 dark:text-indigo-500 group-hover/link:underline transition-all">
             View Artisan Profile & Products
           </span>
-          <ArrowRight className="w-4 h-4 text-emerald-600 dark:text-emerald-500 group-hover/link:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-indigo-600 dark:text-indigo-500 group-hover/link:translate-x-1 transition-transform" />
         </div>
       </div>
     </Link>
@@ -171,7 +171,7 @@ function SendCustomOrderButton({ artisanId }: { artisanId: string }) {
   return (
     <button
       onClick={handleClick}
-      className="w-full px-4 py-2 bg-linear-to-r from-emerald-600 to-teal-600 dark:from-emerald-500 dark:to-teal-500 hover:from-emerald-700 hover:to-teal-700 dark:hover:from-emerald-600 dark:hover:to-teal-600 text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+      className="w-full px-4 py-2 bg-linear-to-r from-indigo-600 to-orange-600 dark:from-indigo-500 dark:to-orange-500 hover:from-indigo-700 hover:to-orange-700 dark:hover:from-indigo-600 dark:hover:to-orange-600 text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
     >
       <MessageSquare className="h-4 w-4" />
       Send Custom Order

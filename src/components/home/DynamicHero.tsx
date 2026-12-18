@@ -74,7 +74,7 @@ export default function DynamicHero({ block }: DynamicHeroProps) {
                   <Link href={slide.link}>
                     <Button
                       size="lg"
-                      className="bg-emerald-500 hover:bg-emerald-600 text-white rounded-full text-lg px-8 py-6 h-auto shadow-lg hover:shadow-emerald-500/25 transition-all transform hover:scale-105"
+                      className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-full text-lg px-8 py-6 h-auto shadow-lg hover:shadow-indigo-500/25 transition-all transform hover:scale-105"
                     >
                       {slide.buttonText || "Explore Now"}
                       <ArrowRight className="ml-2 h-5 w-5" />

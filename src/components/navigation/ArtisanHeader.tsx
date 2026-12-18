@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, MessageCircle, LayoutDashboard, ChevronLeft } from "lucide-react";
+import { Menu, MessageCircle, Palette } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import NotificationBell from "@/components/notifications/NotificationBell";
@@ -32,8 +32,13 @@ export default function ArtisanHeader({ onOpenSidebar, isFocusMode }: ArtisanHea
           <Menu className="h-6 w-6" />
         </button>
 
-        <Link href="/" className="flex items-center">
-           <img src="/logo.png" alt="Sampurna" className="h-6 md:h-7" />
+        <Link href="/" className="flex items-center gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
+            <Palette className="h-4 w-4" />
+          </span>
+          <span className="text-base md:text-lg font-bold tracking-tight text-foreground">
+            Karigor<span className="text-indigo-600 dark:text-indigo-400">Haat</span>
+          </span>
         </Link>
       </div>
 
@@ -50,7 +55,7 @@ export default function ArtisanHeader({ onOpenSidebar, isFocusMode }: ArtisanHea
           href="/artisan/messages"
           className={`p-2 rounded-xl transition-all relative ${
             isActive("/artisan/messages")
-              ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+              ? "bg-orange-500/10 text-orange-600 dark:text-orange-400"
               : "text-muted-foreground hover:bg-accent hover:text-foreground"
           }`}
           aria-label="Messages"

@@ -49,10 +49,10 @@ export default function QuoteCard({
   };
 
   return (
-    <div className="border-2 border-emerald-200 bg-emerald-50 rounded-lg p-4 my-4">
+    <div className="border-2 border-indigo-200 bg-indigo-50 rounded-lg p-4 my-4">
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center">
             <DollarSign className="h-4 w-4 text-white" />
           </div>
           <div>
@@ -76,7 +76,7 @@ export default function QuoteCard({
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="bg-white rounded-lg p-3">
           <p className="text-sm text-gray-600 mb-1">Price Offered</p>
-          <p className="text-2xl font-bold text-emerald-600">
+          <p className="text-2xl font-bold text-indigo-600">
             ৳{proposal.price.amount.toLocaleString()}
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function QuoteCard({
         <div className="flex gap-2">
           <button
             onClick={onAccept}
-            className="flex-1 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg transition-colors"
+            className="flex-1 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors"
           >
             Accept Quote
           </button>

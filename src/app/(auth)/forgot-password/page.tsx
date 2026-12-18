@@ -89,11 +89,11 @@ export default function ForgotPasswordPage() {
                 <FormLabel className="text-stone-600 font-medium">Email or Phone Number</FormLabel>
                 <FormControl>
                   <div className="relative group">
-                    <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-stone-400 group-focus-within:text-emerald-600 transition-colors" />
+                    <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-stone-400 group-focus-within:text-indigo-600 transition-colors" />
                     <Input
                       placeholder="you@example.com or 017XXXXXXXX"
                       {...field}
-                      className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-emerald-500 focus:ring-emerald-500/20 transition-all"
+                      className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all"
                     />
                   </div>
                 </FormControl>

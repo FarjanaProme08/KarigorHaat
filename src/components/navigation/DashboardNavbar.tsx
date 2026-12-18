@@ -13,6 +13,7 @@ import {
   UserPen,
   Settings,
   ChevronDown,
+  Palette,
   type LucideIcon,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
@@ -36,7 +37,7 @@ export interface NavItem {
 export interface DashboardNavbarConfig {
   role: "BUYER" | "ARTISAN";
   roleLabel: string;
-  accentColor: "emerald" | "amber";
+  accentColor: "indigo" | "terracotta" | "emerald" | "amber";
   navItems: NavItem[];
   messagesHref: string;
   editProfileHref: string;
@@ -47,24 +48,29 @@ export interface DashboardNavbarConfig {
 // Accent Styles
 // ============================================================================
 
-const ACCENT = {
-  emerald: {
-    avatarBg: "bg-emerald-500",
-    activeLink: "bg-emerald-500/10 text-emerald-600 border-l-emerald-500",
-    activeIcon: "text-emerald-500",
-    chevron: "text-emerald-500/50",
-    roleText: "text-emerald-600",
-    dropdownActive: "bg-emerald-500/10 text-emerald-600",
-  },
-  amber: {
-    avatarBg: "bg-amber-500",
-    activeLink: "bg-amber-500/10 text-amber-600 border-l-amber-500",
-    activeIcon: "text-amber-500",
-    chevron: "text-amber-500/50",
-    roleText: "text-amber-600",
-    dropdownActive: "bg-amber-500/10 text-amber-600",
-  },
+const INDIGO_ACCENT = {
+  avatarBg: "bg-indigo-600",
+  activeLink: "bg-indigo-500/10 text-indigo-600 border-l-indigo-600",
+  activeIcon: "text-indigo-600",
+  chevron: "text-indigo-500/50",
+  roleText: "text-indigo-600",
+  dropdownActive: "bg-indigo-500/10 text-indigo-600",
+};
 
+const TERRACOTTA_ACCENT = {
+  avatarBg: "bg-orange-600",
+  activeLink: "bg-orange-500/10 text-orange-600 border-l-orange-600",
+  activeIcon: "text-orange-600",
+  chevron: "text-orange-500/50",
+  roleText: "text-orange-600",
+  dropdownActive: "bg-orange-500/10 text-orange-600",
+};
+
+const ACCENT = {
+  indigo: INDIGO_ACCENT,
+  terracotta: TERRACOTTA_ACCENT,
+  emerald: INDIGO_ACCENT,
+  amber: TERRACOTTA_ACCENT,
 };
 
 // ============================================================================
@@ -146,8 +152,13 @@ export default function DashboardNavbar({
           >
             <Menu className="h-5 w-5" />
           </button>
-          <Link href="/" className="flex items-center shrink-0">
-            <img src="/logo.png" alt="Sampurna" className="h-8" />
+          <Link href="/" className="flex items-center gap-2 shrink-0">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
+              <Palette className="h-4 w-4" />
+            </span>
+            <span className="text-lg font-bold tracking-tight text-foreground">
+              Karigor<span className="text-indigo-600 dark:text-indigo-400">Haat</span>
+            </span>
           </Link>
 
           {/* Desktop nav links */}
@@ -282,8 +293,13 @@ export default function DashboardNavbar({
       >
         {/* Drawer header */}
         <div className="h-16 px-4 flex items-center justify-between border-b border-border">
-          <Link href="/" className="flex items-center">
-            <img src="/logo.png" alt="Sampurna" className="h-8" />
+          <Link href="/" className="flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
+              <Palette className="h-4 w-4" />
+            </span>
+            <span className="text-lg font-bold tracking-tight text-foreground">
+              Karigor<span className="text-indigo-600 dark:text-indigo-400">Haat</span>
+            </span>
           </Link>
           <button
             onClick={() => setIsDrawerOpen(false)}

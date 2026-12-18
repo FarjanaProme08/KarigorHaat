@@ -50,7 +50,7 @@ const statusConfig: Record<string, { label: string; color: string }> = {
   },
   ACTIVE: { 
     label: "Active", 
-    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20" 
+    color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20" 
   },
   IN_PROGRESS: { 
     label: "In Progress", 
@@ -86,7 +86,7 @@ export function CustomOrderCard({
       <CardHeader className="pb-2">
         <div className="flex flex-col sm:flex-row items-start justify-between gap-3 sm:gap-4">
           <div className="flex-1 min-w-0 w-full">
-            <h3 className="font-bold text-lg sm:text-xl text-foreground group-hover:text-emerald-600 transition-colors tracking-tight">
+            <h3 className="font-bold text-lg sm:text-xl text-foreground group-hover:text-indigo-600 transition-colors tracking-tight">
               {order.title}
             </h3>
             {order.referenceCategory && (
@@ -170,7 +170,7 @@ export function CustomOrderCard({
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-1 text-emerald-600 transition-all hover:gap-2">
+          <div className="flex items-center justify-end gap-1 text-indigo-600 transition-all hover:gap-2">
             <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest italic">Details</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </div>

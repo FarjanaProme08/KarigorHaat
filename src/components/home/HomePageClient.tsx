@@ -36,21 +36,20 @@ function DefaultHero() {
       />
       <div className="relative z-20 text-center text-white px-6 max-w-4xl">
         <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight text-white">
-          Empowering rural
+          Handcrafted with
           <br />
-          women through
+          heritage, tailored
           <br />
-          digital craft
+          for you
         </h1>
         <p className="text-lg md:text-xl mb-8 text-slate-200 max-w-2xl mx-auto">
-          Connect traditional artisans with global markets through our
-          innovative platform
+          KarigorHaat connects skilled artisans with buyers for authentic handmade products and custom craft orders
         </p>
         <Link
           href="/products"
-          className="bg-linear-to-br from-emerald-600 to-teal-700 animate-pulse h-full w-full text-lg font-medium hover:bg-emerald-600 transition inline-flex items-center gap-2"
+          className="bg-linear-to-r from-indigo-600 to-orange-600 px-8 py-3.5 rounded-full text-lg font-medium hover:from-indigo-700 hover:to-orange-700 transition inline-flex items-center gap-2 shadow-lg"
         >
-          Explore <ArrowRight size={20} />
+          Explore Marketplace <ArrowRight size={20} />
         </Link>
       </div>
     </section>

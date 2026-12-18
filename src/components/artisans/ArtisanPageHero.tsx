@@ -55,7 +55,7 @@ export default function ArtisanPageHero() {
     const slide = heroBlock.config?.slides?.[0];
     if (slide) {
       return (
-        <section className="relative overflow-hidden bg-linear-to-br from-emerald-700 via-emerald-600 to-teal-500 text-white">
+        <section className="relative overflow-hidden bg-linear-to-br from-indigo-700 via-indigo-600 to-orange-500 text-white">
           {slide.image?.url && (
             <>
               <Image
@@ -66,21 +66,21 @@ export default function ArtisanPageHero() {
                 unoptimized
                 priority
               />
-              <div className="absolute inset-0 bg-linear-to-r from-emerald-900/80 to-emerald-700/60" />
+              <div className="absolute inset-0 bg-linear-to-r from-indigo-900/80 to-indigo-700/60" />
             </>
           )}
           <div className="relative container mx-auto px-4 py-14 md:py-20">
             <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
               {slide.title || "Discover Talented Artisans"}
             </h1>
-            <p className="text-emerald-100 text-lg max-w-2xl mb-6">
+            <p className="text-indigo-100 text-lg max-w-2xl mb-6">
               {slide.subtitle ||
                 "Connect with skilled craftspeople and explore their unique portfolios."}
             </p>
             {slide.link && (
               <Link
                 href={slide.link}
-                className="inline-flex items-center gap-2 bg-white text-emerald-800 px-6 py-3 rounded-full font-medium hover:bg-emerald-50 transition shadow-lg"
+                className="inline-flex items-center gap-2 bg-white text-indigo-800 px-6 py-3 rounded-full font-medium hover:bg-indigo-50 transition shadow-lg"
               >
                 {slide.buttonText || "Explore"}{" "}
                 <ArrowRight className="h-4 w-4" />
@@ -94,12 +94,12 @@ export default function ArtisanPageHero() {
 
   // Default static hero (shown while loading or if no block exists)
   return (
-    <section className="bg-linear-to-br from-emerald-600 via-emerald-500 to-teal-500 text-white">
+    <section className="bg-linear-to-br from-indigo-600 via-indigo-500 to-orange-500 text-white">
       <div className="container mx-auto px-4 py-12 md:py-16">
         <h1 className="text-3xl md:text-4xl font-bold mb-3">
           Discover Talented Artisans
         </h1>
-        <p className="text-emerald-100 text-lg max-w-2xl">
+        <p className="text-indigo-100 text-lg max-w-2xl">
           Connect with skilled craftspeople and explore their unique portfolios.
           Commission custom pieces that celebrate traditional artistry.
         </p>

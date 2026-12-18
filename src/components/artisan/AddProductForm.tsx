@@ -272,7 +272,7 @@ export default function AddProductForm({ onSuccess, onCancel }: AddProductFormPr
                             Upload high-quality images. First image will be the cover.
                         </p>
 
-                        <label className="border-2 border-dashed border-border rounded-lg p-8 flex flex-col items-center justify-center cursor-pointer hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all bg-muted/20">
+                        <label className="border-2 border-dashed border-border rounded-lg p-8 flex flex-col items-center justify-center cursor-pointer hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all bg-muted/20">
                             <Upload className="w-10 h-10 text-muted-foreground/40 mb-3" />
                             <p className="text-sm font-medium text-foreground">Click to upload or drag and drop</p>
                             <p className="text-xs text-muted-foreground/60 mt-1">PNG, JPG, WebP up to 10MB each</p>
@@ -292,7 +292,7 @@ export default function AddProductForm({ onSuccess, onCancel }: AddProductFormPr
 
                     {uploading && (
                         <div className="flex items-center justify-center py-4">
-                            <Loader2 className="w-6 h-6 animate-spin text-emerald-600 mr-2" />
+                            <Loader2 className="w-6 h-6 animate-spin text-indigo-600 mr-2" />
                             <span className="text-muted-foreground">Uploading images...</span>
                         </div>
                     )}
@@ -316,7 +316,7 @@ export default function AddProductForm({ onSuccess, onCancel }: AddProductFormPr
                                         <X className="w-3.5 h-3.5" />
                                     </button>
                                     {index === 0 && (
-                                        <div className="absolute bottom-2 left-2 bg-emerald-600 text-white text-xs px-2 py-1 rounded-md">
+                                        <div className="absolute bottom-2 left-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded-md">
                                             Cover
                                         </div>
                                     )}
@@ -332,7 +332,7 @@ export default function AddProductForm({ onSuccess, onCancel }: AddProductFormPr
                         <Button
                             type="button"
                             onClick={() => handleNext(2)}
-                            className="bg-emerald-500 hover:bg-emerald-600 rounded-lg"
+                            className="bg-indigo-500 hover:bg-indigo-600 rounded-lg"
                         >
                             Next: Details
                         </Button>
@@ -462,7 +462,7 @@ export default function AddProductForm({ onSuccess, onCancel }: AddProductFormPr
                         <Button
                             type="button"
                             onClick={() => handleNext(3)}
-                            className="bg-emerald-500 hover:bg-emerald-600 rounded-lg"
+                            className="bg-indigo-500 hover:bg-indigo-600 rounded-lg"
                         >
                             Next: Inventory
                         </Button>
@@ -538,7 +538,7 @@ export default function AddProductForm({ onSuccess, onCancel }: AddProductFormPr
                         <Button
                             type="button"
                             onClick={() => handleNext(4)}
-                            className="bg-emerald-500 hover:bg-emerald-600 rounded-lg"
+                            className="bg-indigo-500 hover:bg-indigo-600 rounded-lg"
                         >
                             Next: Review
                         </Button>
@@ -551,7 +551,7 @@ export default function AddProductForm({ onSuccess, onCancel }: AddProductFormPr
                 <div className="space-y-4">
                     <div className="bg-muted/30 rounded-lg p-6 space-y-4 border border-border">
                         <h3 className="font-semibold text-foreground flex items-center gap-2">
-                             <div className="w-1 h-4 bg-emerald-500 rounded-full" />
+                             <div className="w-1 h-4 bg-indigo-500 rounded-full" />
                              Product Summary
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm">
@@ -597,7 +597,7 @@ export default function AddProductForm({ onSuccess, onCancel }: AddProductFormPr
                         />
                     </div>
 
-                    <div className="flex items-center justify-between p-4 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
+                    <div className="flex items-center justify-between p-4 bg-indigo-500/10 rounded-lg border border-indigo-500/20">
                         <div>
                             <Label className="font-medium text-foreground">
                                 Ready to Publish
@@ -615,7 +615,7 @@ export default function AddProductForm({ onSuccess, onCancel }: AddProductFormPr
                         <Button
                             type="submit"
                             disabled={submitting}
-                            className="bg-emerald-500 hover:bg-emerald-600 rounded-lg"
+                            className="bg-indigo-500 hover:bg-indigo-600 rounded-lg"
                         >
                             {submitting ? (
                                 <>

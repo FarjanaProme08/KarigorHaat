@@ -203,8 +203,8 @@ export default function ArtisanMetadataForm({
                                         onClick={() => handleToggleSubCategory(sub.slug)}
                                         className={`px-3 py-1 text-xs rounded-full border transition-all ${
                                             craftsmanshipSubCategories.includes(sub.slug)
-                                                ? "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/10"
-                                                : "border-border bg-background text-muted-foreground hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400"
+                                                ? "bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/10"
+                                                : "border-border bg-background text-muted-foreground hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400"
                                         }`}
                                     >
                                         {sub.name}
@@ -255,13 +255,13 @@ export default function ArtisanMetadataForm({
                             value="AVAILABLE"
                             checked={availabilityStatus === "AVAILABLE"}
                             onChange={() => onAvailabilityStatusChange("AVAILABLE")}
-                            className="w-4 h-4 text-emerald-600 cursor-pointer"
+                            className="w-4 h-4 text-indigo-600 cursor-pointer"
                         />
                         <div className="flex-1">
                             <span className="font-bold text-foreground">Available Now</span>
                             <p className="text-sm text-muted-foreground">You are currently available to take orders</p>
                         </div>
-                        <span className="w-3 h-3 rounded-full bg-emerald-500 shadow-md shadow-emerald-500/20"></span>
+                        <span className="w-3 h-3 rounded-full bg-indigo-500 shadow-md shadow-indigo-500/20"></span>
                     </label>
 
                     {/* Unavailable */}

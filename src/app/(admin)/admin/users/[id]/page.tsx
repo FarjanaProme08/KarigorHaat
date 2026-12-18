@@ -1091,7 +1091,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                 className="bg-slate-900 border-slate-600 text-white min-h-[160px]"
                                 placeholder="Write your message here..."
                             />
-                            <p className="text-xs text-slate-500">Line breaks will be preserved. The email will be wrapped in the Sampurna brand template.</p>
+                            <p className="text-xs text-slate-500">Line breaks will be preserved. The email will be wrapped in the KarigorHaat brand template.</p>
                         </div>
                     </div>
                     <DialogFooter>

@@ -83,7 +83,7 @@ export default function CartPage() {
   if (!mounted) {
     return (
       <div className="min-h-screen bg-white p-8 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
       </div>
     );
   }
@@ -104,7 +104,7 @@ export default function CartPage() {
           </p>
           <Button
             onClick={() => router.push("/products")}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-lg text-lg h-auto"
+            className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg text-lg h-auto"
           >
             Start Shopping
           </Button>
@@ -160,7 +160,7 @@ export default function CartPage() {
                             <h3 className="text-lg font-medium text-gray-900 line-clamp-2">
                               <Link
                                 href={`/products/${item.id}`}
-                                className="hover:text-emerald-600 transition-colors"
+                                className="hover:text-indigo-600 transition-colors"
                               >
                                 {item.title}
                               </Link>
@@ -169,7 +169,7 @@ export default function CartPage() {
                               Sold by {item.artisanName}
                             </p>
                           </div>
-                          <p className="text-lg font-bold text-emerald-600 whitespace-nowrap ml-4">
+                          <p className="text-lg font-bold text-indigo-600 whitespace-nowrap ml-4">
                             {item.currency === "BDT" ? "৳" : "$"}
                             {(item.price * item.quantity).toLocaleString()}
                           </p>
@@ -256,7 +256,7 @@ export default function CartPage() {
                   <div className="border-t border-gray-200 pt-4 mt-4">
                     <div className="flex items-center justify-between text-lg font-bold">
                       <p className="text-gray-900">Total</p>
-                      <p className="text-emerald-600">
+                      <p className="text-indigo-600">
                         {items[0]?.currency === "BDT" ? "৳" : "$"}
                         {total.toLocaleString()}
                       </p>
@@ -270,7 +270,7 @@ export default function CartPage() {
                 {/* Coupon Code Preview */}
                 <div className="border-t border-gray-200 pt-4 mb-4">
                   <p className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-1.5">
-                    <Ticket className="h-4 w-4 text-emerald-600" />
+                    <Ticket className="h-4 w-4 text-indigo-600" />
                     Have a coupon?
                   </p>
                   {appliedCoupon ? (
@@ -358,7 +358,7 @@ export default function CartPage() {
                         : "";
                       router.push(`/checkout${params}`);
                     }}
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-6 text-lg shadow-lg hover:shadow-xl transition-all"
                   >
                     Proceed to Checkout
                   </Button>
@@ -367,7 +367,7 @@ export default function CartPage() {
                 <div className="mt-6 text-center">
                   <Link
                     href="/products"
-                    className="inline-flex items-center text-sm font-medium text-emerald-600 hover:text-emerald-700"
+                    className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-700"
                   >
                     <ArrowLeft className="h-4 w-4 mr-2" />
                     Continue Shopping

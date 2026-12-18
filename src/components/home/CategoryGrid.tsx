@@ -20,7 +20,7 @@ export default function CategoryGrid({ block }: CategoryGridProps) {
         {/* Header */}
         <div className="text-center mb-12">
           {block.subtitle && (
-            <p className="text-emerald-600 font-medium mb-2 uppercase tracking-wide">
+            <p className="text-indigo-600 dark:text-indigo-400 font-medium mb-2 uppercase tracking-wide">
               {block.subtitle}
             </p>
           )}
@@ -40,7 +40,7 @@ export default function CategoryGrid({ block }: CategoryGridProps) {
             <Link
               key={idx}
               href={`/products?category=${encodeURIComponent(cat.slug || cat.name)}`}
-              className="group relative rounded-2xl overflow-hidden aspect-square bg-linear-to-br from-emerald-500/5 to-teal-500/5 dark:from-emerald-500/10 dark:to-teal-500/10 border border-border hover:shadow-xl hover:border-emerald-500/30 transition-all duration-300"
+              className="group relative rounded-2xl overflow-hidden aspect-square bg-linear-to-br from-indigo-500/5 to-orange-500/5 dark:from-indigo-500/10 dark:to-orange-500/10 border border-border hover:shadow-xl hover:border-indigo-500/30 transition-all duration-300"
             >
               {cat.image?.url ? (
                 <>

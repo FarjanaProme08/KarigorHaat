@@ -270,7 +270,7 @@ function VerifyPhoneForm() {
                 placeholder="01XXXXXXXXX"
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
-                className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-emerald-500 focus:ring-emerald-500/20 transition-all"
+                className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all"
                 disabled={isSendingOTP}
                 autoComplete="tel"
               />
@@ -357,7 +357,7 @@ function VerifyPhoneForm() {
             <Button
               type="button"
               variant="ghost"
-              className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
+              className="text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50"
               onClick={handleResendOTP}
               disabled={resendCooldown > 0 || isSendingOTP}
             >

@@ -16,12 +16,12 @@ function useIsMobile() {
   return window.innerWidth < 768;
 }
 
-function getAccentForRole(role?: string): "emerald" | "amber" | "teal" {
+function getAccentForRole(role?: string): "indigo" | "terracotta" {
   switch (role?.toLowerCase()) {
     case "artisan":
-      return "amber";
+      return "terracotta";
     default:
-      return "emerald";
+      return "indigo";
   }
 }
 

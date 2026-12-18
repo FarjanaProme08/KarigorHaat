@@ -94,7 +94,7 @@ export default function GigDetailsPage() {
     <>
       {/* SEO Meta Tags */}
       <Head>
-        <title>{gig.seoTitle || gig.title} | Sampurna</title>
+        <title>{gig.seoTitle || gig.title} | KarigorHaat</title>
         <meta name="description" content={gig.seoDescription || gig.description?.substring(0, 160)} />
         {gig.seoKeywords?.length > 0 && (
           <meta name="keywords" content={gig.seoKeywords.join(", ")} />
@@ -115,7 +115,7 @@ export default function GigDetailsPage() {
                   {gig.artisan?.profile?.avatar?.url ? (
                     <Image src={gig.artisan.profile.avatar.url} alt="" fill className="object-cover" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 font-medium">
+                    <div className="w-full h-full flex items-center justify-center bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 font-medium">
                       {gig.artisan?.firstName?.[0]}
                     </div>
                   )}
@@ -168,7 +168,7 @@ export default function GigDetailsPage() {
                         key={idx}
                         onClick={() => setCurrentImage(idx)}
                         className={`w-16 h-12 rounded-md overflow-hidden flex-shrink-0 border-2 transition ${
-                          currentImage === idx ? "border-emerald-500" : "border-transparent"
+                          currentImage === idx ? "border-indigo-500" : "border-transparent"
                         }`}
                       >
                         <Image src={img.url} alt="" width={64} height={48} className="w-full h-full object-cover" />
@@ -206,7 +206,7 @@ export default function GigDetailsPage() {
                     {gig.faqs.map((faq: any, idx: number) => (
                       <div key={idx} className="border rounded-lg p-4">
                         <p className="font-medium flex items-center gap-2">
-                          <HelpCircle className="w-4 h-4 text-emerald-600" />{faq.question}
+                          <HelpCircle className="w-4 h-4 text-indigo-600" />{faq.question}
                         </p>
                         <p className="text-sm text-muted-foreground mt-1">{faq.answer}</p>
                       </div>
@@ -287,7 +287,7 @@ export default function GigDetailsPage() {
                     </div>
 
                     <Button
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
+                      className="w-full bg-indigo-600 hover:bg-indigo-700 text-white"
                       onClick={handleOrder}
                       disabled={ordering}
                     >

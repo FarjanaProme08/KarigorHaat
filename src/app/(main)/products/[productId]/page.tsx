@@ -177,7 +177,7 @@ export default function ProductDetailPage() {
           <div className="space-y-6">
             {/* Badges */}
             <div className="flex flex-wrap gap-2">
-              <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-medium px-3 py-1 rounded-md border border-emerald-500/20">
+              <span className="bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-medium px-3 py-1 rounded-md border border-indigo-500/20">
                 {product.category}
               </span>
               {product.isCustomOrderEnabled && (
@@ -207,7 +207,7 @@ export default function ProductDetailPage() {
 
             {/* Price */}
             <div className="flex items-baseline gap-3">
-              <p className="text-4xl font-bold text-emerald-600 dark:text-emerald-500">
+              <p className="text-4xl font-bold text-indigo-600 dark:text-indigo-500">
                 {product.price.currency === "BDT" ? "৳" : "$"}
                 {product.price.amount.toLocaleString()}
               </p>
@@ -220,7 +220,7 @@ export default function ProductDetailPage() {
               <span
                 className={`text-sm font-medium ${
                   product.stockQuantity > 0
-                    ? "text-emerald-600 dark:text-emerald-500"
+                    ? "text-indigo-600 dark:text-indigo-500"
                     : "text-red-600 dark:text-red-500"
                 }`}
               >
@@ -379,7 +379,7 @@ export default function ProductDetailPage() {
                 </Button>
                 <Button
                   onClick={handleBuyNow}
-                  className="flex-1 bg-emerald-500 hover:bg-emerald-600 rounded-lg"
+                  className="flex-1 bg-indigo-500 hover:bg-indigo-600 rounded-lg"
                   disabled={product.stockQuantity === 0}
                 >
                   Buy Now
@@ -391,7 +391,7 @@ export default function ProductDetailPage() {
               <div className="pt-2">
                 <Button
                   variant="outline"
-                  className="w-full rounded-lg border-emerald-500/30 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                  className="w-full rounded-lg border-indigo-500/30 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10"
                   onClick={() => {
                     if (!session) {
                       toast.error("Please login to request a custom order");
@@ -408,13 +408,13 @@ export default function ProductDetailPage() {
             )}
 
             {session?.user?.role?.toUpperCase() === "ARTISAN" && (
-              <div className="mt-8 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-start gap-3">
-                <Info className="w-5 h-5 text-emerald-600 mt-0.5" />
+              <div className="mt-8 p-4 bg-indigo-500/10 border border-indigo-500/20 rounded-xl flex items-start gap-3">
+                <Info className="w-5 h-5 text-indigo-600 mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-400">
+                  <p className="text-sm font-semibold text-indigo-800 dark:text-indigo-400">
                     Artisan Preview Mode
                   </p>
-                  <p className="text-xs text-emerald-700 dark:text-emerald-500 mt-1 leading-relaxed">
+                  <p className="text-xs text-indigo-700 dark:text-indigo-500 mt-1 leading-relaxed">
                     You are viewing this product in Artisan mode. To purchase products, please log out and sign in with a Buyer account.
                   </p>
                 </div>
@@ -430,7 +430,7 @@ export default function ProductDetailPage() {
           </CardHeader>
           <CardContent>
             <div className="flex items-start gap-4">
-              <div className="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center text-2xl font-bold text-emerald-600">
+              <div className="w-16 h-16 bg-indigo-500/10 rounded-full flex items-center justify-center text-2xl font-bold text-indigo-600">
                 {artisanName.charAt(0)}
               </div>
               <div className="flex-1">

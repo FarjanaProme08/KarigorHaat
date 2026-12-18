@@ -197,7 +197,7 @@ export default function EditProductForm({ product, onSuccess, onCancel }: EditPr
                         Upload high-quality images. First image will be the cover.
                     </p>
 
-                    <label className="border-2 border-dashed border-border rounded-lg p-8 flex flex-col items-center justify-center cursor-pointer hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all bg-muted/20">
+                    <label className="border-2 border-dashed border-border rounded-lg p-8 flex flex-col items-center justify-center cursor-pointer hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all bg-muted/20">
                         <Upload className="w-10 h-10 text-muted-foreground/40 mb-3" />
                         <p className="text-sm font-medium text-foreground">Click to upload or drag and drop</p>
                         <p className="text-xs text-muted-foreground/60 mt-1">PNG, JPG, WebP up to 10MB each</p>
@@ -214,7 +214,7 @@ export default function EditProductForm({ product, onSuccess, onCancel }: EditPr
 
                 {uploading && (
                     <div className="flex items-center justify-center py-4">
-                        <Loader2 className="w-6 h-6 animate-spin text-emerald-600 mr-2" />
+                        <Loader2 className="w-6 h-6 animate-spin text-indigo-600 mr-2" />
                         <span className="text-muted-foreground">Uploading images...</span>
                     </div>
                 )}
@@ -238,7 +238,7 @@ export default function EditProductForm({ product, onSuccess, onCancel }: EditPr
                                     <X className="w-3.5 h-3.5" />
                                 </button>
                                 {index === 0 && (
-                                    <div className="absolute bottom-2 left-2 bg-emerald-600 text-white text-xs px-2 py-1 rounded-md">
+                                    <div className="absolute bottom-2 left-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded-md">
                                         Cover
                                     </div>
                                 )}
@@ -441,7 +441,7 @@ export default function EditProductForm({ product, onSuccess, onCancel }: EditPr
                 <Button
                     type="submit"
                     disabled={submitting}
-                    className="bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white rounded-lg"
+                    className="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white rounded-lg"
                 >
                     {submitting ? (
                         <>

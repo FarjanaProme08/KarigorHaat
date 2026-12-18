@@ -91,7 +91,7 @@ export default function MilestoneTracker({
                                 {/* Line before */}
                                 {index > 0 && (
                                     <div
-                                        className={`absolute top-4 h-0.5 -translate-y-1/2 ${isCompleted || isCurrent ? "bg-emerald-500" : "bg-gray-200"
+                                        className={`absolute top-4 h-0.5 -translate-y-1/2 ${isCompleted || isCurrent ? "bg-indigo-500" : "bg-gray-200"
                                             }`}
                                         style={{
                                             left: `${(index - 1) * 25 + 12.5}%`,
@@ -103,9 +103,9 @@ export default function MilestoneTracker({
                                 {/* Icon */}
                                 <div
                                     className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center ${isCompleted
-                                        ? "bg-emerald-500 text-white"
+                                        ? "bg-indigo-500 text-white"
                                         : isCurrent
-                                            ? "bg-emerald-100 text-emerald-600 ring-2 ring-emerald-500"
+                                            ? "bg-indigo-100 text-indigo-600 ring-2 ring-indigo-500"
                                             : "bg-gray-100 text-gray-400"
                                         }`}
                                 >
@@ -120,7 +120,7 @@ export default function MilestoneTracker({
 
                                 {/* Label */}
                                 <span
-                                    className={`mt-1 text-[10px] leading-tight font-medium text-center max-w-[60px] ${isCurrent ? "text-emerald-600" : isCompleted ? "text-gray-700" : "text-gray-400"
+                                    className={`mt-1 text-[10px] leading-tight font-medium text-center max-w-[60px] ${isCurrent ? "text-indigo-600" : isCompleted ? "text-gray-700" : "text-gray-400"
                                         }`}
                                 >
                                     {stage.label}
@@ -136,7 +136,7 @@ export default function MilestoneTracker({
                 <div className="bg-gray-50 rounded-lg p-4 mb-4">
                     <p className="text-sm text-gray-600">
                         <span className="font-medium">Current Stage:</span>{" "}
-                        <span className="text-emerald-600 font-semibold">
+                        <span className="text-indigo-600 font-semibold">
                             {STAGES.find(s => s.key === currentStage)?.label}
                         </span>
                     </p>
@@ -153,7 +153,7 @@ export default function MilestoneTracker({
                     disabled={isUpdating}
                     className={`w-full py-3 px-4 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors ${userRole === "BUYER"
                         ? "bg-blue-600 text-white hover:bg-blue-700 disabled:bg-blue-300"
-                        : "bg-emerald-600 text-white hover:bg-emerald-700 disabled:bg-emerald-300"
+                        : "bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-indigo-300"
                         }`}
                 >
                     {isUpdating ? (
@@ -188,7 +188,7 @@ export default function MilestoneTracker({
                     <div className="space-y-2">
                         {stageHistory.map((entry, i) => (
                             <div key={i} className="flex items-center gap-2 text-xs text-gray-500">
-                                <Check className="h-3 w-3 text-emerald-500" />
+                                <Check className="h-3 w-3 text-indigo-500" />
                                 <span className="font-medium text-gray-700">
                                     {STAGES.find(s => s.key === entry.stage)?.label || entry.stage}
                                 </span>

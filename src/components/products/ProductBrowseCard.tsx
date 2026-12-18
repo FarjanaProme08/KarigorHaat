@@ -55,7 +55,7 @@ export default function ProductBrowseCard({ product }: ProductBrowseCardProps) {
                 className={`text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded-sm shadow-xs border ${
                   product.stockQuantity <= 10
                     ? "bg-amber-500/10 text-amber-600 border-amber-500/20"
-                    : "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
+                    : "bg-indigo-500/10 text-indigo-600 border-indigo-500/20"
                 }`}
               >
                 {product.stockQuantity <= 10 ? "Low Stock" : "In Stock"}
@@ -80,7 +80,7 @@ export default function ProductBrowseCard({ product }: ProductBrowseCardProps) {
 
         <CardContent className="pt-4">
           {/* Title */}
-          <h3 className="font-semibold text-foreground mb-1 line-clamp-2 min-h-[3rem] group-hover:text-emerald-600 dark:group-hover:text-emerald-500 transition-colors">
+          <h3 className="font-semibold text-foreground mb-1 line-clamp-2 min-h-[3rem] group-hover:text-indigo-600 dark:group-hover:text-indigo-500 transition-colors">
             {product.title}
           </h3>
 
@@ -104,7 +104,7 @@ export default function ProductBrowseCard({ product }: ProductBrowseCardProps) {
                 className={`text-lg font-bold ${
                   product.stockQuantity === 0
                     ? "text-muted-foreground/50"
-                    : "text-emerald-600 dark:text-emerald-500"
+                    : "text-indigo-600 dark:text-indigo-500"
                 }`}
               >
                 {product.price.currency === "BDT" ? "৳" : "$"}
@@ -180,7 +180,7 @@ function AddButton({ product }: { product: any }) {
       className={`rounded-full h-8 w-8 p-0 ${
         isOutOfStock
           ? "bg-muted text-muted-foreground/30 cursor-not-allowed"
-          : "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+          : "bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400"
       }`}
       disabled={isOutOfStock}
       title={isOutOfStock ? "Out of stock" : "Add to cart"}

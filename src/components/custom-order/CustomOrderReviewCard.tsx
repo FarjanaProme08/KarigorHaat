@@ -60,14 +60,14 @@ export default function CustomOrderReviewCard({
         <>
             <div
                 className={`bg-white border rounded-xl p-6 ${featured
-                        ? "border-emerald-300 shadow-lg ring-2 ring-emerald-100"
+                        ? "border-indigo-300 shadow-lg ring-2 ring-indigo-100"
                         : ""
                     }`}
             >
                 {/* Featured Badge */}
                 {featured && (
                     <div className="flex items-center gap-2 mb-4">
-                        <Badge className="bg-emerald-100 text-emerald-700 border-emerald-200">
+                        <Badge className="bg-indigo-100 text-indigo-700 border-indigo-200">
                             <BadgeCheck className="h-3 w-3 mr-1" />
                             Custom Order Review
                         </Badge>
@@ -137,7 +137,7 @@ export default function CustomOrderReviewCard({
                                 <button
                                     key={index}
                                     onClick={() => setSelectedPhoto(photo.url)}
-                                    className="relative w-20 h-20 rounded-lg overflow-hidden border hover:ring-2 hover:ring-emerald-500 transition-all"
+                                    className="relative w-20 h-20 rounded-lg overflow-hidden border hover:ring-2 hover:ring-indigo-500 transition-all"
                                 >
                                     <Image
                                         src={photo.url}

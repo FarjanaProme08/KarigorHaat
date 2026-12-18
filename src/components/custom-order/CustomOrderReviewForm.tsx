@@ -140,11 +140,11 @@ export default function CustomOrderReviewForm({
                 <h3 className="text-xl font-bold text-gray-900 mb-2">
                     Review Your Custom Order
                 </h3>
-                <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-                    <p className="text-sm text-emerald-800">
+                <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+                    <p className="text-sm text-indigo-800">
                         <span className="font-semibold">Order:</span> {customOrderTitle}
                     </p>
-                    <p className="text-sm text-emerald-700">
+                    <p className="text-sm text-indigo-700">
                         <span className="font-semibold">Artisan:</span> {artisanName}
                     </p>
                 </div>
@@ -225,7 +225,7 @@ export default function CustomOrderReviewForm({
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
                             disabled={uploading}
-                            className="w-24 h-24 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center hover:border-emerald-500 hover:bg-emerald-50 transition-colors disabled:opacity-50"
+                            className="w-24 h-24 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center hover:border-indigo-500 hover:bg-indigo-50 transition-colors disabled:opacity-50"
                         >
                             {uploading ? (
                                 <Loader2 className="h-6 w-6 text-gray-400 animate-spin" />
@@ -320,7 +320,7 @@ export default function CustomOrderReviewForm({
                 <Button
                     type="submit"
                     disabled={submitting || uploading}
-                    className="bg-emerald-600 hover:bg-emerald-700"
+                    className="bg-indigo-600 hover:bg-indigo-700"
                 >
                     {submitting ? (
                         <>

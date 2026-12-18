@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sampurna - Empowering Rural Artisans",
-  description: "Connect with talented rural women artisans. Discover handcrafted treasures, support fair trade, and celebrate authentic craftsmanship.",
+  title: "KarigorHaat - Multi-Vendor Handicraft & Custom Order Marketplace",
+  description: "Discover authentic handmade crafts from skilled artisans, shop ready-made goods, and collaborate directly on custom craft orders.",
 };
 
 import { Providers } from "@/components/Providers";

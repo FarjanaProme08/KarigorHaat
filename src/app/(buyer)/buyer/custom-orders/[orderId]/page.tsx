@@ -122,7 +122,7 @@ const statusConfig: Record<string, { label: string; color: string }> = {
   },
   ACTIVE: {
     label: "Active",
-    color: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
+    color: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20",
   },
   IN_PROGRESS: {
     label: "In Progress",
@@ -219,7 +219,7 @@ export default function BuyerCustomOrderDetailPage({
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
       </div>
     );
   }
@@ -412,7 +412,7 @@ export default function BuyerCustomOrderDetailPage({
 
               <button
                 onClick={() => setShowDetailsModal(true)}
-                className="mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 rounded-lg transition-colors border border-emerald-500/20 font-bold"
+                className="mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 rounded-lg transition-colors border border-indigo-500/20 font-bold"
               >
                 <Info className="h-4 w-4" />View Details
               </button>
@@ -422,12 +422,12 @@ export default function BuyerCustomOrderDetailPage({
             {(order.budgetMin || order.budgetMax) && (
               <div className="border-t pt-6">
                 <h3 className="font-bold text-foreground mb-3">Budget Range</h3>
-                <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4">
+                <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-1">
-                    <DollarSign className="h-5 w-5 text-emerald-600" />
+                    <DollarSign className="h-5 w-5 text-indigo-600" />
                     <p className="text-sm text-muted-foreground">Budget</p>
                   </div>
-                  <p className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">
+                  <p className="text-2xl font-bold text-indigo-700 dark:text-indigo-400">
                     {order.budgetMin && `৳${order.budgetMin.amount.toLocaleString()}`}
                     {order.budgetMin && order.budgetMax && " - "}
                     {order.budgetMax && `৳${order.budgetMax.amount.toLocaleString()}`}
@@ -440,13 +440,13 @@ export default function BuyerCustomOrderDetailPage({
             {allProposals.length > 0 && (
               <div className="border-t pt-6">
                 <h3 className="font-bold text-foreground mb-3 flex items-center gap-2">
-                  <Send className="h-4 w-4 text-emerald-600" />
+                  <Send className="h-4 w-4 text-indigo-600" />
                   Offers ({allProposals.length})
                 </h3>
                 <div className="space-y-6">
                   {allProposals.map((p) => (
                     <div key={p._id} className={`rounded-xl border p-4 ${
-                      p.status === "ACCEPTED" ? "bg-emerald-500/10 border-emerald-500/20" :
+                      p.status === "ACCEPTED" ? "bg-indigo-500/10 border-indigo-500/20" :
                       p.status === "REJECTED" ? "bg-red-500/10 border-red-500/20" :
                       "bg-amber-500/10 border-amber-500/20"
                     }`}>
@@ -462,7 +462,7 @@ export default function BuyerCustomOrderDetailPage({
                           <p className="text-[10px] text-muted-foreground">{new Date(p.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</p>
                         </div>
                         <Badge className={`text-[10px] shrink-0 ${
-                          p.status === "ACCEPTED" ? "bg-emerald-100 text-emerald-700" :
+                          p.status === "ACCEPTED" ? "bg-indigo-100 text-indigo-700" :
                           p.status === "REJECTED" ? "bg-red-100 text-red-700" :
                           "bg-amber-100 text-amber-700"
                         }`}>
@@ -498,7 +498,7 @@ export default function BuyerCustomOrderDetailPage({
                           <button
                             onClick={() => handleProposalAction(p._id, "accept")}
                             disabled={respondingProposal === p._id}
-                            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg transition-colors disabled:opacity-50"
+                            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-lg transition-colors disabled:opacity-50"
                           >
                             <CheckCircle2 className="h-4 w-4" />
                             {respondingProposal === p._id ? "..." : "Accept"}
@@ -557,7 +557,7 @@ export default function BuyerCustomOrderDetailPage({
                       </div>
                     )}
 
-                    <Link href={`/artisan/${artisan._id}`} className="inline-flex items-center gap-1 text-sm text-emerald-600 hover:text-emerald-700 font-medium">
+                    <Link href={`/artisan/${artisan._id}`} className="inline-flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium">
                       <ExternalLink className="h-4 w-4" />View Portfolio
                     </Link>
                   </CardContent>
@@ -598,10 +598,10 @@ export default function BuyerCustomOrderDetailPage({
                     onCancel={() => setShowReviewForm(false)}
                   />
                 ) : (
-                  <div className="bg-emerald-500/10 rounded-lg p-4 border border-emerald-500/20">
-                    <h4 className="font-semibold text-emerald-600 dark:text-emerald-400 mb-2">🎉 Order Completed!</h4>
+                  <div className="bg-indigo-500/10 rounded-lg p-4 border border-indigo-500/20">
+                    <h4 className="font-semibold text-indigo-600 dark:text-indigo-400 mb-2">🎉 Order Completed!</h4>
                     <p className="text-sm text-muted-foreground mb-3">Share your experience and help other buyers discover this artisan.</p>
-                    <Button onClick={() => setShowReviewForm(true)} className="w-full bg-emerald-600 hover:bg-emerald-700">
+                    <Button onClick={() => setShowReviewForm(true)} className="w-full bg-indigo-600 hover:bg-indigo-700">
                       <Star className="h-4 w-4 mr-2" />Leave a Review
                     </Button>
                   </div>
@@ -658,10 +658,10 @@ export default function BuyerCustomOrderDetailPage({
               {(order.budgetMin || order.budgetMax) && (
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                    <DollarSign className="h-5 w-5 text-emerald-600" />Budget Range
+                    <DollarSign className="h-5 w-5 text-indigo-600" />Budget Range
                   </h3>
-                  <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4">
-                    <p className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">
+                  <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4">
+                    <p className="text-2xl font-bold text-indigo-700 dark:text-indigo-400">
                       {order.budgetMin && `৳${order.budgetMin.amount.toLocaleString()}`}
                       {order.budgetMin && order.budgetMax && " - "}
                       {order.budgetMax && `৳${order.budgetMax.amount.toLocaleString()}`}
@@ -769,7 +769,7 @@ export default function BuyerCustomOrderDetailPage({
             </div>
 
             <div className="sticky bottom-0 bg-card border-t border-border px-6 py-4">
-              <button onClick={() => setShowDetailsModal(false)} className="w-full px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg transition-colors shadow-lg shadow-emerald-500/20">Close</button>
+              <button onClick={() => setShowDetailsModal(false)} className="w-full px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors shadow-lg shadow-indigo-500/20">Close</button>
             </div>
           </div>
         </div>

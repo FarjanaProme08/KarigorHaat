@@ -162,7 +162,7 @@ export default function ArtisanProfilePage() {
                                 {/* Availability Status Badge */}
                                 <div className="mb-4">
                                     {(!profile.artisanMetadata?.availabilityStatus || profile.artisanMetadata?.availabilityStatus === "AVAILABLE") && (
-                                        <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 px-4 py-1">
+                                        <Badge variant="outline" className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20 px-4 py-1">
                                             <CheckCircle2 className="mr-2 h-4 w-4" />
                                             Available Now
                                         </Badge>
@@ -198,7 +198,7 @@ export default function ArtisanProfilePage() {
                                             <Mail className="h-4 w-4 text-muted-foreground" />
                                             <span>{profile.email}</span>
                                              {profile.isEmailVerified ? (
-                                                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 ml-2">
+                                                <Badge variant="outline" className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20 ml-2">
                                                     <CheckCircle2 className="mr-1 h-3 w-3" />
                                                     Verified
                                                 </Badge>
@@ -216,7 +216,7 @@ export default function ArtisanProfilePage() {
                                             <Phone className="h-4 w-4 text-muted-foreground" />
                                             <span>{profile.mobile}</span>
                                              {profile.isMobileVerified ? (
-                                                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 ml-2">
+                                                <Badge variant="outline" className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20 ml-2">
                                                     <CheckCircle2 className="mr-1 h-3 w-3" />
                                                     Verified
                                                 </Badge>
@@ -277,7 +277,7 @@ export default function ArtisanProfilePage() {
                                 {profile.artisanMetadata?.isCustomOrderAvailable ? (
                                     <div className="space-y-2">
                                          <div className="flex items-center gap-2">
-                                             <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20">
+                                             <Badge variant="outline" className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20">
                                                  <CheckCircle2 className="mr-1 h-3 w-3" />
                                                  Available for Custom Orders
                                              </Badge>

@@ -138,8 +138,8 @@ export default function BuyerCustomOrdersPage() {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <div className="relative inline-flex">
-            <div className="w-16 h-16 rounded-full border-4 border-emerald-100 animate-pulse" />
-            <Sparkles className="h-6 w-6 text-emerald-600 absolute inset-0 m-auto animate-spin" />
+            <div className="w-16 h-16 rounded-full border-4 border-indigo-100 animate-pulse" />
+            <Sparkles className="h-6 w-6 text-indigo-600 absolute inset-0 m-auto animate-spin" />
           </div>
           <p className="text-muted-foreground mt-4 text-sm font-medium">Loading your orders...</p>
         </div>
@@ -154,18 +154,18 @@ export default function BuyerCustomOrdersPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div className="relative group">
             <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-400 dark:from-emerald-400 dark:via-teal-300 dark:to-emerald-200 drop-shadow-sm">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-orange-500 to-indigo-400 dark:from-indigo-400 dark:via-orange-300 dark:to-indigo-200 drop-shadow-sm">
                 Custom Orders
               </span>
             </h1>
-            <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-lg blur opacity-10 group-hover:opacity-20 transition duration-1000 group-hover:duration-200"></div>
+            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-600 to-orange-600 rounded-lg blur opacity-10 group-hover:opacity-20 transition duration-1000 group-hover:duration-200"></div>
             <p className="text-muted-foreground mt-2 text-lg font-medium max-w-2xl">
               Commission unique handcrafted items from skilled artisans
             </p>
           </div>
           <Link
             href="/gigs"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold rounded-xl hover:from-emerald-700 hover:to-teal-700 transition-all shadow-lg hover:shadow-xl text-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-orange-600 text-white font-semibold rounded-xl hover:from-indigo-700 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl text-sm"
           >
             <Search className="h-4 w-4" />
             Browse Services
@@ -183,7 +183,7 @@ export default function BuyerCustomOrdersPage() {
                 onClick={() => setActiveTab(tab.value)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
                   isActive
-                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-500/20"
+                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
                     : "bg-card text-muted-foreground hover:bg-accent border border-border"
                 }`}
               >
@@ -206,7 +206,7 @@ export default function BuyerCustomOrdersPage() {
         {/* Content */}
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
+            <Loader2 className="h-6 w-6 animate-spin text-indigo-600" />
           </div>
         ) : error ? (
           <div className="bg-red-50 border border-red-200 rounded-xl p-6 flex items-center gap-3">
@@ -229,7 +229,7 @@ export default function BuyerCustomOrdersPage() {
             {activeTab === "all" && (
               <Link
                 href="/gigs"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors text-sm"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-indigo-600 text-white font-medium rounded-xl hover:bg-indigo-700 transition-colors text-sm"
               >
                 <Search className="h-4 w-4" />
                 Browse Services

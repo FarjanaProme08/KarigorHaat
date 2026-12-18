@@ -121,7 +121,7 @@ const statusConfig: Record<string, { label: string; color: string }> = {
   ACTIVE: {
     label: "Active",
     color:
-      "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
+      "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20",
   },
   IN_PROGRESS: {
     label: "In Progress",
@@ -497,14 +497,14 @@ export default function ArtisanCustomOrderDetailPage({
                   <div className="space-y-2 mb-3">
                     {myProposals.map((p) => (
                       <div key={p._id} className={`rounded-lg p-3 border text-sm ${
-                        p.status === "ACCEPTED" ? "bg-emerald-50 border-emerald-200" :
+                        p.status === "ACCEPTED" ? "bg-indigo-50 border-indigo-200" :
                         p.status === "REJECTED" ? "bg-red-50 border-red-200" :
                         "bg-amber-50 border-amber-200"
                       }`}>
                         <div className="flex items-center justify-between mb-1">
                           <span className="font-bold text-foreground">৳{p.price.amount.toLocaleString()}</span>
                           <Badge className={`text-[10px] ${
-                            p.status === "ACCEPTED" ? "bg-emerald-100 text-emerald-700" :
+                            p.status === "ACCEPTED" ? "bg-indigo-100 text-indigo-700" :
                             p.status === "REJECTED" ? "bg-red-100 text-red-700" :
                             "bg-amber-100 text-amber-700"
                           }`}>
@@ -676,7 +676,7 @@ export default function ArtisanCustomOrderDetailPage({
               {(order.budgetMin || order.budgetMax) && (
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                    <DollarSign className="h-5 w-5 text-emerald-600" />Budget Range
+                    <DollarSign className="h-5 w-5 text-indigo-600" />Budget Range
                   </h3>
                   <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
                     <p className="text-2xl font-bold text-amber-700 dark:text-amber-400">
@@ -791,7 +791,7 @@ export default function ArtisanCustomOrderDetailPage({
             </div>
 
             <div className="sticky bottom-0 bg-white border-t px-6 py-4">
-              <button onClick={() => setShowDetailsModal(false)} className="w-full px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg transition-colors">Close</button>
+              <button onClick={() => setShowDetailsModal(false)} className="w-full px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors">Close</button>
             </div>
           </div>
         </div>

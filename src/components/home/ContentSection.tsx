@@ -33,7 +33,7 @@ export default function ContentSection({ block }: ContentSectionProps) {
         <div className="flex items-end justify-between mb-8">
           <div>
             {subtitle && (
-              <p className="text-emerald-600 font-medium mb-2 uppercase tracking-wide">
+              <p className="text-indigo-600 dark:text-indigo-400 font-medium mb-2 uppercase tracking-wide">
                 {subtitle}
               </p>
             )}
@@ -43,7 +43,7 @@ export default function ContentSection({ block }: ContentSectionProps) {
           </div>
           <Link
             href={isProduct ? "/products" : "/artisans"}
-            className="hidden md:flex items-center gap-2 text-emerald-600 font-medium hover:text-emerald-700 transition"
+            className="hidden md:flex items-center gap-2 text-indigo-600 font-medium hover:text-indigo-700 transition"
           >
             View All <ArrowRight className="h-4 w-4" />
           </Link>
@@ -94,7 +94,7 @@ export default function ContentSection({ block }: ContentSectionProps) {
         <div className="mt-8 text-center md:hidden">
           <Link
             href={isProduct ? "/products" : "/artisans"}
-            className="inline-flex items-center gap-2 text-emerald-600 font-medium hover:text-emerald-700 transition"
+            className="inline-flex items-center gap-2 text-indigo-600 font-medium hover:text-indigo-700 transition"
           >
             View All <ArrowRight className="h-4 w-4" />
           </Link>

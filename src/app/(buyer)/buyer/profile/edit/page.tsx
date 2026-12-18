@@ -292,7 +292,7 @@ export default function BuyerProfileEditPage() {
           <Card className="border-border/50 bg-card/50 backdrop-blur-sm overflow-hidden">
             <CardHeader className="border-b border-border/30 pb-4">
               <CardTitle className="flex items-center gap-2 text-xl">
-                <Phone className="h-5 w-5 text-emerald-500" />
+                <Phone className="h-5 w-5 text-indigo-500" />
                 Phone Number
               </CardTitle>
             </CardHeader>
@@ -312,7 +312,7 @@ export default function BuyerProfileEditPage() {
                       className={`h-11 ${phoneError ? "border-red-500 focus-visible:ring-red-500" : "border-border/50 bg-background/50"}`}
                     />
                     {isMobileVerified && (
-                      <div className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-500">
+                      <div className="absolute right-3 top-1/2 -translate-y-1/2 text-indigo-500">
                         <CheckCircle2 className="h-4 w-4" />
                       </div>
                     )}

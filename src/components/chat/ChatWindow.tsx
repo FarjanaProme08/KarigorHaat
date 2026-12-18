@@ -77,23 +77,36 @@ interface ChatWindowProps {
   threadId: string;
   onClose?: () => void;
   className?: string;
-  accentColor?: "emerald" | "amber" | "teal";
+  accentColor?: "indigo" | "terracotta" | "emerald" | "amber" | "teal";
 }
 
 // ============================================================================
 // Accent color mapping
 // ============================================================================
 
+const INDIGO_CHAT = {
+  bubble: "bg-indigo-600 text-white rounded-2xl rounded-tr-sm shadow-sm",
+  sendBtn: "bg-indigo-600 hover:bg-indigo-700",
+  attachHover: "hover:text-indigo-600",
+  typing: "text-indigo-600",
+  offerBtn:
+    "bg-indigo-600/10 text-indigo-700 border-indigo-600/20 hover:bg-indigo-600/20 dark:text-indigo-400",
+  offerBanner: "bg-indigo-600/10 border-indigo-600/20 text-indigo-700 dark:text-indigo-400",
+};
+
+const TERRACOTTA_CHAT = {
+  bubble: "bg-orange-600 text-white rounded-2xl rounded-tr-sm shadow-sm",
+  sendBtn: "bg-orange-600 hover:bg-orange-700",
+  attachHover: "hover:text-orange-600",
+  typing: "text-orange-600",
+  offerBtn: "bg-orange-600/10 text-orange-700 border-orange-600/20 hover:bg-orange-600/20 dark:text-orange-400",
+  offerBanner: "bg-orange-600/10 border-orange-600/20 text-orange-700 dark:text-orange-400",
+};
+
 const accentMap = {
-  emerald: {
-    bubble: "bg-primary text-primary-foreground rounded-2xl rounded-tr-sm shadow-sm",
-    sendBtn: "bg-primary hover:bg-primary/90",
-    attachHover: "hover:text-primary",
-    typing: "text-primary",
-    offerBtn:
-      "bg-primary/10 text-primary border-primary/20 hover:bg-primary/20",
-    offerBanner: "bg-primary/10 border-primary/20 text-primary",
-  },
+  indigo: INDIGO_CHAT,
+  emerald: INDIGO_CHAT,
+  terracotta: TERRACOTTA_CHAT,
   amber: {
     bubble: "bg-amber-500 text-white rounded-2xl rounded-tr-sm shadow-sm",
     sendBtn: "bg-amber-500 hover:bg-amber-600",
@@ -102,14 +115,7 @@ const accentMap = {
     offerBtn: "bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/20 dark:text-amber-400",
     offerBanner: "bg-amber-500/10 border-amber-500/20 text-amber-600 dark:text-amber-400",
   },
-  teal: {
-    bubble: "bg-teal-600 text-white rounded-2xl rounded-tr-sm shadow-sm",
-    sendBtn: "bg-teal-600 hover:bg-teal-700",
-    attachHover: "hover:text-teal-600",
-    typing: "text-teal-600",
-    offerBtn: "bg-teal-600/10 text-teal-700 border-teal-600/20 hover:bg-teal-600/20 dark:text-teal-400",
-    offerBanner: "bg-teal-600/10 border-teal-600/20 text-teal-700 dark:text-teal-400",
-  },
+  teal: TERRACOTTA_CHAT,
 };
 
 // ============================================================================
@@ -798,7 +804,7 @@ export function ChatWindow({
             <h4 className="text-sm font-bold text-foreground truncate leading-tight">
               {productData.title}
             </h4>
-            <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+            <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
               {productData.price.currency === "BDT" ? "৳" : "$"}
               {productData.price.amount.toLocaleString()}
             </p>

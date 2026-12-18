@@ -94,7 +94,7 @@ export default function HomePopup({ block }: HomePopupProps) {
             )}
             {slide.link && (
               <Link href={slide.link} onClick={() => setOpen(false)}>
-                <Button className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2">
+                <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2">
                   {slide.buttonText || "Learn More"}
                 </Button>
               </Link>

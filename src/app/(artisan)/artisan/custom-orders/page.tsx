@@ -180,11 +180,11 @@ export default function ArtisanCustomOrdersPage() {
             </TabsTrigger>
             <TabsTrigger 
               value="completed" 
-              className="shrink-0 min-w-fit data-[state=active]:bg-background data-[state=active]:text-emerald-600 dark:data-[state=active]:text-emerald-400"
+              className="shrink-0 min-w-fit data-[state=active]:bg-background data-[state=active]:text-indigo-600 dark:data-[state=active]:text-indigo-400"
             >
               Completed
               {getCount("COMPLETED") > 0 && (
-                <span className="ml-1.5 bg-emerald-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                <span className="ml-1.5 bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                   {getCount("COMPLETED")}
                 </span>
               )}

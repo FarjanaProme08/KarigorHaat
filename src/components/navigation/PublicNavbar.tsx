@@ -15,12 +15,6 @@ import {
   Info,
   ShoppingCart,
   MessageCircle,
-  MessageSquare,
-  Settings,
-  HeadphonesIcon,
-  Package,
-  Shirt,
-  Briefcase,
   User,
 } from "lucide-react";
 import { useChatStore } from "@/lib/chatStore";
@@ -42,9 +36,9 @@ interface NavLink {
 const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home", icon: <Home className="h-4 w-4" /> },
   {
-    href: "/gigs",
-    label: "Services",
-    icon: <Briefcase className="h-4 w-4" />,
+    href: "/products",
+    label: "Products",
+    icon: <ShoppingBag className="h-4 w-4" />,
   },
   {
     href: "/artisans",
@@ -52,11 +46,10 @@ const NAV_LINKS: NavLink[] = [
     icon: <Palette className="h-4 w-4" />,
   },
   {
-    href: "/products",
-    label: "Products",
-    icon: <ShoppingBag className="h-4 w-4" />,
+    href: "/buyer/custom-orders",
+    label: "Custom Orders",
+    icon: <Palette className="h-4 w-4" />,
   },
-
   { href: "/about", label: "About", icon: <Info className="h-4 w-4" /> },
 ];
 
@@ -64,13 +57,13 @@ const ROLE_CONFIG: Record<
   string,
   { label: string; color: string; dashboardPath: string }
 > = {
-  admin: { label: "Admin", color: "bg-purple-500", dashboardPath: "/admin" },
+  admin: { label: "Admin", color: "bg-indigo-700", dashboardPath: "/admin" },
   artisan: {
     label: "Artisan",
-    color: "bg-amber-500",
+    color: "bg-orange-600",
     dashboardPath: "/artisan",
   },
-  buyer: { label: "Buyer", color: "bg-emerald-500", dashboardPath: "/buyer" },
+  buyer: { label: "Buyer", color: "bg-indigo-600", dashboardPath: "/buyer" },
 };
 
 // ============================================================================
@@ -161,9 +154,14 @@ export default function PublicNavbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center hover:opacity-80 transition-opacity"
+            className="flex items-center gap-2 hover:opacity-85 transition-opacity"
           >
-            <img src="/logo.png" alt="Sampurna" className="h-9 sm:h-10" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
+              <Palette className="h-5 w-5" />
+            </span>
+            <span className="text-xl font-bold tracking-tight text-foreground">
+              Karigor<span className="text-indigo-600 dark:text-indigo-400">Haat</span>
+            </span>
           </Link>
 
           {/* Desktop Nav */}
@@ -179,7 +177,7 @@ export default function PublicNavbar() {
                   href={link.href}
                   className={`px-4 py-2 text-sm font-medium rounded-lg transition-all ${
                     isActive
-                      ? "text-emerald-600 bg-emerald-500/10"
+                      ? "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10"
                       : "text-muted-foreground hover:text-foreground hover:bg-accent"
                   }`}
                 >
@@ -200,7 +198,7 @@ export default function PublicNavbar() {
                       ? "/artisan/messages"
                       : "/buyer/messages"
                   }
-                  className="p-2 text-muted-foreground hover:text-emerald-600 hover:bg-accent rounded-full transition-colors relative"
+                  className="p-2 text-muted-foreground hover:text-indigo-600 hover:bg-accent rounded-full transition-colors relative"
                 >
                   <MessageCircle className="h-5 w-5" />
                   {/* Badge */}
@@ -217,7 +215,7 @@ export default function PublicNavbar() {
               <div className="flex items-center gap-2 mr-2">
                 <Link
                   href="/cart"
-                  className="relative p-2 text-muted-foreground hover:text-emerald-600 transition-colors"
+                  className="relative p-2 text-muted-foreground hover:text-indigo-600 transition-colors"
                 >
                   <ShoppingCart className="h-5 w-5" />
                   {mounted && itemCount > 0 && (
@@ -295,20 +293,12 @@ export default function PublicNavbar() {
                             Profile
                           </Link>
                           <Link
-                            href="/buyer/orders"
+                            href="/cart"
                             className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-accent"
                             onClick={() => setIsDropdownOpen(false)}
                           >
-                            <Package className="h-4 w-4 text-muted-foreground" />
-                            My Orders
-                          </Link>
-                          <Link
-                            href="/gigs"
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-accent"
-                            onClick={() => setIsDropdownOpen(false)}
-                          >
-                            <Briefcase className="h-4 w-4 text-muted-foreground" />
-                            Browse Services
+                            <ShoppingCart className="h-4 w-4 text-muted-foreground" />
+                            My Cart
                           </Link>
                           <Link
                             href="/buyer/custom-orders"
@@ -319,12 +309,12 @@ export default function PublicNavbar() {
                             Custom Orders
                           </Link>
                           <Link
-                            href="/buyer/support"
+                            href="/buyer/messages"
                             className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-accent"
                             onClick={() => setIsDropdownOpen(false)}
                           >
-                            <HeadphonesIcon className="h-4 w-4 text-muted-foreground" />
-                            Support
+                            <MessageCircle className="h-4 w-4 text-muted-foreground" />
+                            Messages
                           </Link>
                         </>
                       )}
@@ -351,7 +341,7 @@ export default function PublicNavbar() {
                 </Link>
                 <Link
                   href="/signup"
-                  className="bg-emerald-500 text-white px-4 sm:px-5 py-2 rounded-full text-sm font-medium hover:bg-emerald-600 shadow-sm"
+                  className="bg-indigo-600 text-white px-4 sm:px-5 py-2 rounded-full text-sm font-medium hover:bg-indigo-700 shadow-sm"
                 >
                   Sign up
                 </Link>
@@ -406,7 +396,7 @@ export default function PublicNavbar() {
               onClick={() => setIsMobileMenuOpen(false)}
               className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium ${
                 pathname === link.href
-                  ? "text-emerald-600 bg-emerald-500/10"
+                  ? "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10"
                   : "text-foreground hover:bg-accent"
               }`}
             >
@@ -447,7 +437,7 @@ export default function PublicNavbar() {
             <Link
               href="/signup"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block w-full text-center px-4 py-3 rounded-lg text-sm font-medium text-white bg-emerald-500 hover:bg-emerald-600"
+              className="block w-full text-center px-4 py-3 rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700"
             >
               Sign up
             </Link>

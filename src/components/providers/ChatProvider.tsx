@@ -190,9 +190,9 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
           }
 
           // Tab Title Update
-          document.title = `(1) New Message - Sampurna`;
+          document.title = `(1) New Message - KarigorHaat`;
           setTimeout(() => {
-            document.title = "Sampurna - Empowering Rural Artisans";
+            document.title = "KarigorHaat - Handicraft & Custom Order Marketplace";
           }, 5000);
 
           // Open floating chat popup on desktop (only for messaging threads, not support)
@@ -252,7 +252,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
 
         document.title = `(${useNotificationStore.getState().unreadCount}) New Notification`;
         setTimeout(() => {
-          document.title = "Sampurna - Empowering Rural Artisans";
+          document.title = "KarigorHaat - Handicraft & Custom Order Marketplace";
         }, 5000);
       }
 

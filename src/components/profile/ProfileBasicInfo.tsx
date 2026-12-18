@@ -110,7 +110,7 @@ export default function ProfileBasicInfo({
                             />
                             <div className="absolute right-2 top-1/2 -translate-y-1/2">
                                 {isEmailVerified ? (
-                                    <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20">
+                                    <Badge variant="outline" className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20">
                                         <CheckCircle2 className="mr-1 h-3 w-3" />
                                         Verified
                                     </Badge>
@@ -140,7 +140,7 @@ export default function ProfileBasicInfo({
                             />
                             <div className="absolute right-2 top-1/2 -translate-y-1/2">
                                 {isMobileVerified ? (
-                                    <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20">
+                                    <Badge variant="outline" className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20">
                                         <CheckCircle2 className="mr-1 h-3 w-3" />
                                         Verified
                                     </Badge>

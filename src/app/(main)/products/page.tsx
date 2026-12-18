@@ -62,11 +62,11 @@ function FilterChip({
   onRemove: () => void;
 }) {
   return (
-    <span className="inline-flex items-center gap-1 px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full text-sm font-medium border border-emerald-500/20 transition-all hover:bg-emerald-500/20">
+    <span className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-full text-sm font-medium border border-indigo-500/20 transition-all hover:bg-indigo-500/20">
       {label}
       <button
         onClick={onRemove}
-        className="ml-0.5 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+        className="ml-0.5 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
       >
         <X className="h-3 w-3" />
       </button>
@@ -284,13 +284,13 @@ function ProductContent() {
           <div className="hidden sm:flex border border-border rounded-xl overflow-hidden shadow-xs">
             <button
               onClick={() => setViewMode("grid")}
-              className={`p-2.5 transition-colors ${viewMode === "grid" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : "bg-background text-muted-foreground/50 hover:text-muted-foreground"}`}
+              className={`p-2.5 transition-colors ${viewMode === "grid" ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400" : "bg-background text-muted-foreground/50 hover:text-muted-foreground"}`}
             >
               <Grid3X3 className="h-5 w-5" />
             </button>
             <button
               onClick={() => setViewMode("list")}
-              className={`p-2.5 transition-colors ${viewMode === "list" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : "bg-background text-muted-foreground/50 hover:text-muted-foreground"}`}
+              className={`p-2.5 transition-colors ${viewMode === "list" ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400" : "bg-background text-muted-foreground/50 hover:text-muted-foreground"}`}
             >
               <List className="h-5 w-5" />
             </button>
@@ -305,7 +305,7 @@ function ProductContent() {
             <SlidersHorizontal className="h-4 w-4 mr-2" />
             Filters
             {activeFilterCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 bg-emerald-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-1.5 bg-indigo-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
                 {activeFilterCount}
               </span>
             )}
@@ -381,7 +381,7 @@ function ProductContent() {
               {activeFilterCount > 0 && (
                 <button
                   onClick={handleClearFilters}
-                  className="text-xs text-emerald-600 dark:text-emerald-500 hover:underline"
+                  className="text-xs text-indigo-600 dark:text-indigo-500 hover:underline"
                 >
                   Reset
                 </button>
@@ -632,7 +632,7 @@ function ProductContent() {
                           onClick={() => setPage(pageNum)}
                           className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${
                             page === pageNum
-                              ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/20"
+                              ? "bg-indigo-500 text-white shadow-md shadow-indigo-500/20"
                               : "text-muted-foreground hover:bg-muted border border-transparent hover:border-border"
                           }`}
                         >

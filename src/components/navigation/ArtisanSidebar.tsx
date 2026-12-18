@@ -7,20 +7,13 @@ import {
   BarChart3,
   Palette,
   LayoutList,
-  ClipboardList,
   ShoppingBag,
-  PackageOpen,
-  Ticket,
-  Wallet,
   MessageCircle,
-  Star,
-  HeadphonesIcon,
   Settings,
   LogOut,
   X,
   ChevronRight,
   Home,
-  UserPen,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -44,15 +37,8 @@ interface ArtisanSidebarProps {
 const NAV_ITEMS: NavItem[] = [
   { href: "/artisan", label: "Dashboard", icon: BarChart3, exact: true },
   { href: "/artisan/products", label: "Products", icon: LayoutList },
-  { href: "/artisan/orders", label: "Orders", icon: ClipboardList },
   { href: "/artisan/custom-orders", label: "Custom Orders", icon: ShoppingBag },
-  { href: "/artisan/inventory", label: "Inventory", icon: PackageOpen },
-  { href: "/artisan/coupons", label: "Coupons", icon: Ticket },
-  { href: "/artisan/earnings", label: "My Earnings", icon: Wallet },
   { href: "/artisan/messages", label: "Messages", icon: MessageCircle },
-  { href: "/artisan/reviews", label: "Reviews", icon: Star },
-  { href: "/portfolio", label: "My Portfolio", icon: Palette },
-  { href: "/artisan/support", label: "Support", icon: HeadphonesIcon },
   { href: "/artisan/profile", label: "Profile", icon: Settings },
 ];
 
@@ -98,7 +84,12 @@ export default function ArtisanSidebar({ isOpen, onClose, isHidden }: ArtisanSid
         {/* Header */}
         <div className="h-16 px-6 flex items-center justify-between border-b border-border shrink-0">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/logo.png" alt="Sampurna" className="h-8" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
+              <Palette className="h-4 w-4" />
+            </span>
+            <span className="text-lg font-bold tracking-tight text-foreground">
+              Karigor<span className="text-indigo-600 dark:text-indigo-400">Haat</span>
+            </span>
           </Link>
           <button
             onClick={onClose}
@@ -116,14 +107,14 @@ export default function ArtisanSidebar({ isOpen, onClose, isHidden }: ArtisanSid
         {/* User Profile Summary */}
         <div className="p-4 border-b border-border bg-muted/30">
           <div className="flex items-center gap-3 p-2 rounded-xl bg-background border border-border shadow-sm">
-            <div className="h-10 w-10 rounded-full bg-amber-500 flex items-center justify-center text-white font-bold shadow-inner">
+            <div className="h-10 w-10 rounded-full bg-orange-600 flex items-center justify-center text-white font-bold shadow-inner">
               {userInitial}
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-foreground truncate">
                 {userName}
               </p>
-              <p className="text-xs text-amber-600 dark:text-amber-400 font-medium tracking-wide uppercase">
+              <p className="text-xs text-orange-600 dark:text-orange-400 font-medium tracking-wide uppercase">
                 Artisan
               </p>
             </div>
@@ -142,19 +133,19 @@ export default function ArtisanSidebar({ isOpen, onClose, isHidden }: ArtisanSid
                 onClick={() => onClose()}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${
                   active
-                    ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-sm border border-amber-500/20"
+                    ? "bg-orange-500/10 text-orange-600 dark:text-orange-400 shadow-sm border border-orange-500/20"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 <Icon
                   className={`h-5 w-5 transition-colors ${
-                    active ? "text-amber-500" : "text-muted-foreground/60 group-hover:text-foreground"
+                    active ? "text-orange-600 dark:text-orange-400" : "text-muted-foreground/60 group-hover:text-foreground"
                   }`}
                 />
                 <span className="flex-1">{item.label}</span>
                 {item.badge}
                 {active && (
-                  <ChevronRight className="h-4 w-4 text-amber-500/50" />
+                  <ChevronRight className="h-4 w-4 text-orange-500/50" />
                 )}
               </Link>
             );

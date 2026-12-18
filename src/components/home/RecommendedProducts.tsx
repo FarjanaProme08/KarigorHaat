@@ -30,7 +30,7 @@ export default function RecommendedProducts() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
       </div>
     );
   }
@@ -51,7 +51,7 @@ export default function RecommendedProducts() {
               Recommended for You
             </h2>
             <p className="text-muted-foreground mt-1">
-              Inspired by your recent activity on Sampurna
+              Inspired by your recent activity on KarigorHaat
             </p>
           </div>
         </div>

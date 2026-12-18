@@ -134,7 +134,7 @@ export default function ArtisanDashboard() {
             <Button
               variant="outline"
               onClick={() => router.push(`/${stats.profile.portfolioSlug}`)}
-              className="border-emerald-500/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
+              className="border-indigo-500/20 text-indigo-700 dark:text-indigo-400 hover:bg-indigo-500/10"
             >
               <Eye className="mr-2 h-4 w-4" />
               View Portfolio
@@ -210,7 +210,7 @@ export default function ArtisanDashboard() {
             </p>
             <p className="text-sm text-amber-700 dark:text-amber-400 mt-1">
               You need to complete KYC verification before you can sell products
-              or accept orders on Sampurna.
+              or accept orders on KarigorHaat.
             </p>
           </div>
           <Button
@@ -237,11 +237,11 @@ export default function ArtisanDashboard() {
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Total Revenue */}
-            <Card className="border-0 shadow-sm bg-linear-to-br from-emerald-500/10 to-transparent dark:from-emerald-950/30 dark:to-card">
+            <Card className="border-0 shadow-sm bg-linear-to-br from-indigo-500/10 to-transparent dark:from-indigo-950/30 dark:to-card">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-emerald-500/20 rounded-lg">
-                    <Wallet className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                  <div className="p-2 bg-indigo-500/20 rounded-lg">
+                    <Wallet className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                   </div>
                   <p className="text-sm font-medium text-muted-foreground">
                     Total Revenue
@@ -276,7 +276,7 @@ export default function ArtisanDashboard() {
                     {stats.orders.pending} pending
                   </span>
                   <span className="flex items-center gap-1">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
+                    <span className="h-2 w-2 rounded-full bg-indigo-500"></span>
                     {stats.orders.completed + stats.orders.delivered} completed
                   </span>
                 </div>
@@ -360,7 +360,7 @@ export default function ArtisanDashboard() {
                   <span
                     className={`text-sm font-semibold ${
                       session?.user?.isEmailVerified
-                        ? "text-emerald-600 dark:text-emerald-400"
+                        ? "text-indigo-600 dark:text-indigo-400"
                         : "text-amber-600 dark:text-amber-400"
                     }`}
                   >
@@ -379,7 +379,7 @@ export default function ArtisanDashboard() {
                     <span
                       className={`text-sm font-semibold ${
                         session?.user?.isMobileVerified
-                          ? "text-emerald-600 dark:text-emerald-400"
+                          ? "text-indigo-600 dark:text-indigo-400"
                           : "text-amber-600 dark:text-amber-400"
                       }`}
                     >
@@ -408,7 +408,7 @@ export default function ArtisanDashboard() {
                   <span
                     className={`text-sm font-semibold ${
                       kycStatus === "VERIFIED"
-                        ? "text-emerald-600 dark:text-emerald-400"
+                        ? "text-indigo-600 dark:text-indigo-400"
                         : kycStatus === "PENDING"
                           ? "text-blue-600 dark:text-blue-400"
                           : kycStatus === "REJECTED"
@@ -493,15 +493,15 @@ export default function ArtisanDashboard() {
           <Card className="hover:shadow-lg transition-all cursor-pointer group h-full border-0 shadow-sm">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-emerald-500/10 rounded-lg group-hover:bg-emerald-500/20 transition-colors">
-                  <LayoutList className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                <div className="p-2 bg-indigo-500/10 rounded-lg group-hover:bg-indigo-500/20 transition-colors">
+                  <LayoutList className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">Products</h3>
                   <p className="text-xs text-muted-foreground">Manage your listings</p>
                 </div>
               </div>
-              <div className="flex items-center text-emerald-600 dark:text-emerald-400 group-hover:translate-x-1 transition-transform text-sm font-medium">
+              <div className="flex items-center text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform text-sm font-medium">
                 Manage <ArrowRight className="h-4 w-4 ml-1" />
               </div>
             </CardContent>

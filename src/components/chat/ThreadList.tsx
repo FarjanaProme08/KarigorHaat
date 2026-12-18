@@ -36,33 +36,39 @@ interface ThreadListProps {
   threads: Thread[];
   selectedId: string | null;
   onSelect: (id: string) => void;
-  accentColor?: "emerald" | "amber" | "teal";
+  accentColor?: "indigo" | "terracotta" | "emerald" | "amber" | "teal";
   onlineUserIds?: Set<string>;
 }
 
+const INDIGO_THREAD = {
+  selected: "bg-indigo-500/10 border-l-4 border-l-indigo-600 dark:bg-indigo-500/20",
+  orderText: "text-indigo-600 dark:text-indigo-400",
+  avatar: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300",
+};
+
+const TERRACOTTA_THREAD = {
+  selected: "bg-orange-500/10 border-l-4 border-l-orange-600 dark:bg-orange-500/20",
+  orderText: "text-orange-600 dark:text-orange-400",
+  avatar: "bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300",
+};
+
 const accentStyles = {
-  emerald: {
-    selected: "bg-emerald-500/10 border-l-4 border-l-emerald-500 dark:bg-emerald-500/20",
-    orderText: "text-emerald-600 dark:text-emerald-400",
-    avatar: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300",
-  },
+  indigo: INDIGO_THREAD,
+  emerald: INDIGO_THREAD,
+  terracotta: TERRACOTTA_THREAD,
   amber: {
     selected: "bg-amber-500/10 border-l-4 border-l-amber-500 dark:bg-amber-500/20",
     orderText: "text-amber-600 dark:text-amber-400",
     avatar: "bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300",
   },
-  teal: {
-    selected: "bg-teal-500/10 border-l-4 border-l-teal-500 dark:bg-teal-500/20",
-    orderText: "text-teal-600 dark:text-teal-400",
-    avatar: "bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300",
-  },
+  teal: TERRACOTTA_THREAD,
 };
 
 export function ThreadList({
   threads,
   selectedId,
   onSelect,
-  accentColor = "emerald",
+  accentColor = "indigo",
   onlineUserIds = new Set(),
 }: ThreadListProps) {
   const styles = accentStyles[accentColor];

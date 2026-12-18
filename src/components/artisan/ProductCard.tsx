@@ -18,7 +18,7 @@ export default function ProductCard({ product, onUpdate }: ProductCardProps) {
     const getStatusBadgeClass = (status: string) => {
         switch (status) {
             case "ACTIVE":
-                return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400";
+                return "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400";
             case "DRAFT":
                 return "bg-muted text-muted-foreground";
             case "INACTIVE":
@@ -33,7 +33,7 @@ export default function ProductCard({ product, onUpdate }: ProductCardProps) {
     const getStockStatus = (stock: number) => {
         if (stock === 0) return { text: "Out of Stock", class: "text-red-600 dark:text-red-400" };
         if (stock <= 5) return { text: "Low Stock", class: "text-amber-600 dark:text-amber-400" };
-        return { text: "In Stock", class: "text-emerald-600 dark:text-emerald-400" };
+        return { text: "In Stock", class: "text-indigo-600 dark:text-indigo-400" };
     };
 
     const handleStatusToggle = async () => {

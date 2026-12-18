@@ -59,8 +59,8 @@ export default function BuyerDashboard() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Role</p>
                 <p className="mt-1 text-lg font-bold">{session?.user?.role}</p>
               </div>
-              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 transition-colors hover:bg-emerald-500/10">
-                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Email Status</p>
+              <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/5 p-4 transition-colors hover:bg-indigo-500/10">
+                <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Email Status</p>
                 <p className="mt-1 text-lg font-bold">
                   {session?.user?.isEmailVerified ? "Verified" : "Unverified"}
                 </p>
@@ -116,11 +116,11 @@ export default function BuyerDashboard() {
 
           {/* Custom Orders */}
           <Link href="/buyer/custom-orders" className="block group">
-            <Card className="h-full border-border/50 bg-card/50 transition-all hover:shadow-lg hover:shadow-emerald-500/5 hover:-translate-y-1">
+            <Card className="h-full border-border/50 bg-card/50 transition-all hover:shadow-lg hover:shadow-indigo-500/5 hover:-translate-y-1">
               <CardHeader>
                 <div className="flex items-center gap-4">
-                  <div className="p-3 bg-emerald-500/10 rounded-xl group-hover:bg-emerald-500/20 transition-colors">
-                    <Sparkles className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+                  <div className="p-3 bg-indigo-500/10 rounded-xl group-hover:bg-indigo-500/20 transition-colors">
+                    <Sparkles className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
                   </div>
                   <div>
                     <CardTitle className="text-lg">Custom Orders</CardTitle>
@@ -129,7 +129,7 @@ export default function BuyerDashboard() {
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="flex items-center text-sm font-medium text-emerald-600 dark:text-emerald-400 group-hover:translate-x-1 transition-transform">
+                <div className="flex items-center text-sm font-medium text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform">
                   <span>Explore Custom</span>
                   <ArrowRight className="h-4 w-4 ml-1" />
                 </div>

@@ -42,7 +42,7 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
   if (loading && reviews.length === 0) {
     return (
       <div className="py-8 flex justify-center">
-        <div className="animate-spin h-8 w-8 border-4 border-emerald-500 border-t-transparent rounded-full" />
+        <div className="animate-spin h-8 w-8 border-4 border-indigo-500 border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -66,7 +66,7 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
           >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-sm">
+                <div className="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-sm">
                   {review.reviewerId.firstName[0]}
                 </div>
                 <div>

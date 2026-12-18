@@ -91,13 +91,13 @@ function NewChatContent() {
       <div className="text-center p-8">
         {loading ? (
           <>
-            <Loader2 className="h-12 w-12 animate-spin text-emerald-600 mx-auto mb-4" />
+            <Loader2 className="h-12 w-12 animate-spin text-indigo-600 mx-auto mb-4" />
             <p className="text-gray-600">Loading artisan info...</p>
           </>
         ) : (
           <>
             <div className="mb-6">
-              <div className="h-20 w-20 mx-auto rounded-full bg-emerald-100 flex items-center justify-center mb-4">
+              <div className="h-20 w-20 mx-auto rounded-full bg-indigo-100 flex items-center justify-center mb-4">
                 {artisan?.avatar?.url ? (
                   <img
                     src={artisan.avatar.url}
@@ -105,14 +105,14 @@ function NewChatContent() {
                     className="h-20 w-20 rounded-full object-cover"
                   />
                 ) : (
-                  <User className="h-10 w-10 text-emerald-600" />
+                  <User className="h-10 w-10 text-indigo-600" />
                 )}
               </div>
               <h2 className="text-xl font-semibold text-gray-900">
                 {artisanName}
               </h2>
             </div>
-            <div className="flex items-center justify-center gap-2 text-emerald-600">
+            <div className="flex items-center justify-center gap-2 text-indigo-600">
               <MessageCircle className="h-5 w-5 animate-pulse" />
               <span>Starting conversation...</span>
             </div>
@@ -128,7 +128,7 @@ export default function NewChatPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+          <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
         </div>
       }
     >

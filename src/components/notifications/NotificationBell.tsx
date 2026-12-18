@@ -41,8 +41,8 @@ function getNotificationIcon(type: string) {
     case "ORDER_PLACED":
       return {
         icon: ShoppingCart,
-        color: "text-emerald-500",
-        bg: "bg-emerald-100",
+        color: "text-indigo-500",
+        bg: "bg-indigo-100",
       };
     case "ORDER_SHIPPED":
       return { icon: Truck, color: "text-blue-500", bg: "bg-blue-100" };

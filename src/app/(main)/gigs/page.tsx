@@ -135,12 +135,12 @@ function GigMarketplaceContent() {
   return (
     <div className="min-h-screen bg-background">
       {/* Search Header */}
-      <div className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-800 dark:to-teal-800 py-10 md:py-14">
+      <div className="bg-gradient-to-r from-indigo-600 to-orange-600 dark:from-indigo-800 dark:to-orange-800 py-10 md:py-14">
         <div className="max-w-7xl mx-auto px-4">
           <h1 className="text-3xl md:text-4xl font-bold text-white text-center mb-3">
             Find the perfect freelance services for your business
           </h1>
-          <p className="text-emerald-50 text-center mb-8 text-lg font-medium">
+          <p className="text-indigo-50 text-center mb-8 text-lg font-medium">
             Browse handcrafted services from skilled Bangladeshi artisans
           </p>
           <form onSubmit={handleSearch} className="max-w-2xl mx-auto">
@@ -154,7 +154,7 @@ function GigMarketplaceContent() {
                   className="pl-12 h-12 rounded-lg bg-white dark:bg-gray-900 border-0 text-base"
                 />
               </div>
-              <Button type="submit" className="h-12 px-6 bg-emerald-800 hover:bg-emerald-900 text-white">
+              <Button type="submit" className="h-12 px-6 bg-indigo-800 hover:bg-indigo-900 text-white">
                 Search
               </Button>
             </div>
@@ -220,7 +220,7 @@ function GigMarketplaceContent() {
                     <div className="flex flex-col flex-1">
                       <button
                         onClick={() => selectCategory(cat._id)}
-                        className="text-lg font-bold text-foreground group-hover:text-emerald-600 transition-colors text-left mb-3"
+                        className="text-lg font-bold text-foreground group-hover:text-indigo-600 transition-colors text-left mb-3"
                       >
                         {cat.name}
                       </button>
@@ -233,7 +233,7 @@ function GigMarketplaceContent() {
                               setSubcategory(sub._id);
                               setPage(1);
                             }}
-                            className="text-[15px] text-muted-foreground hover:text-emerald-600 transition-colors text-left font-medium"
+                            className="text-[15px] text-muted-foreground hover:text-indigo-600 transition-colors text-left font-medium"
                           >
                             {sub.name}
                           </button>
@@ -270,7 +270,7 @@ function GigMarketplaceContent() {
                 <Badge
                   variant={!subcategory ? "default" : "outline"}
                   className={`cursor-pointer whitespace-nowrap ${
-                    !subcategory ? "bg-emerald-600 text-white" : ""
+                    !subcategory ? "bg-indigo-600 text-white" : ""
                   }`}
                   onClick={() => { setSubcategory(""); setPage(1); }}
                 >
@@ -281,7 +281,7 @@ function GigMarketplaceContent() {
                     key={sub._id}
                     variant={subcategory === sub._id ? "default" : "outline"}
                     className={`cursor-pointer whitespace-nowrap ${
-                      subcategory === sub._id ? "bg-emerald-600 text-white" : ""
+                      subcategory === sub._id ? "bg-indigo-600 text-white" : ""
                     }`}
                     onClick={() => { setSubcategory(sub._id); setPage(1); }}
                   >
@@ -379,7 +379,7 @@ function GigMarketplaceContent() {
                         {gig.artisan?.profile?.avatar?.url ? (
                           <Image src={gig.artisan.profile.avatar.url} alt="" fill className="object-cover" />
                         ) : (
-                          <div className="w-full h-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-xs font-medium text-emerald-700">
+                          <div className="w-full h-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-xs font-medium text-indigo-700">
                             {gig.artisan?.firstName?.[0]}
                           </div>
                         )}
@@ -390,7 +390,7 @@ function GigMarketplaceContent() {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-sm font-medium leading-snug line-clamp-2 group-hover:text-emerald-600 transition-colors">
+                    <h3 className="text-sm font-medium leading-snug line-clamp-2 group-hover:text-indigo-600 transition-colors">
                       {gig.title}
                     </h3>
 
@@ -440,7 +440,7 @@ export default function GigMarketplacePage() {
     <Suspense
       fallback={
         <div className="flex flex-col items-center justify-center min-h-screen bg-background">
-          <Loader2 className="h-10 w-10 animate-spin text-emerald-600" />
+          <Loader2 className="h-10 w-10 animate-spin text-indigo-600" />
           <p className="mt-4 text-sm text-muted-foreground font-medium">Loading Marketplace...</p>
         </div>
       }

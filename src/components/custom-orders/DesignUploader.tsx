@@ -116,8 +116,8 @@ export default function DesignUploader({
         <div
           className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
             dragActive
-              ? "border-emerald-500 bg-emerald-50"
-              : "border-gray-300 hover:border-emerald-400"
+              ? "border-indigo-500 bg-indigo-50"
+              : "border-gray-300 hover:border-indigo-400"
           }`}
           onDragEnter={handleDrag}
           onDragLeave={handleDrag}
@@ -136,8 +136,8 @@ export default function DesignUploader({
 
           <label htmlFor="file-upload" className="cursor-pointer block">
             <div className="flex flex-col items-center gap-3">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center">
-                <Upload className="h-8 w-8 text-emerald-600" />
+              <div className="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center">
+                <Upload className="h-8 w-8 text-indigo-600" />
               </div>
 
               <div>
@@ -170,7 +170,7 @@ export default function DesignUploader({
           {files.map((file, index) => (
             <div
               key={file.publicId || index}
-              className="relative group aspect-square rounded-lg overflow-hidden border border-gray-200 hover:border-emerald-500 transition-colors"
+              className="relative group aspect-square rounded-lg overflow-hidden border border-gray-200 hover:border-indigo-500 transition-colors"
             >
               <Image
                 src={file.preview || file.url}

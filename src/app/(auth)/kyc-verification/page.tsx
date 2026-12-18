@@ -120,7 +120,7 @@ function KYCVerificationForm() {
                         Verify Your Identity
                     </h1>
                     <p className="text-lg text-stone-500 max-w-sm">
-                        Complete your KYC verification to start selling on Sampurna.
+                        Complete your KYC verification to start selling on KarigorHaat.
                     </p>
                 </div>
             </div>

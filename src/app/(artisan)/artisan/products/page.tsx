@@ -77,7 +77,7 @@ export default function ArtisanProductsPage() {
                         <p className="text-muted-foreground mt-1">Manage your product listings</p>
                     </div>
                     <Link href="/artisan/products/new">
-                        <Button className="bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white rounded-lg shadow-sm">
+                        <Button className="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white rounded-lg shadow-sm">
                             <Plus className="w-4 h-4 md:mr-2" />
                             <span className="hidden md:inline">Add New Product</span>
                         </Button>
@@ -107,7 +107,7 @@ export default function ArtisanProductsPage() {
                                         variant={statusFilter === s ? "default" : "outline"}
                                         onClick={() => setStatusFilter(s)}
                                         size="sm"
-                                        className={`whitespace-nowrap ${statusFilter === s ? "bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white" : "border-border text-foreground hover:bg-muted"}`}
+                                        className={`whitespace-nowrap ${statusFilter === s ? "bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white" : "border-border text-foreground hover:bg-muted"}`}
                                     >
                                         {s}
                                     </Button>

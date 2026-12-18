@@ -4,7 +4,7 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Sampurna",
+  title: "Dashboard | KarigorHaat",
 };
 
 export default async function DashboardRedirect() {

@@ -303,7 +303,7 @@ export default function ArtisanFilters({
             placeholder="Search artisans by name, specialty..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
+            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all"
           />
           {search && (
             <button
@@ -324,7 +324,7 @@ export default function ArtisanFilters({
           <SlidersHorizontal className="h-4 w-4 mr-2" />
           Filters
           {hasActiveFilters && (
-            <span className="ml-1 bg-emerald-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">
+            <span className="ml-1 bg-indigo-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">
               !
             </span>
           )}
@@ -347,7 +347,7 @@ export default function ArtisanFilters({
       {hasActiveFilters && (
         <div className="flex flex-wrap gap-2 items-center">
           {searchParams.get("category") && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-full text-xs font-medium border border-emerald-500/20">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 rounded-full text-xs font-medium border border-indigo-500/20">
               {topCategories.find((c) => c.slug === searchParams.get("category"))?.name ||
                 searchParams.get("category")}
               <button onClick={() => updateParam("category", null, ["subcategory"])}>
@@ -356,7 +356,7 @@ export default function ArtisanFilters({
             </span>
           )}
           {searchParams.get("subcategory") && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-teal-500/10 text-teal-700 dark:text-teal-400 rounded-full text-xs font-medium border border-teal-500/20">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-orange-500/10 text-orange-700 dark:text-orange-400 rounded-full text-xs font-medium border border-orange-500/20">
               {subCategories.find((c) => c.slug === searchParams.get("subcategory"))?.name ||
                 searchParams.get("subcategory")}
               <button onClick={() => updateParam("subcategory", null)}>
@@ -394,7 +394,7 @@ export default function ArtisanFilters({
         {hasActiveFilters && (
           <button
             onClick={clearFilters}
-            className="text-emerald-600 dark:text-emerald-500 hover:underline font-medium flex items-center gap-1"
+            className="text-indigo-600 dark:text-indigo-500 hover:underline font-medium flex items-center gap-1"
           >
             <X className="h-3 w-3" />
             Clear filters

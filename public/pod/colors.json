@@ -1,0 +1,14 @@
+{
+  "colors": [
+    { "name": "White", "hex": "#FFFFFF", "multiply": false },
+    { "name": "Black", "hex": "#222222", "multiply": true },
+    { "name": "Navy", "hex": "#1B2A4A", "multiply": true },
+    { "name": "Red", "hex": "#C0392B", "multiply": true },
+    { "name": "Forest Green", "hex": "#27AE60", "multiply": true },
+    { "name": "Gray", "hex": "#7F8C8D", "multiply": true },
+    { "name": "Royal Blue", "hex": "#2980B9", "multiply": true },
+    { "name": "Burgundy", "hex": "#800020", "multiply": true },
+    { "name": "Charcoal", "hex": "#36454F", "multiply": true },
+    { "name": "Sand", "hex": "#C2B280", "multiply": true }
+  ]
+}

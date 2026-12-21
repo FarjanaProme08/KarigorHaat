@@ -16,11 +16,11 @@ export async function generateArtisanIdCard(artisan: ArtisanData) {
     });
 
     // Background
-    doc.setFillColor(240, 253, 250); // Light teal
+    doc.setFillColor(238, 242, 255); // Light indigo
     doc.rect(0, 0, 54, 86, "F");
 
     // Header
-    doc.setFillColor(13, 148, 136); // Teal 600
+    doc.setFillColor(79, 70, 229); // Indigo 600
     doc.rect(0, 0, 54, 15, "F");
 
     doc.setTextColor(255, 255, 255);
@@ -50,7 +50,7 @@ export async function generateArtisanIdCard(artisan: ArtisanData) {
 
     // QR Code
     try {
-        const qrDataUrl = await QRCode.toDataURL(`https://sampurna.app/artisan/${artisan.id}`);
+        const qrDataUrl = await QRCode.toDataURL(`https://karigorhaat.app/artisan/${artisan.id}`);
         doc.addImage(qrDataUrl, "PNG", 19.5, 68, 15, 15);
     } catch (err) {
         console.error("QR Error", err);

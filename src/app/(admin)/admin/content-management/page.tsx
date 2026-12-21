@@ -1105,7 +1105,7 @@ export default function ContentManagementPage() {
                           <Switch
                             checked={block.isActive}
                             onCheckedChange={() => handleToggleActive(block)}
-                            className="data-[state=checked]:bg-emerald-500"
+                            className="data-[state=checked]:bg-indigo-500"
                           />
                         </div>
                         <Button

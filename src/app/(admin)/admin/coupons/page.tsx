@@ -650,7 +650,7 @@ export default function AdminCouponsPage() {
                       {/* Cost Bearer Badge */}
                       <span
                         className={`text-xs font-medium px-2 py-0.5 rounded-full flex items-center gap-1 ${coupon.costBearer === "PLATFORM"
-                          ? "bg-emerald-500/10 text-emerald-400"
+                          ? "bg-indigo-500/10 text-indigo-400"
                           : "bg-orange-500/10 text-orange-400"
                           }`}
                       >
@@ -661,7 +661,7 @@ export default function AdminCouponsPage() {
                       </span>
                       <span
                         className={`text-xs font-medium px-2 py-0.5 rounded-full ${coupon.isActive && !isExpired(coupon.validUntil)
-                          ? "bg-emerald-500/10 text-emerald-400"
+                          ? "bg-indigo-500/10 text-indigo-400"
                           : "bg-red-500/10 text-red-400"
                           }`}
                       >
@@ -724,7 +724,7 @@ export default function AdminCouponsPage() {
                       className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground transition-all"
                     >
                       {coupon.isActive ? (
-                        <ToggleRight className="h-3.5 w-3.5 text-emerald-500" />
+                        <ToggleRight className="h-3.5 w-3.5 text-indigo-500" />
                       ) : (
                         <ToggleLeft className="h-3.5 w-3.5 text-muted-foreground/50" />
                       )}

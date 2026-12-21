@@ -62,7 +62,7 @@ interface PaymentsData {
 
 const STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }> = {
     PENDING: { color: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400", icon: Clock, label: "Pending" },
-    CAPTURED: { color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400", icon: CheckCircle2, label: "Captured" },
+    CAPTURED: { color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400", icon: CheckCircle2, label: "Captured" },
     FAILED: { color: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400", icon: XCircle, label: "Failed" },
     REFUNDED: { color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400", icon: RotateCcw, label: "Refunded" },
 };
@@ -159,8 +159,8 @@ function PaymentsPage() {
                                         : formatCurrency(data?.stats.totalRevenue || 0)}
                                 </p>
                             </div>
-                            <div className="h-10 w-10 bg-emerald-500/20 rounded-lg flex items-center justify-center">
-                                <DollarSign className="h-5 w-5 text-emerald-400" />
+                            <div className="h-10 w-10 bg-indigo-500/20 rounded-lg flex items-center justify-center">
+                                <DollarSign className="h-5 w-5 text-indigo-400" />
                             </div>
                         </div>
                     </CardContent>

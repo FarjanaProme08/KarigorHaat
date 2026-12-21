@@ -40,7 +40,7 @@ export default function StockManagementModal({
             <DialogContent className="sm:max-w-[425px] bg-background border-border shadow-2xl">
                 <DialogHeader>
                     <DialogTitle className="text-xl font-bold text-foreground flex items-center gap-2">
-                        <Package className="w-5 h-5 text-emerald-500" />
+                        <Package className="w-5 h-5 text-indigo-500" />
                         Adjust Stock
                     </DialogTitle>
                     <p className="text-sm text-muted-foreground">
@@ -60,7 +60,7 @@ export default function StockManagementModal({
                                     placeholder="Enter amount to add..."
                                     value={quantity}
                                     onChange={(e) => setQuantity(parseInt(e.target.value) || 0)}
-                                    className="pl-4 py-6 bg-muted/30 border-border rounded-xl focus:ring-emerald-500 focus:border-emerald-500"
+                                    className="pl-4 py-6 bg-muted/30 border-border rounded-xl focus:ring-indigo-500 focus:border-indigo-500"
                                 />
                             </div>
                             <p className="text-xs text-muted-foreground">
@@ -72,7 +72,7 @@ export default function StockManagementModal({
                         <Button type="button" variant="ghost" onClick={onClose} className="rounded-xl hover:bg-muted">
                             Cancel
                         </Button>
-                        <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-md shadow-emerald-600/20 px-6">
+                        <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-md shadow-indigo-600/20 px-6">
                             Update Stock
                         </Button>
                     </DialogFooter>

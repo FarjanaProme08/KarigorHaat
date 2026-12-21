@@ -86,6 +86,6 @@ export function generateOTP(): string {
  * Send OTP via SMS
  */
 export async function sendOTP(phoneNumber: string, otp: string): Promise<SendSMSResult> {
-    const message = `Your Sampurna verification code is: ${otp}. This code expires in 10 minutes.`;
+    const message = `Your KarigorHaat verification code is: ${otp}. This code expires in 10 minutes.`;
     return sendSMS(phoneNumber, message);
 }

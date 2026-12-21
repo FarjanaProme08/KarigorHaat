@@ -292,7 +292,7 @@ function AdminPortfoliosPage() {
                     <Badge
                       className={
                         portfolio.isPublic
-                          ? "bg-emerald-500/90"
+                          ? "bg-indigo-500/90"
                           : "bg-slate-700/90"
                       }
                     >

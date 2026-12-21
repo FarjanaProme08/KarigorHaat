@@ -70,7 +70,7 @@ interface ProductsData {
 
 const STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }> = {
     DRAFT: { color: "bg-muted text-muted-foreground border-border", icon: CheckCircle2, label: "Draft" },
-    ACTIVE: { color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20", icon: CheckCircle2, label: "Active" },
+    ACTIVE: { color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20", icon: CheckCircle2, label: "Active" },
     INACTIVE: { color: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20", icon: XCircle, label: "Inactive" },
     ARCHIVED: { color: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20", icon: Archive, label: "Archived" },
 };
@@ -508,7 +508,7 @@ function ProductsPage() {
 
                                 {selectedProduct.status !== "ACTIVE" && (
                                     <Button
-                                        className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/20 shadow-lg"
+                                        className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/20 shadow-lg"
                                         onClick={() => handleStatusUpdate(selectedProduct._id, "activate")}
                                         disabled={actionLoading === selectedProduct._id}
                                     >

@@ -47,7 +47,7 @@ const statusConfig = {
   OPEN: { label: "Open", color: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20" },
   IN_PROGRESS: { label: "In Progress", color: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20" },
   ON_HOLD: { label: "On Hold", color: "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20" },
-  RESOLVED: { label: "Resolved", color: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20" },
+  RESOLVED: { label: "Resolved", color: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20" },
   CLOSED: { label: "Closed", color: "bg-muted text-muted-foreground border-border" },
 };
 

@@ -106,7 +106,7 @@ export default function RichTextEditor({
       LinkExtension.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: "text-emerald-600 dark:text-emerald-400 underline cursor-pointer",
+          class: "text-indigo-600 dark:text-indigo-400 underline cursor-pointer",
         },
       }),
       Placeholder.configure({
@@ -366,7 +366,7 @@ function ToolbarButton({
       title={title}
       className={`p-1.5 rounded-md transition-colors ${
         active
-          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+          ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
           : "text-muted-foreground hover:bg-muted hover:text-foreground"
       } ${disabled ? "opacity-30 cursor-not-allowed" : "cursor-pointer"}`}
     >
@@ -453,7 +453,7 @@ function ColorPicker({
                 }}
                 className={`w-7 h-7 rounded-md border transition-all hover:scale-110 ${
                   currentColor === c.value
-                    ? "ring-2 ring-emerald-500 ring-offset-1 ring-offset-background"
+                    ? "ring-2 ring-indigo-500 ring-offset-1 ring-offset-background"
                     : "border-border/50"
                 }`}
                 style={{

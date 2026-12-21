@@ -142,7 +142,7 @@ export default function PortfolioHeader({
                       className={
                         artisan.artisanMetadata?.isCustomOrderAvailable
                           ? "bg-amber-500 hover:bg-amber-600 text-white"
-                          : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                          : "bg-indigo-600 hover:bg-indigo-700 text-white"
                       }
                     >
                       <Link
@@ -157,7 +157,7 @@ export default function PortfolioHeader({
                     <Button
                       variant="outline"
                       asChild
-                      className="border-emerald-600 text-emerald-600 dark:text-emerald-500 dark:border-emerald-500 hover:bg-emerald-500/10"
+                      className="border-indigo-600 text-indigo-600 dark:text-indigo-500 dark:border-indigo-500 hover:bg-indigo-500/10"
                     >
                       <Link
                         href={`/buyer/chat/new?artisan=${portfolio.artisan}`}

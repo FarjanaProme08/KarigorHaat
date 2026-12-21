@@ -306,14 +306,14 @@ export async function PATCH(request: NextRequest) {
         }
         const wrappedHtml = `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-            <div style="background: linear-gradient(135deg, #7C3AED, #4F46E5); padding: 20px; border-radius: 12px 12px 0 0;">
-              <h2 style="color: white; margin: 0;">Sampurna</h2>
+            <div style="background: linear-gradient(135deg, #4F46E5, #EA580C); padding: 20px; border-radius: 12px 12px 0 0;">
+              <h2 style="color: white; margin: 0;">KarigorHaat</h2>
             </div>
             <div style="padding: 24px; background: #ffffff; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 12px 12px;">
               ${htmlBody}
             </div>
             <p style="color: #9CA3AF; font-size: 12px; text-align: center; margin-top: 16px;">
-              This email was sent by the Sampurna admin team.
+              This email was sent by the KarigorHaat admin team.
             </p>
           </div>
         `;

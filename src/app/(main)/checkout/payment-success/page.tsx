@@ -87,20 +87,20 @@ function PaymentSuccessContent() {
     if (!mounted) {
         return (
             <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+                <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-emerald-50 flex items-center justify-center p-4">
+        <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-indigo-50 flex items-center justify-center p-4">
             <Card className="max-w-2xl w-full shadow-xl">
                 <CardHeader className="text-center pb-6">
                     <div className="flex justify-center mb-6">
                         <div className="relative">
-                            <div className="absolute inset-0 bg-emerald-500 rounded-full animate-ping opacity-20"></div>
-                            <div className="relative bg-emerald-100 p-4 rounded-full">
-                                <CheckCircle className="h-16 w-16 text-emerald-600" />
+                            <div className="absolute inset-0 bg-indigo-500 rounded-full animate-ping opacity-20"></div>
+                            <div className="relative bg-indigo-100 p-4 rounded-full">
+                                <CheckCircle className="h-16 w-16 text-indigo-600" />
                             </div>
                         </div>
                     </div>
@@ -114,10 +114,10 @@ function PaymentSuccessContent() {
                 <CardContent className="space-y-6">
                     {/* Payment Details */}
                     {amount && (
-                        <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
+                        <div className="bg-indigo-50 rounded-lg p-6 border border-indigo-200">
                             <div className="flex justify-between items-center">
                                 <span className="text-gray-600">Amount Paid</span>
-                                <span className="text-2xl font-bold text-emerald-600">
+                                <span className="text-2xl font-bold text-indigo-600">
                                     ৳{parseFloat(amount).toLocaleString()}
                                 </span>
                             </div>
@@ -127,7 +127,7 @@ function PaymentSuccessContent() {
                     {/* Order Info */}
                     <div className="space-y-3">
                         <div className="flex items-center gap-3 text-gray-700">
-                            <Package className="h-5 w-5 text-emerald-600" />
+                            <Package className="h-5 w-5 text-indigo-600" />
                             <div>
                                 <p className="font-medium">Order Confirmation</p>
                                 <p className="text-sm text-gray-500">
@@ -152,7 +152,7 @@ function PaymentSuccessContent() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
                         <Button
                             onClick={() => router.push("/buyer/orders")}
-                            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
+                            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white"
                             size="lg"
                         >
                             <Package className="mr-2 h-5 w-5" />
@@ -186,8 +186,8 @@ function PaymentSuccessContent() {
 export default function PaymentSuccessPage() {
     return (
         <Suspense fallback={
-            <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-emerald-50 flex items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+            <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-indigo-50 flex items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
             </div>
         }>
             <PaymentSuccessContent />

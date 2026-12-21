@@ -83,7 +83,7 @@ export default function InventoryPage() {
             <div className="min-h-screen bg-background p-8">
                 <div className="max-w-7xl mx-auto">
                     <div className="flex items-center justify-center py-12">
-                        <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+                        <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
                     </div>
                 </div>
             </div>
@@ -128,12 +128,12 @@ export default function InventoryPage() {
                                     <p className="text-sm font-medium text-muted-foreground">
                                         In Stock
                                     </p>
-                                    <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
+                                    <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">
                                         {stats.inStock}
                                     </p>
                                 </div>
-                                <div className="w-12 h-12 bg-emerald-500/10 dark:bg-emerald-500/20 rounded-lg flex items-center justify-center">
-                                    <TrendingUp className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+                                <div className="w-12 h-12 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-lg flex items-center justify-center">
+                                    <TrendingUp className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
                                 </div>
                             </div>
                         </CardContent>

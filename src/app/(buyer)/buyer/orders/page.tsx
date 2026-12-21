@@ -59,7 +59,7 @@ const STATUS_CONFIG: Record<
     label: "Shipped",
   },
   DELIVERED: {
-    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
     icon: CheckCircle2,
     label: "Delivered",
   },
@@ -74,7 +74,7 @@ const STATUS_CONFIG: Record<
     label: "Pending",
   },
   PAYMENT_CONFIRMED: {
-    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
     icon: CheckCircle2,
     label: "Confirmed",
   },
@@ -177,7 +177,7 @@ export default function BuyerOrdersPage() {
   if (status === "loading" || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
       </div>
     );
   }
@@ -234,7 +234,7 @@ export default function BuyerOrdersPage() {
               <p className="text-muted-foreground mb-8 text-center max-w-xs">
                 Explore our collection of authentic handcrafted goods.
               </p>
-              <Button asChild className="bg-emerald-600 hover:bg-emerald-700">
+              <Button asChild className="bg-indigo-600 hover:bg-indigo-700">
                 <Link href="/products">Start Shopping</Link>
               </Button>
             </CardContent>
@@ -260,7 +260,7 @@ export default function BuyerOrdersPage() {
                               {statusConfig.label}
                             </Badge>
                             {order.paymentStatus === "PAID" && (
-                              <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+                              <Badge className="bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20">
                                 <CheckCircle2 className="h-3 w-3 mr-1" />
                                 Paid
                               </Badge>
@@ -282,7 +282,7 @@ export default function BuyerOrdersPage() {
                             <p className="text-xs text-muted-foreground font-medium uppercase tracking-tight">
                               {order.items.length} {order.items.length === 1 ? "Item" : "Items"}
                             </p>
-                            <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                            <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400">
                               ৳{order.totals.grandTotal.amount.toLocaleString()}
                             </p>
                           </div>
@@ -315,7 +315,7 @@ export default function BuyerOrdersPage() {
                             <Button
                               onClick={(e) => handlePayNow(order._id, e)}
                               disabled={payingOrderId === order._id}
-                              className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20"
+                              className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/20"
                             >
                               {payingOrderId === order._id ? (
                                 <>
@@ -379,7 +379,7 @@ export default function BuyerOrdersPage() {
                           key={pNum}
                           variant={pNum === page ? "default" : "outline"}
                           size="icon"
-                          className={`h-9 w-9 p-0 font-medium ${pNum === page ? "bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-500/20 text-white" : "bg-card hover:bg-accent"}`}
+                          className={`h-9 w-9 p-0 font-medium ${pNum === page ? "bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-500/20 text-white" : "bg-card hover:bg-accent"}`}
                           onClick={() => setPage(pNum)}
                         >
                           {pNum}

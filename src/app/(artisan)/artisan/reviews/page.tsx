@@ -115,7 +115,7 @@ function ArtisanReviewsPage() {
   if (status === "loading") {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-8">
-        <div className="animate-spin h-8 w-8 border-4 border-emerald-500 border-t-transparent rounded-full" />
+        <div className="animate-spin h-8 w-8 border-4 border-indigo-500 border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -197,7 +197,7 @@ function ArtisanReviewsPage() {
         <div className="space-y-4">
           {loading ? (
             <div className="py-12 flex justify-center">
-              <div className="animate-spin h-8 w-8 border-4 border-emerald-500 border-t-transparent rounded-full" />
+              <div className="animate-spin h-8 w-8 border-4 border-indigo-500 border-t-transparent rounded-full" />
             </div>
           ) : data?.reviews.length === 0 ? (
             <Card>
@@ -220,7 +220,7 @@ function ArtisanReviewsPage() {
                       {/* Header */}
                       <div className="flex justify-between items-start w-full gap-4">
                         <div className="flex items-start gap-3">
-                          <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold">
+                          <div className="h-10 w-10 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold">
                             {review.reviewerId.firstName[0]}
                             {review.reviewerId.lastName[0]}
                           </div>
@@ -351,7 +351,7 @@ export default function ArtisanReviewsPageWrapper() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center min-h-screen">
-          <div className="animate-spin h-8 w-8 border-4 border-emerald-500 border-t-transparent rounded-full" />
+          <div className="animate-spin h-8 w-8 border-4 border-indigo-500 border-t-transparent rounded-full" />
         </div>
       }
     >

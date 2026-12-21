@@ -110,7 +110,7 @@ const TYPE_CONFIG: Record<
 };
 
 const ROLE_COLORS: Record<string, string> = {
-  BUYER: "text-emerald-600 dark:text-emerald-400",
+  BUYER: "text-indigo-600 dark:text-indigo-400",
   ARTISAN: "text-amber-600 dark:text-amber-400",
   ADMIN: "text-primary",
 
@@ -428,7 +428,7 @@ function ChatsPage() {
                                 key={p._id}
                                 className={`h-6 w-6 rounded-full border-[1.5px] border-card flex items-center justify-center text-[10px] font-medium text-white ${
                                   [
-                                    "bg-emerald-500",
+                                    "bg-indigo-500",
                                     "bg-amber-500",
                                     "bg-primary",
                                   ][i % 3]
@@ -539,7 +539,7 @@ function ChatsPage() {
                         key={p._id}
                         className={`h-8 w-8 rounded-full border-2 border-card flex items-center justify-center text-xs font-medium text-white ${
                           [
-                            "bg-emerald-500",
+                            "bg-indigo-500",
                             "bg-amber-500",
                             "bg-primary",
                           ][i % 3]

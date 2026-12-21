@@ -137,7 +137,7 @@ export default function PortfolioSettings({
       )}
 
       {success && (
-        <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 px-4 py-3 rounded-lg shadow-xs">
+        <div className="bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-400 px-4 py-3 rounded-lg shadow-xs">
           {success}
         </div>
       )}

@@ -60,7 +60,7 @@ const statusConfig = {
   },
   RESOLVED: {
     label: "Resolved",
-    color: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
+    color: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20",
     icon: CheckCircle,
   },
   CLOSED: {

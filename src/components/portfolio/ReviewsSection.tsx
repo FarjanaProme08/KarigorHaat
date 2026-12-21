@@ -202,7 +202,7 @@ export default function ReviewsSection({
                 Based on {summary.totalReviews} reviews
               </p>
               {summary.verifiedPurchaseCount > 0 && (
-                <p className="text-sm text-emerald-600 dark:text-emerald-400 mt-1">
+                <p className="text-sm text-indigo-600 dark:text-indigo-400 mt-1">
                   {summary.verifiedPurchaseCount} verified purchases
                 </p>
               )}

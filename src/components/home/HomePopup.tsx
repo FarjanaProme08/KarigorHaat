@@ -28,7 +28,7 @@ export default function HomePopup({ block }: HomePopupProps) {
   useEffect(() => {
     if (!block.isActive || !slide) return;
 
-    const storageKey = `sampurna_popup_${block.identifier}`;
+    const storageKey = `karigorhaat_popup_${block.identifier}`;
     const frequency = config.frequency || "ONCE_PER_SESSION";
 
     if (frequency === "ONCE_EVER") {
@@ -50,7 +50,7 @@ export default function HomePopup({ block }: HomePopupProps) {
   const handleOpenChange = (isOpen: boolean) => {
     setOpen(isOpen);
     if (!isOpen) {
-      const storageKey = `sampurna_popup_${block.identifier}`;
+      const storageKey = `karigorhaat_popup_${block.identifier}`;
       const frequency = config.frequency || "ONCE_PER_SESSION";
 
       if (frequency === "ONCE_EVER") {

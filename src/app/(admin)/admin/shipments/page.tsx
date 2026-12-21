@@ -77,7 +77,7 @@ const STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }>
     PICKED_UP: { color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20", icon: Truck, label: "Picked Up" },
     IN_TRANSIT: { color: "bg-primary/10 text-primary border-primary/20", icon: MapPin, label: "In Transit" },
     OUT_FOR_DELIVERY: { color: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20", icon: Truck, label: "Out for Delivery" },
-    DELIVERED: { color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20", icon: CheckCircle2, label: "Delivered" },
+    DELIVERED: { color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20", icon: CheckCircle2, label: "Delivered" },
     RETURNED: { color: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20", icon: ArrowRight, label: "Returned" },
     CANCELLED: { color: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20", icon: X, label: "Cancelled" },
 };

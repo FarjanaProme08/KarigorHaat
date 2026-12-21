@@ -72,8 +72,8 @@ export default function RoleDashboard() {
                   {session?.user?.isEmailVerified ? "Verified" : "Unverified"}
                 </p>
               </div>
-              <div className="rounded-lg bg-teal-50 p-4">
-                <p className="text-sm text-teal-600">Phone Status</p>
+              <div className="rounded-lg bg-orange-50 p-4">
+                <p className="text-sm text-orange-600">Phone Status</p>
                 <div className="flex items-center gap-2">
                   <p className="text-lg font-semibold">
                     {session?.user?.isMobileVerified ? "Verified" : "Unverified"}
@@ -129,13 +129,13 @@ export default function RoleDashboard() {
                       if (kycStatus === "VERIFIED") {
                         return (
                           <>
-                            <div className="h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center">
-                              <svg className="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <div className="h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center">
+                              <svg className="h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                               </svg>
                             </div>
                             <div>
-                              <p className="text-lg font-semibold text-emerald-700">Verified</p>
+                              <p className="text-lg font-semibold text-indigo-700">Verified</p>
                               <p className="text-sm text-gray-500">Your identity has been verified</p>
                             </div>
                           </>
@@ -223,7 +223,7 @@ export default function RoleDashboard() {
                 <div className="flex flex-wrap gap-3">
                   <Button
                     onClick={() => router.push("/portfolio")}
-                    className="bg-emerald-600 hover:bg-emerald-700"
+                    className="bg-indigo-600 hover:bg-indigo-700"
                   >
                     <svg className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />

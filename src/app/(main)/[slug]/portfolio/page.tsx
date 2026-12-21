@@ -148,8 +148,8 @@ export default async function PortfolioPage({
         <section className="py-12 bg-background border-t border-border">
           <div className="container mx-auto px-4">
             <div className="flex items-center gap-3 mb-8">
-              <div className="p-2.5 bg-emerald-100 rounded-xl">
-                <ShoppingBag className="h-6 w-6 text-emerald-600" />
+              <div className="p-2.5 bg-indigo-100 rounded-xl">
+                <ShoppingBag className="h-6 w-6 text-indigo-600" />
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-gray-900">Products</h2>
@@ -160,7 +160,7 @@ export default async function PortfolioPage({
                   &apos;s handcrafted products
                 </p>
               </div>
-              <span className="ml-auto bg-emerald-50 text-emerald-700 text-sm font-semibold px-3 py-1 rounded-full">
+              <span className="ml-auto bg-indigo-50 text-indigo-700 text-sm font-semibold px-3 py-1 rounded-full">
                 {products.length} {products.length === 1 ? "item" : "items"}
               </span>
             </div>
@@ -172,7 +172,7 @@ export default async function PortfolioPage({
                   <Link
                     key={product._id}
                     href={`/products/${product._id}`}
-                    className="group block bg-white rounded-xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-lg hover:border-emerald-200 transition-all duration-300"
+                    className="group block bg-white rounded-xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300"
                   >
                     {/* Product Image */}
                     <div className="relative h-56 bg-gray-100 overflow-hidden">
@@ -223,7 +223,7 @@ export default async function PortfolioPage({
 
                     {/* Product Info */}
                     <div className="p-4">
-                      <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 min-h-12 group-hover:text-emerald-600 transition-colors">
+                      <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 min-h-12 group-hover:text-indigo-600 transition-colors">
                         {product.title}
                       </h3>
 
@@ -233,7 +233,7 @@ export default async function PortfolioPage({
                             className={`text-lg font-bold ${
                               product.stockQuantity === 0
                                 ? "text-gray-400"
-                                : "text-emerald-600"
+                                : "text-indigo-600"
                             }`}
                           >
                             {product.price.currency === "BDT" ? "৳" : "$"}
@@ -247,7 +247,7 @@ export default async function PortfolioPage({
                           )}
                         </div>
 
-                        <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full group-hover:bg-emerald-100 transition-colors">
+                        <span className="text-xs font-medium text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full group-hover:bg-indigo-100 transition-colors">
                           View →
                         </span>
                       </div>

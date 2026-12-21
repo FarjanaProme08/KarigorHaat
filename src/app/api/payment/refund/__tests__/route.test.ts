@@ -15,7 +15,7 @@ vi.mock('@/lib/db', () => ({
     dbConnect: vi.fn().mockResolvedValue(undefined),
 }))
 
-const mockPayment = {
+const createMockPayment = () => ({
     _id: 'payment123',
     type: 'ORDER_PAYMENT',
     status: 'PAID',
@@ -34,7 +34,7 @@ const mockPayment = {
     isRefund: false,
     refundedPaymentId: null,
     save: vi.fn().mockResolvedValue(undefined),
-}
+})
 
 vi.mock('@/model/Payment', () => ({
     PaymentModel: {
@@ -143,7 +143,7 @@ describe('POST /api/payment/refund - Security Tests', () => {
                 },
             })
 
-            vi.mocked(PaymentModel.findById).mockResolvedValueOnce(mockPayment)
+            vi.mocked(PaymentModel.findById).mockResolvedValueOnce(createMockPayment())
             vi.mocked(sslCommerz.initiateRefund).mockResolvedValueOnce({
                 status: 'success',
                 APIConnect: 'SUCCESS',
@@ -183,7 +183,7 @@ describe('POST /api/payment/refund - Security Tests', () => {
                 },
             })
 
-            vi.mocked(PaymentModel.findById).mockResolvedValueOnce(mockPayment)
+            vi.mocked(PaymentModel.findById).mockResolvedValueOnce(createMockPayment())
             vi.mocked(sslCommerz.initiateRefund).mockResolvedValueOnce({
                 status: 'success',
                 APIConnect: 'SUCCESS',
@@ -243,7 +243,7 @@ describe('POST /api/payment/refund - Security Tests', () => {
 
         it('should reject refund for payment that is not PAID', async () => {
             vi.mocked(PaymentModel.findById).mockResolvedValueOnce({
-                ...mockPayment,
+                ...createMockPayment(),
                 status: 'PENDING',
             })
 
@@ -263,7 +263,7 @@ describe('POST /api/payment/refund - Security Tests', () => {
         })
 
         it('should reject refund when amount exceeds original', async () => {
-            vi.mocked(PaymentModel.findById).mockResolvedValueOnce(mockPayment)
+            vi.mocked(PaymentModel.findById).mockResolvedValueOnce(createMockPayment())
 
             const req = new NextRequest('http://localhost:3000/api/payment/refund', {
                 method: 'POST',

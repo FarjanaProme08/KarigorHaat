@@ -119,7 +119,7 @@ const STATUS_CONFIG: Record<
     label: "Shipped",
   },
   DELIVERED: {
-    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
     icon: CheckCircle2,
     label: "Delivered",
   },
@@ -289,7 +289,7 @@ export default function BuyerOrderDetailsPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
       </div>
     );
   }
@@ -337,7 +337,7 @@ export default function BuyerOrderDetailsPage() {
                  <Badge
                   className={
                     order.paymentStatus === "PAID"
-                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-0"
+                      ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-0"
                       : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-0"
                   }
                   variant="outline"
@@ -350,10 +350,10 @@ export default function BuyerOrderDetailsPage() {
 
             {/* Prominent Review CTA for Delivered Orders */}
             {order.status === "DELIVERED" && (
-              <div className="mt-6 flex flex-col sm:flex-row items-center justify-between p-4 bg-emerald-500/5 dark:bg-emerald-500/10 rounded-lg border border-emerald-500/20 gap-4">
+              <div className="mt-6 flex flex-col sm:flex-row items-center justify-between p-4 bg-indigo-500/5 dark:bg-indigo-500/10 rounded-lg border border-indigo-500/20 gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-card rounded-full text-emerald-600 shadow-sm border border-emerald-500/10">
-                    <Star className="h-6 w-6 fill-emerald-600" />
+                  <div className="p-2 bg-card rounded-full text-indigo-600 shadow-sm border border-indigo-500/10">
+                    <Star className="h-6 w-6 fill-indigo-600" />
                   </div>
                   <div>
                     <h3 className="text-foreground font-semibold">How was your product?</h3>
@@ -361,7 +361,7 @@ export default function BuyerOrderDetailsPage() {
                   </div>
                 </div>
                 <Button 
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-md whitespace-nowrap"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-md whitespace-nowrap"
                   onClick={() => {
                     const firstItem = order.items[0];
                     if (firstItem) {
@@ -389,7 +389,7 @@ export default function BuyerOrderDetailsPage() {
               <div className="flex items-center justify-between relative">
                 <div className="absolute top-4 left-0 right-0 h-1 bg-muted -z-10" />
                 <div
-                  className="absolute top-4 left-0 h-1 bg-emerald-500 -z-10 transition-all"
+                  className="absolute top-4 left-0 h-1 bg-indigo-500 -z-10 transition-all"
                   style={{
                     width: `${(currentStep / (STATUS_STEPS.length - 1)) * 100}%`,
                   }}
@@ -403,14 +403,14 @@ export default function BuyerOrderDetailsPage() {
                       <div
                         className={`w-8 h-8 rounded-full flex items-center justify-center ${
                           isCompleted
-                            ? "bg-emerald-500 text-white"
+                            ? "bg-indigo-500 text-white"
                             : "bg-muted text-muted-foreground"
                         }`}
                       >
                         <StepIcon className="h-4 w-4" />
                       </div>
                       <span
-                        className={`mt-2 text-xs font-medium ${isCompleted ? "text-emerald-600" : "text-muted-foreground"}`}
+                        className={`mt-2 text-xs font-medium ${isCompleted ? "text-indigo-600" : "text-muted-foreground"}`}
                       >
                         {stepConfig.label}
                       </span>
@@ -519,7 +519,7 @@ export default function BuyerOrderDetailsPage() {
                             href={shipment.trackingUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-emerald-600 hover:underline flex items-center gap-1"
+                            className="text-indigo-600 hover:underline flex items-center gap-1"
                           >
                             Track <ExternalLink className="h-3 w-3" />
                           </a>
@@ -540,7 +540,7 @@ export default function BuyerOrderDetailsPage() {
                 <div className="space-y-4">
                   {order.statusHistory.map((history, idx) => (
                     <div key={idx} className="flex gap-4">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500 mt-2" />
+                      <div className="w-2 h-2 rounded-full bg-indigo-500 mt-2" />
                       <div>
                         <p className="font-medium text-foreground">
                           {getStatusConfig(history.status).label}
@@ -610,7 +610,7 @@ export default function BuyerOrderDetailsPage() {
                 )}
                 <div className="flex justify-between font-bold text-foreground pt-2 border-t">
                   <span>Total</span>
-                  <span className="text-emerald-600 dark:text-emerald-400">
+                  <span className="text-indigo-600 dark:text-indigo-400">
                     ৳{order.totals.grandTotal.amount.toLocaleString()}
                   </span>
                 </div>
@@ -861,7 +861,7 @@ export default function BuyerOrderDetailsPage() {
               Cancel
             </Button>
             <Button
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white"
               onClick={handleSubmitReview}
               disabled={submittingReview || (!reviewForm.commentEn && !reviewForm.commentBn)}
             >

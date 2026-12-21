@@ -42,7 +42,7 @@ const TABS: { type: CategoryType; label: string; icon: React.ReactNode; color: s
 ];
 
 const TAB_COLORS: Record<CategoryType, { active: string; btn: string }> = {
-  PRODUCT: { active: "border-emerald-500 text-emerald-400", btn: "bg-emerald-500 hover:bg-emerald-600 shadow-emerald-500/20" },
+  PRODUCT: { active: "border-indigo-500 text-indigo-400", btn: "bg-indigo-500 hover:bg-indigo-600 shadow-indigo-500/20" },
   ARTISAN: { active: "border-blue-500 text-blue-400", btn: "bg-blue-500 hover:bg-blue-600 shadow-blue-500/20" },
   GIG: { active: "border-purple-500 text-purple-400", btn: "bg-purple-500 hover:bg-purple-600 shadow-purple-500/20" },
 };
@@ -265,7 +265,7 @@ export default function AdminCategoriesPage() {
               <button
                 onClick={() => handleUpdate(cat._id)}
                 disabled={saving}
-                className="p-1.5 rounded-lg bg-muted text-emerald-600 dark:text-emerald-400 hover:bg-muted/80 transition-colors"
+                className="p-1.5 rounded-lg bg-muted text-indigo-600 dark:text-indigo-400 hover:bg-muted/80 transition-colors"
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               </button>
@@ -328,7 +328,7 @@ export default function AdminCategoriesPage() {
                 onClick={() => handleToggleActive(cat)}
                 className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors ${
                   cat.isActive
-                    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                    ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
                     : "bg-muted text-muted-foreground border border-border"
                 }`}
               >

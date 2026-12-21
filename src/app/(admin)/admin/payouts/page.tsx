@@ -58,7 +58,7 @@ const STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }>
     PENDING: { color: "bg-muted text-muted-foreground dark:bg-muted/50 dark:text-muted-foreground", icon: Clock, label: "Pending" },
     REQUESTED: { color: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400", icon: AlertCircle, label: "Requested" },
     PROCESSING: { color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400", icon: Loader2, label: "Processing" },
-    COMPLETED: { color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400", icon: CheckCircle2, label: "Completed" },
+    COMPLETED: { color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400", icon: CheckCircle2, label: "Completed" },
     REJECTED: { color: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400", icon: XCircle, label: "Rejected" },
 };
 
@@ -345,7 +345,7 @@ export default function AdminPayoutsPage() {
                                                     {payout.status === "PROCESSING" && (
                                                         <Button
                                                             size="sm"
-                                                            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-500/20"
+                                                            className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-500/20"
                                                             onClick={() => openActionDialog(payout, "complete")}
                                                             disabled={isProcessingThis}
                                                         >
@@ -355,7 +355,7 @@ export default function AdminPayoutsPage() {
 
                                                     {payout.status === "COMPLETED" && payout.completedAt && (
                                                         <div className="flex flex-col items-end gap-2">
-                                                            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider">
+                                                            <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider">
                                                                 Completed: {new Date(payout.completedAt).toLocaleDateString()}
                                                             </span>
                                                             <Button
@@ -385,7 +385,7 @@ export default function AdminPayoutsPage() {
                 <DialogContent className="sm:max-w-md bg-card border-border text-foreground shadow-2xl">
                      <DialogHeader>
                         <DialogTitle className="flex items-center gap-2 text-foreground font-bold">
-                            {selectedAction === "approve" && <CheckCircle2 className="h-5 w-5 text-emerald-500" />}
+                            {selectedAction === "approve" && <CheckCircle2 className="h-5 w-5 text-indigo-500" />}
                             {selectedAction === "reject" && <XCircle className="h-5 w-5 text-red-500" />}
                             {selectedAction === "complete" && <Wallet className="h-5 w-5 text-primary" />}
                             <span>Confirm {selectedAction === "approve" ? "Approval" : selectedAction === "reject" ? "Rejection" : "Completion"}</span>
@@ -419,7 +419,7 @@ export default function AdminPayoutsPage() {
                         </Button>
                         <Button
                             className={
-                                selectedAction === "approve" ? "bg-emerald-600 hover:bg-emerald-700 text-white font-bold" :
+                                selectedAction === "approve" ? "bg-indigo-600 hover:bg-indigo-700 text-white font-bold" :
                                     selectedAction === "reject" ? "bg-red-600 hover:bg-red-700 text-white font-bold" :
                                         "bg-primary hover:bg-primary/90 text-primary-foreground font-bold"
                             }
@@ -474,7 +474,7 @@ export default function AdminPayoutsPage() {
                             Cancel
                         </Button>
                         <Button
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-500/20"
+                            className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-500/20"
                             onClick={executeAction}
                         >
                             Complete Payout

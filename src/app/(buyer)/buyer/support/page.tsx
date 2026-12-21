@@ -214,7 +214,7 @@ export default function BuyerSupportPage() {
   if (sessionStatus === "loading" || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
       </div>
     );
   }
@@ -234,7 +234,7 @@ export default function BuyerSupportPage() {
           </div>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-emerald-600 hover:bg-emerald-700 h-11 px-6 shadow-lg shadow-emerald-500/20">
+              <Button className="bg-indigo-600 hover:bg-indigo-700 h-11 px-6 shadow-lg shadow-indigo-500/20">
                 <Plus className="h-5 w-5 mr-2" />
                 Open New Ticket
               </Button>
@@ -323,8 +323,8 @@ export default function BuyerSupportPage() {
                 <div className="space-y-3">
                   <Label className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Attachments (Max 5)</Label>
                   <div className="flex items-center gap-4">
-                    <label className="flex items-center gap-3 px-4 py-2.5 border-2 border-dashed border-border/50 rounded-xl cursor-pointer hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all text-sm font-medium">
-                      <Paperclip className="h-4 w-4 text-emerald-500" />
+                    <label className="flex items-center gap-3 px-4 py-2.5 border-2 border-dashed border-border/50 rounded-xl cursor-pointer hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all text-sm font-medium">
+                      <Paperclip className="h-4 w-4 text-indigo-500" />
                       <span className="text-muted-foreground">
                         {uploading ? "Uploading..." : "Click to select files"}
                       </span>
@@ -381,7 +381,7 @@ export default function BuyerSupportPage() {
                   </Button>
                   <Button
                     type="submit"
-                    className="bg-emerald-600 hover:bg-emerald-700 min-w-[140px]"
+                    className="bg-indigo-600 hover:bg-indigo-700 min-w-[140px]"
                     disabled={creating}
                   >
                     {creating ? (
@@ -450,11 +450,11 @@ export default function BuyerSupportPage() {
             </Card>
           </div>
           
-          <div className="bg-emerald-600/5 rounded-2xl border border-emerald-600/10 p-6 flex flex-col justify-center items-center text-center">
-             <div className="p-3 rounded-full bg-emerald-600/10 text-emerald-600 mb-3">
+          <div className="bg-indigo-600/5 rounded-2xl border border-indigo-600/10 p-6 flex flex-col justify-center items-center text-center">
+             <div className="p-3 rounded-full bg-indigo-600/10 text-indigo-600 mb-3">
                 <HelpCircle className="h-6 w-6" />
              </div>
-             <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 opacity-80">Total Activity</p>
+             <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 opacity-80">Total Activity</p>
              <p className="text-4xl font-black mt-1">{pagination?.total || 0}</p>
           </div>
         </div>
@@ -473,7 +473,7 @@ export default function BuyerSupportPage() {
               <TabsTrigger value="all" className="rounded-lg data-[state=active]:shadow-sm">All Cases</TabsTrigger>
               <TabsTrigger value="OPEN" className="rounded-lg data-[state=active]:shadow-sm">Open</TabsTrigger>
               <TabsTrigger value="IN_PROGRESS" className="rounded-lg data-[state=active]:shadow-sm">Processing</TabsTrigger>
-              <TabsTrigger value="RESOLVED" className="rounded-lg data-[state=active]:shadow-sm text-emerald-600 dark:text-emerald-400">Resolved</TabsTrigger>
+              <TabsTrigger value="RESOLVED" className="rounded-lg data-[state=active]:shadow-sm text-indigo-600 dark:text-indigo-400">Resolved</TabsTrigger>
               <TabsTrigger value="CLOSED" className="rounded-lg data-[state=active]:shadow-sm opacity-60">Closed</TabsTrigger>
             </TabsList>
           </div>
@@ -502,7 +502,7 @@ export default function BuyerSupportPage() {
                     Everything looks clear. If you have any questions, our support agents are ready to help.
                   </p>
                   <Button
-                    className="bg-emerald-600 hover:bg-emerald-700 h-11 px-8 rounded-full"
+                    className="bg-indigo-600 hover:bg-indigo-700 h-11 px-8 rounded-full"
                     onClick={() => setDialogOpen(true)}
                   >
                     <Plus className="h-5 w-5 mr-1" />

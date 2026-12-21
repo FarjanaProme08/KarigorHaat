@@ -428,7 +428,7 @@ export default function ArtisanCouponsPage() {
                       <span
                         className={`text-xs font-medium px-2 py-0.5 rounded-full ${
                           coupon.isActive && !isExpired(coupon.validUntil)
-                            ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+                            ? "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/20"
                             : "bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/20"
                         }`}
                       >

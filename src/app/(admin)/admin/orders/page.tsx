@@ -106,7 +106,7 @@ const STATUS_CONFIG: Record<
     label: "Shipped",
   },
   DELIVERED: {
-    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+    color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     icon: CheckCircle2,
     label: "Delivered",
   },
@@ -532,7 +532,7 @@ export default function AdminOrdersPage() {
                           <Badge
                             className={
                               order.paymentStatus === "PAID"
-                                ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+                                ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20"
                                 : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
                             }
                           >
@@ -547,7 +547,7 @@ export default function AdminOrdersPage() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="text-emerald-600 border-emerald-200 hover:bg-emerald-50 dark:text-emerald-500 dark:border-emerald-900 dark:hover:bg-emerald-900/30 bg-transparent"
+                              className="text-indigo-600 border-indigo-200 hover:bg-indigo-50 dark:text-indigo-500 dark:border-indigo-900 dark:hover:bg-indigo-900/30 bg-transparent"
                               onClick={() => handleConfirmDelivery(order._id)}
                             >
                               <CheckCircle2 className="h-4 w-4" />

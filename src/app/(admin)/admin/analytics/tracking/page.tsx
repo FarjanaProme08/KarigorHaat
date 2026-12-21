@@ -96,7 +96,7 @@ export default function TrackingAnalyticsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
       </div>
     );
   }
@@ -156,7 +156,7 @@ export default function TrackingAnalyticsPage() {
               key={opt.value}
               onClick={() => setRange(opt.value)}
               className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${range === opt.value
-                ? "bg-emerald-500/20 text-emerald-400 shadow-sm"
+                ? "bg-indigo-500/20 text-indigo-400 shadow-sm"
                 : "text-slate-400 hover:text-white"
                 }`}
             >
@@ -213,8 +213,8 @@ export default function TrackingAnalyticsPage() {
             <CardTitle className="text-sm font-medium text-slate-400">
               Total Searches
             </CardTitle>
-            <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-              <Search className="h-5 w-5 text-emerald-400" />
+            <div className="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+              <Search className="h-5 w-5 text-indigo-400" />
             </div>
           </CardHeader>
           <CardContent>
@@ -286,8 +286,8 @@ export default function TrackingAnalyticsPage() {
           <CardContent className="space-y-6 pt-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                  <Search className="h-5 w-5 text-emerald-400" />
+                <div className="h-10 w-10 rounded-full bg-indigo-500/10 flex items-center justify-center">
+                  <Search className="h-5 w-5 text-indigo-400" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-white">Searches</p>
@@ -342,12 +342,12 @@ export default function TrackingAnalyticsPage() {
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-2.5">
                           <span className="text-xs font-mono text-slate-500 w-5 text-right">{i + 1}</span>
-                          <span className="text-sm font-medium text-white group-hover:text-emerald-300 transition-colors">{s.term}</span>
+                          <span className="text-sm font-medium text-white group-hover:text-indigo-300 transition-colors">{s.term}</span>
                         </div>
-                        <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">{s.count}</span>
+                        <span className="text-xs font-semibold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full">{s.count}</span>
                       </div>
                       <div className="ml-7 h-1.5 rounded-full bg-slate-700/50 overflow-hidden">
-                        <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-500" style={{ width: `${pct}%` }} />
+                        <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-indigo-400 transition-all duration-500" style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                   );
@@ -683,7 +683,7 @@ export default function TrackingAnalyticsPage() {
                         <td className="px-4 py-3 font-medium text-white">{a.artisanName}</td>
                         <td className="px-4 py-3 text-right text-violet-300 font-semibold">{a.totalSold}</td>
                         <td className="px-4 py-3 text-right">{a.totalOrders}</td>
-                        <td className="px-4 py-3 text-right text-emerald-400 font-semibold">{formatCurrency(a.totalRevenue || 0)}</td>
+                        <td className="px-4 py-3 text-right text-indigo-400 font-semibold">{formatCurrency(a.totalRevenue || 0)}</td>
                       </tr>
                     ))}
                   </tbody>

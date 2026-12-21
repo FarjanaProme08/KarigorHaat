@@ -118,7 +118,7 @@ export async function POST(req: NextRequest) {
 
             // Customer info
             cus_name: order.buyerName || session.user.name || "Customer",
-            cus_email: session.user.email || "customer@sampurna.com",
+            cus_email: session.user.email || "customer@karigorhaat.com",
             cus_add1: order.shippingAddress.line1,
             cus_add2: order.shippingAddress.line2,
             cus_city: order.shippingAddress.city || order.shippingAddress.district,

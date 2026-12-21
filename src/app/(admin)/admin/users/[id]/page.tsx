@@ -126,19 +126,19 @@ const ORDER_STATUS_CONFIG: Record<string, { color: string; icon: any; label: str
     PENDING: { color: "bg-amber-500/10 text-amber-500", icon: Clock, label: "Pending" },
     PROCESSING: { color: "bg-blue-500/10 text-blue-500", icon: Clock, label: "Processing" },
     SHIPPED: { color: "bg-purple-500/10 text-purple-500", icon: Package, label: "Shipped" },
-    DELIVERED: { color: "bg-emerald-500/10 text-emerald-500", icon: CheckCircle2, label: "Delivered" },
+    DELIVERED: { color: "bg-indigo-500/10 text-indigo-500", icon: CheckCircle2, label: "Delivered" },
     CANCELED: { color: "bg-red-500/10 text-red-500", icon: XCircle, label: "Canceled" },
 };
 
 const KYC_STATUS_CONFIG: Record<string, { color: string; bgColor: string; icon: any; label: string }> = {
-    VERIFIED: { color: "text-emerald-400", bgColor: "bg-emerald-500/10 border-emerald-500/30", icon: ShieldCheck, label: "Verified" },
+    VERIFIED: { color: "text-indigo-400", bgColor: "bg-indigo-500/10 border-indigo-500/30", icon: ShieldCheck, label: "Verified" },
     PENDING: { color: "text-amber-400", bgColor: "bg-amber-500/10 border-amber-500/30", icon: Shield, label: "Pending Review" },
     REJECTED: { color: "text-red-400", bgColor: "bg-red-500/10 border-red-500/30", icon: ShieldX, label: "Rejected" },
     NONE: { color: "text-muted-foreground", bgColor: "bg-muted border-border", icon: Shield, label: "No KYC Data" },
 };
 
 const STATUS_COLORS: Record<string, string> = {
-    ACTIVE: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+    ACTIVE: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     INACTIVE: "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20",
     SUSPENDED: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
     PENDING_VERIFICATION: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
@@ -148,7 +148,7 @@ const STATUS_COLORS: Record<string, string> = {
 const ROLE_COLORS: Record<string, string> = {
     ADMIN: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
     ARTISAN: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-    BUYER: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+    BUYER: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     COURIER_PARTNER: "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
     SUPPORT_AGENT: "bg-pink-500/10 text-pink-600 dark:text-pink-400 border-pink-500/20",
 };
@@ -491,7 +491,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                             {user.email && (
                                 <span className="flex items-center gap-1">
                                     <Mail className="h-3 w-3" /> {user.email}
-                                    {user.isEmailVerified && <CheckCircle2 className="h-3 w-3 text-emerald-500" />}
+                                    {user.isEmailVerified && <CheckCircle2 className="h-3 w-3 text-indigo-500" />}
                                 </span>
                             )}
                             {user.mobile && (
@@ -528,7 +528,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                 <Card className="bg-card border-border">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">Total Spent</CardTitle>
-                        <DollarSign className="h-4 w-4 text-emerald-400" />
+                        <DollarSign className="h-4 w-4 text-indigo-400" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold text-foreground">
@@ -605,7 +605,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                     <div className="flex items-center gap-2">
                                         <Input value={user.email || "N/A"} disabled className="bg-muted/50 border-border text-muted-foreground" />
                                         {user.isEmailVerified ? (
-                                            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 shrink-0">Verified</Badge>
+                                            <Badge variant="outline" className="bg-indigo-500/10 text-indigo-400 border-indigo-500/30 shrink-0">Verified</Badge>
                                         ) : (
                                             <Badge variant="outline" className="bg-amber-500/10 text-amber-400 border-amber-500/30 shrink-0">Unverified</Badge>
                                         )}
@@ -734,7 +734,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                     <Button
                                         onClick={() => handleKycAction("verify")}
                                         disabled={actionLoading === "verify"}
-                                        className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                                        className="bg-indigo-600 hover:bg-indigo-700 text-white"
                                     >
                                         {actionLoading === "verify" ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <ShieldCheck className="h-4 w-4 mr-2" />}
                                         Verify KYC
@@ -919,7 +919,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                 ) : (
                                     <Button
                                         variant="outline"
-                                        className="border-emerald-500/50 text-emerald-400 hover:bg-emerald-500/10"
+                                        className="border-indigo-500/50 text-indigo-400 hover:bg-indigo-500/10"
                                         onClick={() => handleUserAction("updateStatus", "ACTIVE")}
                                         disabled={actionLoading === "updateStatus"}
                                     >

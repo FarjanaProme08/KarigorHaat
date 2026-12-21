@@ -6,9 +6,19 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Users,
+  Palette,
   Package,
+  ShoppingCart,
+  CreditCard,
+  Banknote,
+  BarChart3,
   FileText,
   MessageSquare,
+  Star,
+  Truck,
+  AlertTriangle,
+  HeadphonesIcon,
+  Settings,
   LogOut,
   Menu,
   X,
@@ -16,6 +26,11 @@ import {
   ChevronDown,
   Home,
   Shield,
+  Ticket,
+  Blocks,
+  Activity,
+  PieChart,
+  Briefcase,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -41,6 +56,11 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
         label: "Dashboard",
         icon: LayoutDashboard,
         exact: true,
+      },
+      {
+        href: "/admin/sales-reports",
+        label: "Sales Reports",
+        icon: BarChart3,
       },
     ],
   },
@@ -68,7 +88,17 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
   {
     title: "Catalog",
     items: [
+      { href: "/admin/portfolios", label: "Portfolios", icon: Palette },
       { href: "/admin/products", label: "Products", icon: Package },
+      {
+        href: "/admin/gigs",
+        label: "Gigs",
+        icon: Briefcase,
+        children: [
+          { href: "/admin/gigs", label: "All Gigs" },
+          { href: "/admin/categories?tab=GIG", label: "Gig Categories" },
+        ],
+      },
       {
         href: "/admin/categories",
         label: "Categories",
@@ -76,16 +106,67 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
         children: [
           { href: "/admin/categories?tab=PRODUCT", label: "Product Categories" },
           { href: "/admin/categories?tab=ARTISAN", label: "Artisan Categories" },
+          { href: "/admin/categories?tab=GIG", label: "Gig Categories" },
         ],
       },
     ],
   },
   {
-    title: "Custom Orders & Chat",
+    title: "Content",
     items: [
+      {
+        href: "/admin/content-management",
+        label: "Content Management",
+        icon: Blocks,
+      },
+    ],
+  },
+  {
+    title: "Orders & Finance",
+    items: [
+      { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
       { href: "/admin/custom-orders", label: "Custom Orders", icon: FileText },
+      { href: "/admin/coupons", label: "Coupons", icon: Ticket },
+      { href: "/admin/payments", label: "Payments", icon: CreditCard },
+      { href: "/admin/payouts", label: "Payouts", icon: Banknote },
+      { href: "/admin/shipments", label: "Shipments", icon: Truck },
+    ],
+  },
+  {
+    title: "Engagement",
+    items: [
+      {
+        href: "/admin/analytics/tracking",
+        label: "User Tracking",
+        icon: Activity,
+      },
+      {
+        href: "/admin/analytics/users",
+        label: "User Analytics",
+        icon: PieChart,
+      },
+      { href: "/admin/reviews", label: "Review Moderation", icon: Star },
       { href: "/admin/chats", label: "Chat Threads", icon: MessageSquare },
     ],
+  },
+  {
+    title: "Support & Security",
+    items: [
+      {
+        href: "/admin/support-tickets",
+        label: "Support Tickets",
+        icon: HeadphonesIcon,
+      },
+      {
+        href: "/admin/fraud-alerts",
+        label: "Fraud Alerts",
+        icon: AlertTriangle,
+      },
+    ],
+  },
+  {
+    title: "System",
+    items: [{ href: "/admin/settings", label: "Settings", icon: Settings }],
   },
 ];
 

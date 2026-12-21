@@ -292,7 +292,7 @@ function Pagination({
             href={createPageUrl(page)}
             className={`w-10 h-10 flex items-center justify-center rounded-xl font-medium transition-all ${
               page === currentPage
-                ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/20"
+                ? "bg-indigo-500 text-white shadow-md shadow-indigo-500/20"
                 : "text-muted-foreground hover:bg-muted hover:shadow-xs border border-transparent hover:border-border"
             }`}
             aria-current={page === currentPage ? "page" : undefined}

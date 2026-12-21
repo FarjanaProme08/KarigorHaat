@@ -89,7 +89,7 @@ const STATUS_CONFIG: Record<
     label: "Negotiation",
   },
   ACTIVE: {
-    color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
+    color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400",
     icon: CheckCircle2,
     label: "Active",
   },
@@ -223,9 +223,9 @@ function CustomOrdersPage() {
             {statsLoading ? "..." : stats?.totalOrders || 0}
           </p>
         </div>
-        <div className="bg-card rounded-xl border border-border hover:border-emerald-500/30 transition-colors p-4 shadow-sm">
+        <div className="bg-card rounded-xl border border-border hover:border-indigo-500/30 transition-colors p-4 shadow-sm">
           <p className="text-muted-foreground text-sm">Active & Negotiating</p>
-          <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
+          <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">
             {statsLoading ? "..." : stats?.activeCount || 0}
           </p>
         </div>

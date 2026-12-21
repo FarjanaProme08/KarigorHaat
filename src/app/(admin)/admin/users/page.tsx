@@ -80,7 +80,7 @@ interface UsersData {
 
 const STATUS_COLORS: Record<string, string> = {
   ACTIVE:
-    "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400",
+    "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400",
   PENDING_VERIFICATION:
     "bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400",
   SUSPENDED: "bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-400",
@@ -100,7 +100,7 @@ const ROLE_COLORS: Record<string, string> = {
 };
 
 const KYC_CONFIG: Record<string, { color: string; icon: any }> = {
-  VERIFIED: { color: "text-emerald-500", icon: ShieldCheck },
+  VERIFIED: { color: "text-indigo-500", icon: ShieldCheck },
   PENDING: { color: "text-amber-500", icon: Shield },
   REJECTED: { color: "text-red-500", icon: ShieldX },
   NONE: { color: "text-gray-400", icon: Shield },
@@ -426,7 +426,7 @@ function AdminUsersPage() {
                               <Mail className="h-3.5 w-3.5 text-muted-foreground" />
                               {user.email}
                               {user.isEmailVerified && (
-                                <UserCheck className="h-3.5 w-3.5 text-emerald-500" />
+                                <UserCheck className="h-3.5 w-3.5 text-indigo-500" />
                               )}
                             </div>
                           )}
@@ -435,7 +435,7 @@ function AdminUsersPage() {
                               <Phone className="h-3.5 w-3.5 text-muted-foreground" />
                               {user.mobile}
                               {user.isMobileVerified && (
-                                <UserCheck className="h-3.5 w-3.5 text-emerald-500" />
+                                <UserCheck className="h-3.5 w-3.5 text-indigo-500" />
                               )}
                             </div>
                           )}
@@ -520,7 +520,7 @@ function AdminUsersPage() {
                               </DropdownMenuItem>
                             ) : (
                               <DropdownMenuItem
-                                className="text-emerald-600 dark:text-emerald-400 hover:bg-muted"
+                                className="text-indigo-600 dark:text-indigo-400 hover:bg-muted"
                                 onClick={() =>
                                   handleAction(
                                     user._id,
@@ -536,7 +536,7 @@ function AdminUsersPage() {
                             {user.kycStatus === "PENDING" && (
                               <>
                                 <DropdownMenuItem
-                                  className="text-emerald-400 hover:bg-slate-700"
+                                  className="text-indigo-400 hover:bg-slate-700"
                                   onClick={() =>
                                     handleAction(user._id, "verifyKyc")
                                   }

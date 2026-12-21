@@ -132,13 +132,17 @@ describe('POST /api/orders', () => {
             populate: vi.fn().mockResolvedValueOnce([mockProduct]),
         } as any)
 
-        vi.mocked(OrderModel.findOne).mockReturnValue({
-            sort: vi.fn().mockReturnValue({
-                select: vi.fn().mockReturnValue({
-                    lean: vi.fn().mockResolvedValueOnce(null),
+        vi.mocked(OrderModel.findOne)
+            .mockReturnValueOnce({
+                sort: vi.fn().mockResolvedValueOnce(null),
+            } as any)
+            .mockReturnValueOnce({
+                sort: vi.fn().mockReturnValue({
+                    select: vi.fn().mockReturnValue({
+                        lean: vi.fn().mockResolvedValueOnce(null),
+                    }),
                 }),
-            }),
-        } as any)
+            } as any)
 
         vi.mocked(OrderModel.create).mockResolvedValueOnce({
             _id: 'order123',
@@ -201,13 +205,17 @@ describe('POST /api/orders', () => {
             populate: vi.fn().mockResolvedValueOnce([mockProduct]),
         } as any)
 
-        vi.mocked(OrderModel.findOne).mockReturnValue({
-            sort: vi.fn().mockReturnValue({
-                select: vi.fn().mockReturnValue({
-                    lean: vi.fn().mockResolvedValueOnce(null),
+        vi.mocked(OrderModel.findOne)
+            .mockReturnValueOnce({
+                sort: vi.fn().mockResolvedValueOnce(null),
+            } as any)
+            .mockReturnValueOnce({
+                sort: vi.fn().mockReturnValue({
+                    select: vi.fn().mockReturnValue({
+                        lean: vi.fn().mockResolvedValueOnce(null),
+                    }),
                 }),
-            }),
-        } as any)
+            } as any)
 
         vi.mocked(OrderModel.create).mockResolvedValueOnce({
             _id: 'order123',

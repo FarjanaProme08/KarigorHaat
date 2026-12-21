@@ -184,7 +184,6 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
               `New message from ${data.lastMessage.senderName}`,
               {
                 body: data.lastMessage.content,
-                icon: "/logo.png",
               },
             );
           }
@@ -246,7 +245,6 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         if ("Notification" in window && Notification.permission === "granted") {
           new Notification(notif.title, {
             body: notif.message,
-            icon: "/logo.png",
           });
         }
 

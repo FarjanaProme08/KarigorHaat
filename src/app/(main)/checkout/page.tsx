@@ -395,7 +395,7 @@ export default function CheckoutPage() {
   if (!mounted || status === "loading") {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
       </div>
     );
   }
@@ -419,7 +419,7 @@ export default function CheckoutPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Truck className="h-5 w-5 text-emerald-600" />
+                  <Truck className="h-5 w-5 text-indigo-600" />
                   Shipping Information
                 </CardTitle>
               </CardHeader>
@@ -623,7 +623,7 @@ export default function CheckoutPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <CreditCard className="h-5 w-5 text-emerald-600" />
+                  <CreditCard className="h-5 w-5 text-indigo-600" />
                   Payment Method
                 </CardTitle>
               </CardHeader>
@@ -633,20 +633,20 @@ export default function CheckoutPage() {
                   className={cn(
                     "border rounded-lg p-4 cursor-pointer transition-all",
                     paymentMethod === "COD"
-                      ? "border-emerald-600 bg-emerald-50 ring-2 ring-emerald-600 ring-opacity-50"
-                      : "border-gray-200 hover:border-emerald-300 hover:bg-gray-50",
+                      ? "border-indigo-600 bg-indigo-50 ring-2 ring-indigo-600 ring-opacity-50"
+                      : "border-gray-200 hover:border-indigo-300 hover:bg-gray-50",
                   )}
                   onClick={() => setPaymentMethod("COD")}
                 >
                   <div className="flex items-start gap-4">
                     <div className="h-5 w-5 rounded-full border-2 border-current flex items-center justify-center mt-0.5">
                       {paymentMethod === "COD" && (
-                        <div className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
+                        <div className="h-2.5 w-2.5 rounded-full bg-indigo-600" />
                       )}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <Wallet className="h-5 w-5 text-emerald-600" />
+                        <Wallet className="h-5 w-5 text-indigo-600" />
                         <p className="font-medium text-gray-900">
                           Cash on Delivery
                         </p>
@@ -663,20 +663,20 @@ export default function CheckoutPage() {
                   className={cn(
                     "border rounded-lg p-4 cursor-pointer transition-all",
                     paymentMethod === "ONLINE"
-                      ? "border-emerald-600 bg-emerald-50 ring-2 ring-emerald-600 ring-opacity-50"
-                      : "border-gray-200 hover:border-emerald-300 hover:bg-gray-50",
+                      ? "border-indigo-600 bg-indigo-50 ring-2 ring-indigo-600 ring-opacity-50"
+                      : "border-gray-200 hover:border-indigo-300 hover:bg-gray-50",
                   )}
                   onClick={() => setPaymentMethod("ONLINE")}
                 >
                   <div className="flex items-start gap-4">
                     <div className="h-5 w-5 rounded-full border-2 border-current flex items-center justify-center mt-0.5">
                       {paymentMethod === "ONLINE" && (
-                        <div className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
+                        <div className="h-2.5 w-2.5 rounded-full bg-indigo-600" />
                       )}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <CreditCard className="h-5 w-5 text-emerald-600" />
+                        <CreditCard className="h-5 w-5 text-indigo-600" />
                         <p className="font-medium text-gray-900">
                           Online Payment
                         </p>
@@ -709,7 +709,7 @@ export default function CheckoutPage() {
             <Card className="sticky top-24">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Package className="h-5 w-5 text-emerald-600" />
+                  <Package className="h-5 w-5 text-indigo-600" />
                   Order Summary
                 </CardTitle>
               </CardHeader>
@@ -733,7 +733,7 @@ export default function CheckoutPage() {
                         <p className="text-xs text-gray-500">
                           Qty: {item.quantity} × ৳{item.price.toLocaleString()}
                         </p>
-                        <p className="text-sm font-medium text-emerald-600 mt-1">
+                        <p className="text-sm font-medium text-indigo-600 mt-1">
                           ৳{(item.price * item.quantity).toLocaleString()}
                         </p>
                       </div>
@@ -814,14 +814,14 @@ export default function CheckoutPage() {
 
                   <div className="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t mt-2">
                     <span>Total</span>
-                    <span className="text-emerald-600">
+                    <span className="text-indigo-600">
                       ৳{grandTotal.toLocaleString()}
                     </span>
                   </div>
                 </div>
 
                 <Button
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
                   size="lg"
                   type="submit"
                   form="checkout-form"

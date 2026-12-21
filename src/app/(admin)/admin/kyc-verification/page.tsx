@@ -100,7 +100,7 @@ const STATUS_CONFIG: Record<
     label: "Pending",
   },
   VERIFIED: {
-    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+    color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     icon: ShieldCheck,
     label: "Verified",
   },
@@ -463,7 +463,7 @@ function KycVerificationPage() {
                                 size="sm"
                                 onClick={() => handleAction(user._id, "verify")}
                                 disabled={actionLoading === user._id}
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                                className="bg-indigo-600 hover:bg-indigo-700 text-white"
                               >
                                 <Check className="h-4 w-4" />
                               </Button>
@@ -661,7 +661,7 @@ function KycVerificationPage() {
                     <Button
                       onClick={() => handleAction(previewUser._id, "verify")}
                       disabled={actionLoading === previewUser._id}
-                      className="bg-emerald-600 hover:bg-emerald-700"
+                      className="bg-indigo-600 hover:bg-indigo-700"
                     >
                       {actionLoading === previewUser._id ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Check className="h-4 w-4 mr-2" />}
                       Verify
@@ -756,7 +756,7 @@ function KycVerificationPage() {
                         </p>
                       </div>
                       <Badge className={`text-xs shrink-0 ${
-                        u.kycStatus === "VERIFIED" ? "bg-emerald-500/10 text-emerald-400" :
+                        u.kycStatus === "VERIFIED" ? "bg-indigo-500/10 text-indigo-400" :
                         u.kycStatus === "PENDING" ? "bg-amber-500/10 text-amber-400" :
                         u.kycStatus === "REJECTED" ? "bg-red-500/10 text-red-400" :
                         "bg-slate-500/10 text-slate-400"

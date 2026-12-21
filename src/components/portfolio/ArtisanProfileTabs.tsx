@@ -54,7 +54,7 @@ export default function ArtisanProfileTabs({
                 <span
                   className={`text-xs px-2 py-0.5 rounded-full ${
                     activeTab === "products"
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400"
+                      ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-400"
                       : "bg-muted text-muted-foreground"
                   }`}
                 >
@@ -80,7 +80,7 @@ export default function ArtisanProfileTabs({
                 <span
                   className={`text-xs px-2 py-0.5 rounded-full ${
                     activeTab === "portfolio"
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400"
+                      ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-400"
                       : "bg-muted text-muted-foreground"
                   }`}
                 >
@@ -118,7 +118,7 @@ export default function ArtisanProfileTabs({
                       <Link
                         key={product._id}
                         href={`/products/${product._id}`}
-                        className="group block bg-card rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-lg hover:border-emerald-200 dark:hover:border-emerald-900 transition-all duration-300"
+                        className="group block bg-card rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-200 dark:hover:border-indigo-900 transition-all duration-300"
                       >
                         {/* Product Image */}
                         <div className="relative h-56 bg-muted overflow-hidden">
@@ -169,7 +169,7 @@ export default function ArtisanProfileTabs({
 
                         {/* Product Info */}
                         <div className="p-4">
-                          <h3 className="font-semibold text-foreground mb-2 line-clamp-2 min-h-12 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                          <h3 className="font-semibold text-foreground mb-2 line-clamp-2 min-h-12 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                             {product.title}
                           </h3>
 
@@ -179,7 +179,7 @@ export default function ArtisanProfileTabs({
                                 className={`text-lg font-bold ${
                                   product.stockQuantity === 0
                                     ? "text-muted-foreground/50"
-                                    : "text-emerald-600 dark:text-emerald-400"
+                                    : "text-indigo-600 dark:text-indigo-400"
                                 }`}
                               >
                                 {product.price.currency === "BDT" ? "৳" : "$"}
@@ -193,7 +193,7 @@ export default function ArtisanProfileTabs({
                               )}
                             </div>
 
-                            <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full group-hover:bg-emerald-500/20 transition-colors">
+                            <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full group-hover:bg-indigo-500/20 transition-colors">
                               View →
                             </span>
                           </div>

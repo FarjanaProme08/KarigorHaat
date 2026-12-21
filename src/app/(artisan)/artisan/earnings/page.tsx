@@ -42,7 +42,7 @@ const STATUS_CONFIG: Record<string, { color: string; label: string }> = {
     PENDING: { color: "bg-amber-500/10 text-amber-700 dark:text-amber-400", label: "Pending" },
     REQUESTED: { color: "bg-blue-500/10 text-blue-700 dark:text-blue-400", label: "Requested" },
     PROCESSING: { color: "bg-purple-500/10 text-purple-700 dark:text-purple-400", label: "Processing" },
-    COMPLETED: { color: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400", label: "Completed" },
+    COMPLETED: { color: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400", label: "Completed" },
     REJECTED: { color: "bg-red-500/10 text-red-700 dark:text-red-400", label: "Rejected" },
 };
 
@@ -161,12 +161,12 @@ export default function ArtisanEarningsPage() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-muted-foreground text-sm">Total Earned</p>
-                                    <p className="text-3xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
+                                    <p className="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">
                                         ৳{totalEarned.toLocaleString()}
                                     </p>
                                     <p className="text-muted-foreground text-sm mt-2">After platform fees</p>
                                 </div>
-                                <TrendingUp className="h-12 w-12 text-emerald-500/20 dark:text-emerald-400/20" />
+                                <TrendingUp className="h-12 w-12 text-indigo-500/20 dark:text-indigo-400/20" />
                             </div>
                         </CardContent>
                     </Card>

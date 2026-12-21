@@ -47,7 +47,7 @@ const statusConfig = {
   OPEN: { label: "Open", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
   IN_PROGRESS: { label: "In Progress", color: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
   ON_HOLD: { label: "On Hold", color: "bg-orange-500/10 text-orange-600 dark:text-orange-400" },
-  RESOLVED: { label: "Resolved", color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+  RESOLVED: { label: "Resolved", color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400" },
   CLOSED: { label: "Closed", color: "bg-muted text-muted-foreground" },
 };
 
@@ -125,7 +125,7 @@ export default function BuyerSupportDetailPage({
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="h-10 w-10 animate-spin text-emerald-600" />
+        <Loader2 className="h-10 w-10 animate-spin text-indigo-600" />
       </div>
     );
   }
@@ -166,7 +166,7 @@ export default function BuyerSupportDetailPage({
           <CardHeader className="pb-6 border-b border-border/30">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
-                <p className="text-xs font-mono font-bold tracking-widest text-emerald-600 opacity-80 mb-2">
+                <p className="text-xs font-mono font-bold tracking-widest text-indigo-600 opacity-80 mb-2">
                   CASE ID: {ticket.code}
                 </p>
                 <CardTitle className="text-3xl font-extrabold tracking-tight">{ticket.subject}</CardTitle>
@@ -197,7 +197,7 @@ export default function BuyerSupportDetailPage({
           <CardContent className="pt-8">
             <div className="flex flex-wrap gap-6 text-sm mb-8">
               <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-muted/40 border border-border/50">
-                <Tag className="h-4 w-4 text-emerald-500" />
+                <Tag className="h-4 w-4 text-indigo-500" />
                 <span className="font-medium text-foreground">
                   {categoryLabels[ticket.category] || ticket.category}
                 </span>
@@ -218,7 +218,7 @@ export default function BuyerSupportDetailPage({
               )}
               {ticket.assignedToId && (
                 <div className="flex items-center gap-2 text-muted-foreground">
-                   <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                   <div className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse" />
                    <span>Assigned to agent</span>
                 </div>
               )}
@@ -236,7 +236,7 @@ export default function BuyerSupportDetailPage({
             {ticket.attachments && ticket.attachments.length > 0 && (
               <div className="mt-8 pt-8 border-t border-border/30">
                 <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-                  <Paperclip className="h-4 w-4 text-emerald-500" />
+                  <Paperclip className="h-4 w-4 text-indigo-500" />
                   Evidence & Attachments
                   <span className="ml-auto text-xs font-mono bg-muted/50 px-2 py-0.5 rounded border border-border/50">{ticket.attachments.length}</span>
                 </p>
@@ -250,7 +250,7 @@ export default function BuyerSupportDetailPage({
                       className="flex items-center justify-between p-3 bg-background hover:bg-muted/50 border border-border/50 rounded-xl transition-all group"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                         <div className="p-2 bg-emerald-500/5 rounded-lg border border-emerald-500/10 text-emerald-600">
+                         <div className="p-2 bg-indigo-500/5 rounded-lg border border-indigo-500/10 text-indigo-600">
                             <ExternalLink className="h-4 w-4" />
                          </div>
                          <span className="truncate text-sm font-medium text-foreground">
@@ -275,7 +275,7 @@ export default function BuyerSupportDetailPage({
               <div className="flex items-center justify-between">
                 <CardTitle className="text-xl font-bold">Support Activity</CardTitle>
                 <div className="flex items-center gap-2">
-                   <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                   <div className="h-2 w-2 rounded-full bg-indigo-500 animate-pulse" />
                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Live Agent Thread</span>
                 </div>
               </div>

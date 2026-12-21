@@ -160,7 +160,7 @@ export default function NegotiationList({ role, limit = 10 }: NegotiationListPro
                             {formatDistanceToNow(new Date(neg.lastMessageAt), { addSuffix: true })}
                           </span>
                           {neg.product && (
-                            <span className="text-emerald-600 dark:text-emerald-400">
+                            <span className="text-indigo-600 dark:text-indigo-400">
                               {neg.product.price.currency === "BDT" ? "৳" : "$"}
                               {neg.product.price.amount.toLocaleString()}
                             </span>

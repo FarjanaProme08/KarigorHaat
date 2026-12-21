@@ -135,7 +135,7 @@ interface StatCardProps {
 function StatCard({ title, value, icon: Icon, color }: StatCardProps) {
   const colorClasses = {
     blue: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-    green: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    green: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
     yellow: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     purple: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
   };

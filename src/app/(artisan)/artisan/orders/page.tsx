@@ -61,7 +61,7 @@ const STATUS_CONFIG: Record<
     label: "Shipped",
   },
   DELIVERED: {
-    color: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+    color: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400",
     icon: CheckCircle2,
     label: "Delivered",
   },
@@ -241,7 +241,7 @@ export default function ArtisanOrdersPage() {
           </Card>
           <Card>
             <CardContent className="p-4 text-center">
-              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+              <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
                 {orders.filter((o) => o.status === "DELIVERED").length}
               </p>
               <p className="text-sm text-muted-foreground">Delivered</p>
@@ -289,7 +289,7 @@ export default function ArtisanOrdersPage() {
                                 {statusConfig.label}
                               </Badge>
                               {order.paymentStatus === "PAID" && (
-                                <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] md:text-xs" variant="secondary">
+                                <Badge className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 text-[10px] md:text-xs" variant="secondary">
                                   Paid
                                 </Badge>
                               )}

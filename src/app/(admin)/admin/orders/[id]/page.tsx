@@ -87,7 +87,7 @@ const STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }>
     PENDING: { color: "bg-amber-500/10 text-amber-600 dark:text-amber-500", icon: Clock, label: "Pending" },
     PROCESSING: { color: "bg-blue-500/10 text-blue-600 dark:text-blue-500", icon: Loader2, label: "Processing" },
     SHIPPED: { color: "bg-purple-500/10 text-purple-600 dark:text-purple-500", icon: Truck, label: "Shipped" },
-    DELIVERED: { color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-500", icon: CheckCircle2, label: "Delivered" },
+    DELIVERED: { color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-500", icon: CheckCircle2, label: "Delivered" },
     CANCELED: { color: "bg-red-500/10 text-red-600 dark:text-red-500", icon: XCircle, label: "Canceled" },
 };
 
@@ -346,7 +346,7 @@ export default function AdminOrderDetailsPage({ params }: { params: Promise<{ id
                                 </div>
                                 <div className="flex justify-between text-muted-foreground">
                                     <span>Discount</span>
-                                    <span className="text-emerald-600 dark:text-emerald-400">-{formatCurrency(order.totals.discount?.amount || 0)}</span>
+                                    <span className="text-indigo-600 dark:text-indigo-400">-{formatCurrency(order.totals.discount?.amount || 0)}</span>
                                 </div>
                                 <Separator className="my-2 bg-border" />
                                 <div className="flex justify-between text-foreground font-bold text-lg">
@@ -384,7 +384,7 @@ export default function AdminOrderDetailsPage({ params }: { params: Promise<{ id
                     <Card className="bg-card border-border">
                         <CardHeader>
                             <CardTitle className="text-foreground flex items-center gap-2">
-                                <User className="h-5 w-5 text-emerald-500" />
+                                <User className="h-5 w-5 text-indigo-500" />
                                 Customer Details
                             </CardTitle>
                         </CardHeader>
@@ -440,7 +440,7 @@ export default function AdminOrderDetailsPage({ params }: { params: Promise<{ id
                             <div>
                                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Status</p>
                                 <Badge variant={order.paymentStatus === "PAID" ? "default" : "secondary"}
-                                    className={`${order.paymentStatus === "PAID" ? "bg-emerald-500 hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-700" : "bg-muted text-muted-foreground"} text-white`}>
+                                    className={`${order.paymentStatus === "PAID" ? "bg-indigo-500 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700" : "bg-muted text-muted-foreground"} text-white`}>
                                     {order.paymentStatus}
                                 </Badge>
                             </div>

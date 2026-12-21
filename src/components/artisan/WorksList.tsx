@@ -150,7 +150,7 @@ export default function WorksList({ works, onReorder, onDelete, onEdit }: WorksL
                     {/* Status */}
                     <div>
                         {work.isPublished ? (
-                            <Badge variant="default" className="bg-emerald-600 hover:bg-emerald-700 text-white">
+                            <Badge variant="default" className="bg-indigo-600 hover:bg-indigo-700 text-white">
                                 Published
                             </Badge>
                         ) : (

@@ -48,13 +48,13 @@ function PaymentSuccessContent() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50 flex items-center justify-center p-4">
+        <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-orange-50 flex items-center justify-center p-4">
             <div className="max-w-md w-full">
                 <div className="bg-white rounded-2xl shadow-xl p-8 text-center space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
                     {/* Success Icon */}
                     <div className="flex justify-center">
-                        <div className="rounded-full bg-emerald-100 p-4">
-                            <CheckCircle2 className="h-16 w-16 text-emerald-600 animate-in zoom-in duration-500" />
+                        <div className="rounded-full bg-indigo-100 p-4">
+                            <CheckCircle2 className="h-16 w-16 text-indigo-600 animate-in zoom-in duration-500" />
                         </div>
                     </div>
 
@@ -70,9 +70,9 @@ function PaymentSuccessContent() {
 
                     {/* Payment Details */}
                     {amount && (
-                        <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-200">
+                        <div className="bg-indigo-50 rounded-xl p-4 border border-indigo-200">
                             <p className="text-sm text-stone-600">Amount Paid</p>
-                            <p className="text-2xl font-bold text-emerald-700">
+                            <p className="text-2xl font-bold text-indigo-700">
                                 ৳{parseFloat(amount).toFixed(2)}
                             </p>
                         </div>
@@ -115,8 +115,8 @@ function PaymentSuccessContent() {
 export default function PaymentSuccessPage() {
     return (
         <Suspense fallback={
-            <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50 flex items-center justify-center">
-                <div className="text-emerald-600">Loading...</div>
+            <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-orange-50 flex items-center justify-center">
+                <div className="text-indigo-600">Loading...</div>
             </div>
         }>
             <PaymentSuccessContent />

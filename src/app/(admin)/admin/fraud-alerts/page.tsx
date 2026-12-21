@@ -269,7 +269,7 @@ function FraudAlertsPage() {
                                             ? "text-red-500"
                                             : alert.riskScore > 50
                                                 ? "text-amber-500"
-                                                : "text-emerald-500";
+                                                : "text-indigo-500";
 
                                     return (
                                         <tr
@@ -288,7 +288,7 @@ function FraudAlertsPage() {
                                                                 ? "bg-red-500"
                                                                 : alert.riskScore > 50
                                                                     ? "bg-amber-500"
-                                                                    : "bg-emerald-500"
+                                                                    : "bg-indigo-500"
                                                                 }`}
                                                             style={{ width: `${alert.riskScore}%` }}
                                                         />
@@ -418,7 +418,7 @@ function FraudAlertsPage() {
                                             ? "text-red-500"
                                             : selectedAlert.riskScore > 50
                                                 ? "text-amber-500"
-                                                : "text-emerald-500"
+                                                : "text-indigo-500"
                                             }`}
                                     >
                                         {selectedAlert.riskScore}/100

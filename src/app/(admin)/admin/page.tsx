@@ -103,7 +103,7 @@ function StatCard({
         {change !== undefined && (
           <span
             className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${change >= 0
-              ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+              ? "bg-indigo-500/20 text-indigo-600 dark:text-indigo-400"
               : "bg-red-500/20 text-red-600 dark:text-red-400"
               }`}
           >
@@ -231,7 +231,7 @@ export default function AdminDashboardPage() {
           change={data?.stats.orders.change}
           icon={ShoppingCart}
           href="/admin/orders"
-          color="bg-emerald-500"
+          color="bg-indigo-500"
           loading={loading}
         />
         <StatCard

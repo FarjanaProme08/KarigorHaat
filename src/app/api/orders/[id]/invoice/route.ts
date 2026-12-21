@@ -83,22 +83,22 @@ export async function GET(
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; padding: 20px; }
         .invoice { max-width: 800px; margin: 0 auto; background: white; padding: 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; border-bottom: 2px solid #10b981; padding-bottom: 20px; }
-        .logo { font-size: 28px; font-weight: bold; color: #10b981; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; border-bottom: 2px solid #4f46e5; padding-bottom: 20px; }
+        .logo { font-size: 28px; font-weight: bold; color: #4f46e5; }
         .invoice-title { text-align: right; }
         .invoice-title h1 { font-size: 32px; color: #333; margin-bottom: 5px; }
         .invoice-title p { color: #666; }
         .info-section { display: flex; justify-content: space-between; margin-bottom: 30px; }
         .info-block { flex: 1; }
-        .info-block h3 { color: #10b981; font-size: 14px; text-transform: uppercase; margin-bottom: 10px; }
+        .info-block h3 { color: #4f46e5; font-size: 14px; text-transform: uppercase; margin-bottom: 10px; }
         .info-block p { color: #333; line-height: 1.6; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
-        th { background: #10b981; color: white; padding: 12px; text-align: left; }
+        th { background: #4f46e5; color: white; padding: 12px; text-align: left; }
         td { padding: 12px; border-bottom: 1px solid #eee; }
         .text-right { text-align: right; }
         .totals { margin-left: auto; width: 300px; }
         .totals-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
-        .totals-row.grand { font-weight: bold; font-size: 18px; color: #10b981; border-top: 2px solid #10b981; border-bottom: none; padding-top: 15px; }
+        .totals-row.grand { font-weight: bold; font-size: 18px; color: #4f46e5; border-top: 2px solid #4f46e5; border-bottom: none; padding-top: 15px; }
         .footer { margin-top: 40px; text-align: center; color: #666; font-size: 12px; border-top: 1px solid #eee; padding-top: 20px; }
         .status-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
         .status-pending { background: #fef3c7; color: #92400e; }
@@ -113,12 +113,12 @@ export async function GET(
     <div class="invoice">
         <div class="header">
             <div class="logo">
-                <img src="/logo.png" alt="Sampurna" style="height: 50px; margin-bottom: 8px;" onerror="this.style.display='none'">
-                <div style="font-size: 12px; color: #666;">Sampurna Ltd.</div>
+                <div>Karigor<span style="color: #ea580c;">Haat</span></div>
+                <div style="font-size: 12px; color: #666; font-weight: normal; margin-top: 4px;">KarigorHaat Ltd.</div>
             </div>
             <div class="invoice-title">
                 <h1>INVOICE</h1>
-                <p style="font-size: 18px; font-weight: bold; color: #10b981; margin-bottom: 5px;">Order No: ${order.code}</p>
+                <p style="font-size: 18px; font-weight: bold; color: #4f46e5; margin-bottom: 5px;">Order No: ${order.code}</p>
                 <p>Invoice Date: ${invoiceDate}</p>
             </div>
         </div>
@@ -186,12 +186,12 @@ export async function GET(
         </div>
 
         <div class="footer">
-            <p style="font-weight: bold; margin-bottom: 10px;">Thank you for shopping with Sampurna!</p>
+            <p style="font-weight: bold; margin-bottom: 10px;">Thank you for shopping with KarigorHaat!</p>
             <p style="font-size: 11px; color: #888; margin-bottom: 5px;">
-                <strong>Sampurna Ltd.</strong><br>
+                <strong>KarigorHaat Ltd.</strong><br>
                 BRAC University, Kha 224 Pragati Sarani, Merul Badda, Dhaka 1212, Bangladesh
             </p>
-            <p style="font-size: 11px; color: #888;">support@sampurna.com</p>
+            <p style="font-size: 11px; color: #888;">support@karigorhaat.com</p>
             <p style="margin-top: 15px; font-size: 10px; color: #aaa;">This is a system-generated invoice.</p>
         </div>
     </div>

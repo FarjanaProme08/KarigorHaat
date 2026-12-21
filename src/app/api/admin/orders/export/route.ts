@@ -95,7 +95,7 @@ export async function GET(request: NextRequest) {
     }
 
     const dateStr = new Date().toISOString().split("T")[0];
-    const fileName = `sampurna_orders_export_${dateStr}.csv`;
+    const fileName = `karigorhaat_orders_export_${dateStr}.csv`;
 
     return new Response(csvContent, {
       status: 200,

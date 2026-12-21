@@ -381,7 +381,7 @@ export async function GET(req: NextRequest) {
       </div>
       <div class="sp-test__card">
         <div class="sp-test__stars">★★★★★</div>
-        <p class="sp-test__quote">"Sampurna has given me the opportunity to earn a sustainable income while preserving our traditional craft techniques."</p>
+        <p class="sp-test__quote">"KarigorHaat has given me the opportunity to earn a sustainable income while preserving our traditional craft techniques."</p>
         <div class="sp-test__author">
           <div class="sp-test__avatar"></div>
           <div>

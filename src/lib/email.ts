@@ -19,7 +19,7 @@ export const sendEmail = async ({
 }) => {
   try {
     const info = await transporter.sendMail({
-      from: `"Sampurna" <${process.env.GMAIL_USER}>`,
+      from: `"KarigorHaat" <${process.env.GMAIL_USER}>`,
       to,
       subject,
       html,
@@ -42,7 +42,7 @@ export const sendVerificationEmail = async (email: string, otp: string) => {
       <p>If you didn't request this, please ignore this email.</p>
     </div>
   `;
-  return sendEmail({ to: email, subject: "Verify your email - Sampurna", html });
+  return sendEmail({ to: email, subject: "Verify your email - KarigorHaat", html });
 };
 
 export const sendPasswordResetEmail = async (email: string, otp: string) => {
@@ -57,7 +57,7 @@ export const sendPasswordResetEmail = async (email: string, otp: string) => {
   `;
   return sendEmail({
     to: email,
-    subject: "Reset your password - Sampurna",
+    subject: "Reset your password - KarigorHaat",
     html,
   });
 };
@@ -67,7 +67,7 @@ export const sendReviewReportEmail = async ({
 }: {
   artisanName: string;
 }) => {
-  const adminEmail = process.env.ADMIN_EMAIL || process.env.GMAIL_USER || "admin@sampurna.com";
+  const adminEmail = process.env.ADMIN_EMAIL || process.env.GMAIL_USER || "admin@karigorhaat.com";
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">

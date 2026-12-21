@@ -103,7 +103,7 @@ const STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }>
     PENDING: { color: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20", icon: Clock, label: "Pending" },
     PROCESSING: { color: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20", icon: Clock, label: "Processing" },
     SHIPPED: { color: "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20", icon: Truck, label: "Shipped" },
-    DELIVERED: { color: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20", icon: CheckCircle2, label: "Delivered" },
+    DELIVERED: { color: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20", icon: CheckCircle2, label: "Delivered" },
     CANCELED: { color: "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20", icon: Package, label: "Canceled" },
 };
 
@@ -308,7 +308,7 @@ export default function ArtisanOrderDetailsPage() {
                                     <StatusIcon className="h-3 w-3 mr-1" />
                                     {statusConfig.label}
                                 </Badge>
-                                <Badge variant="outline" className={order.paymentStatus === "PAID" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20" : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20"}>
+                                <Badge variant="outline" className={order.paymentStatus === "PAID" ? "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/20" : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20"}>
                                     {order.paymentStatus === "PAID" ? "Paid" : "COD - Pending"}
                                 </Badge>
                             </div>
@@ -350,7 +350,7 @@ export default function ArtisanOrderDetailsPage() {
                             <Card className="border-green-200 bg-green-50/50">
                                 <CardContent className="p-4">
                                     <Button
-                                        className="w-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/10"
+                                        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/10"
                                         onClick={handleProcessOrder}
                                         disabled={submitting}
                                     >

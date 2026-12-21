@@ -39,7 +39,7 @@ const STATUS_TABS = [
 const STATUS_COLORS: Record<string, string> = {
   DRAFT: "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200",
   PENDING_REVIEW: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400",
-  PUBLISHED: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400",
+  PUBLISHED: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400",
   PAUSED: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400",
   BANNED: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400",
 };
@@ -148,7 +148,7 @@ export default function ArtisanGigDashboard() {
               <RefreshCw className={`w-4 h-4 mr-2 ${seeding ? "animate-spin" : ""}`} /> 
               {seeding ? "Seeding..." : "Seed Gigs"}
             </Button>
-            <Button className="bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => router.push("/artisan/gigs/create")}>
+            <Button className="bg-indigo-600 hover:bg-indigo-700 text-white" onClick={() => router.push("/artisan/gigs/create")}>
               <Plus className="w-4 h-4 mr-2" /> Create Gig
             </Button>
           </div>
@@ -180,8 +180,8 @@ export default function ArtisanGigDashboard() {
           </Card>
           <Card>
             <CardContent className="pt-5 flex items-center gap-3">
-              <div className="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg">
-                <ShoppingCart className="w-5 h-5 text-emerald-600" />
+              <div className="p-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-lg">
+                <ShoppingCart className="w-5 h-5 text-indigo-600" />
               </div>
               <div>
                 <p className="text-2xl font-bold">{stats.totalOrders.toLocaleString()}</p>
@@ -221,7 +221,7 @@ export default function ArtisanGigDashboard() {
                 onClick={() => { setStatusFilter(tab.value); setPage(1); }}
                 className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap transition-colors ${
                   statusFilter === tab.value
-                    ? "bg-emerald-600 text-white"
+                    ? "bg-indigo-600 text-white"
                     : "bg-muted text-muted-foreground hover:bg-muted/80"
                 }`}
               >
@@ -243,7 +243,7 @@ export default function ArtisanGigDashboard() {
             <BarChart3 className="w-16 h-16 mx-auto mb-4 text-muted/30" />
             <h3 className="text-lg font-medium text-muted-foreground">No gigs yet</h3>
             <p className="text-sm text-muted-foreground mt-1">Create your first gig to start selling services</p>
-            <Button className="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => router.push("/artisan/gigs/create")}>
+            <Button className="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white" onClick={() => router.push("/artisan/gigs/create")}>
               <Plus className="w-4 h-4 mr-2" /> Create First Gig
             </Button>
           </div>
@@ -290,7 +290,7 @@ export default function ArtisanGigDashboard() {
                         <span className="flex items-center gap-1">
                           <Star className="w-3 h-3" /> {gig.averageRating || 0}
                         </span>
-                        <span className="text-emerald-600 font-medium">
+                        <span className="text-indigo-600 font-medium">
                           Score: {gig.qualityScore || 0}/100
                         </span>
                       </div>

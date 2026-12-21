@@ -92,9 +92,9 @@ function PaymentCancelledContent() {
                     </div>
 
                     {/* What's Next */}
-                    <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                        <h3 className="font-semibold text-emerald-900 mb-3">What would you like to do?</h3>
-                        <div className="space-y-2 text-sm text-emerald-800">
+                    <div className="bg-indigo-50 rounded-lg p-6 border border-indigo-200">
+                        <h3 className="font-semibold text-indigo-900 mb-3">What would you like to do?</h3>
+                        <div className="space-y-2 text-sm text-indigo-800">
                             <p>✓ <strong>Resume Payment</strong> — Complete your order with online payment</p>
                             <p>✓ <strong>View Your Order</strong> — Check your pending order details</p>
                             <p>✓ <strong>Continue Shopping</strong> — Browse more products</p>
@@ -106,7 +106,7 @@ function PaymentCancelledContent() {
                         <Button
                             onClick={handleResumePayment}
                             disabled={isRetrying}
-                            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-lg"
+                            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white h-14 text-lg"
                             size="lg"
                         >
                             {isRetrying ? (
@@ -154,7 +154,7 @@ function PaymentCancelledContent() {
                             Having trouble with online payment?{" "}
                             <button
                                 onClick={() => router.push("/checkout")}
-                                className="text-emerald-600 font-medium hover:underline"
+                                className="text-indigo-600 font-medium hover:underline"
                             >
                                 Try Cash on Delivery
                             </button>

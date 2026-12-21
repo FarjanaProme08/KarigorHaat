@@ -329,9 +329,9 @@ function CreateGigForm() {
                 onClick={() => setCurrentStep(step.id)}
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${
                   currentStep === step.id
-                    ? "bg-emerald-600 text-white"
+                    ? "bg-indigo-600 text-white"
                     : currentStep > step.id
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
+                      ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400"
                       : "bg-muted text-muted-foreground"
                 }`}
               >
@@ -344,7 +344,7 @@ function CreateGigForm() {
               {idx < STEPS.length - 1 && (
                 <div
                   className={`flex-1 h-0.5 mx-2 ${
-                    currentStep > step.id ? "bg-emerald-400" : "bg-muted"
+                    currentStep > step.id ? "bg-indigo-400" : "bg-muted"
                   }`}
                 />
               )}
@@ -409,7 +409,7 @@ function CreateGigForm() {
                         }
                         className={`cursor-pointer transition-colors ${
                           selectedSubcategories.includes(sub._id)
-                            ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                            ? "bg-indigo-600 text-white hover:bg-indigo-700"
                             : "hover:bg-muted"
                         }`}
                         onClick={() => toggleSubcategory(sub._id)}
@@ -788,7 +788,7 @@ function CreateGigForm() {
                       key={check.label}
                       className={
                         check.pass
-                          ? "text-emerald-600"
+                          ? "text-indigo-600"
                           : "text-muted-foreground"
                       }
                     >
@@ -825,7 +825,7 @@ function CreateGigForm() {
                   Save as Draft
                 </Button>
                 <Button
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white"
                   onClick={() => handleSave("PENDING_REVIEW")}
                   disabled={saving}
                 >
@@ -834,7 +834,7 @@ function CreateGigForm() {
               </>
             ) : (
               <Button
-                className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                className="bg-indigo-600 hover:bg-indigo-700 text-white"
                 onClick={() =>
                   setCurrentStep(Math.min(STEPS.length, currentStep + 1))
                 }

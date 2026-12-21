@@ -15,6 +15,9 @@ import {
   Info,
   ShoppingCart,
   MessageCircle,
+  HeadphonesIcon,
+  Package,
+  Briefcase,
   User,
 } from "lucide-react";
 import { useChatStore } from "@/lib/chatStore";
@@ -36,9 +39,9 @@ interface NavLink {
 const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home", icon: <Home className="h-4 w-4" /> },
   {
-    href: "/products",
-    label: "Products",
-    icon: <ShoppingBag className="h-4 w-4" />,
+    href: "/gigs",
+    label: "Services",
+    icon: <Briefcase className="h-4 w-4" />,
   },
   {
     href: "/artisans",
@@ -46,9 +49,9 @@ const NAV_LINKS: NavLink[] = [
     icon: <Palette className="h-4 w-4" />,
   },
   {
-    href: "/buyer/custom-orders",
-    label: "Custom Orders",
-    icon: <Palette className="h-4 w-4" />,
+    href: "/products",
+    label: "Products",
+    icon: <ShoppingBag className="h-4 w-4" />,
   },
   { href: "/about", label: "About", icon: <Info className="h-4 w-4" /> },
 ];
@@ -293,12 +296,28 @@ export default function PublicNavbar() {
                             Profile
                           </Link>
                           <Link
+                            href="/buyer/orders"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-accent"
+                            onClick={() => setIsDropdownOpen(false)}
+                          >
+                            <Package className="h-4 w-4 text-muted-foreground" />
+                            My Orders
+                          </Link>
+                          <Link
                             href="/cart"
                             className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-accent"
                             onClick={() => setIsDropdownOpen(false)}
                           >
                             <ShoppingCart className="h-4 w-4 text-muted-foreground" />
                             My Cart
+                          </Link>
+                          <Link
+                            href="/gigs"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-accent"
+                            onClick={() => setIsDropdownOpen(false)}
+                          >
+                            <Briefcase className="h-4 w-4 text-muted-foreground" />
+                            Browse Services
                           </Link>
                           <Link
                             href="/buyer/custom-orders"
@@ -315,6 +334,14 @@ export default function PublicNavbar() {
                           >
                             <MessageCircle className="h-4 w-4 text-muted-foreground" />
                             Messages
+                          </Link>
+                          <Link
+                            href="/buyer/support"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-accent"
+                            onClick={() => setIsDropdownOpen(false)}
+                          >
+                            <HeadphonesIcon className="h-4 w-4 text-muted-foreground" />
+                            Support
                           </Link>
                         </>
                       )}

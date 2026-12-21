@@ -50,7 +50,7 @@ export default function InventoryTable({ products, onUpdate }: InventoryTablePro
     const getStockStatus = (stock: number) => {
         if (stock === 0) return { text: "Out of Stock", class: "bg-red-500/10 text-red-700 dark:text-red-400" };
         if (stock <= 10) return { text: "Low Stock", class: "bg-amber-500/10 text-amber-700 dark:text-amber-400" };
-        return { text: "In Stock", class: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" };
+        return { text: "In Stock", class: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400" };
     };
 
     const handleSort = (field: SortField) => {
@@ -261,7 +261,7 @@ export default function InventoryTable({ products, onUpdate }: InventoryTablePro
                                             <TableCell className="text-right text-amber-600 dark:text-amber-400 hidden sm:table-cell">
                                                 {product.reservedQuantity}
                                             </TableCell>
-                                            <TableCell className="text-right text-emerald-600 dark:text-emerald-400 hidden sm:table-cell">
+                                            <TableCell className="text-right text-indigo-600 dark:text-indigo-400 hidden sm:table-cell">
                                                 {product.soldQuantity}
                                             </TableCell>
                                             <TableCell>

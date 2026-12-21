@@ -134,7 +134,7 @@ function SettingsPage() {
                 {/* Finance Settings */}
                 <div className="bg-card rounded-xl border border-border p-6 shadow-sm">
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="h-10 w-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                        <div className="h-10 w-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center border border-indigo-500/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                             <Percent className="h-5 w-5" />
                         </div>
                         <div>

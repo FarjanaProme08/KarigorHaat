@@ -125,17 +125,17 @@ export default function AdminSalesReportsPage() {
                         </CardContent>
                     </Card>
 
-                    <Card className="border-emerald-500/30 bg-emerald-500/10">
+                    <Card className="border-indigo-500/30 bg-indigo-500/10">
                         <CardContent className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <p className="text-emerald-400 text-sm">Platform Earnings</p>
+                                    <p className="text-indigo-400 text-sm">Platform Earnings</p>
                                     <p className="text-3xl font-bold mt-1 text-white">
                                         ৳{stats.totalPlatformFees.toLocaleString()}
                                     </p>
-                                    <p className="text-emerald-300 text-sm mt-2">10% commission</p>
+                                    <p className="text-indigo-300 text-sm mt-2">10% commission</p>
                                 </div>
-                                <DollarSign className="h-12 w-12 text-emerald-500/50" />
+                                <DollarSign className="h-12 w-12 text-indigo-500/50" />
                             </div>
                         </CardContent>
                     </Card>
@@ -178,10 +178,10 @@ export default function AdminSalesReportsPage() {
                                 <p className="text-2xl font-bold text-purple-400">{stats.shippedOrders}</p>
                                 <p className="text-sm text-purple-500">Shipped</p>
                             </div>
-                            <div className="text-center p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
-                                <CheckCircle2 className="h-8 w-8 mx-auto text-emerald-500 mb-2" />
-                                <p className="text-2xl font-bold text-emerald-400">{stats.deliveredOrders}</p>
-                                <p className="text-sm text-emerald-500">Delivered</p>
+                            <div className="text-center p-4 bg-indigo-500/10 border border-indigo-500/20 rounded-lg">
+                                <CheckCircle2 className="h-8 w-8 mx-auto text-indigo-500 mb-2" />
+                                <p className="text-2xl font-bold text-indigo-400">{stats.deliveredOrders}</p>
+                                <p className="text-sm text-indigo-500">Delivered</p>
                             </div>
                             <div className="text-center p-4 bg-red-500/10 border border-red-500/20 rounded-lg">
                                 <Package className="h-8 w-8 mx-auto text-red-500 mb-2" />
@@ -207,12 +207,12 @@ export default function AdminSalesReportsPage() {
                                     </div>
                                     <p className="text-2xl font-bold text-amber-400">{stats.pendingPayment}</p>
                                 </div>
-                                <div className="flex items-center justify-between p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+                                <div className="flex items-center justify-between p-4 bg-indigo-500/10 border border-indigo-500/20 rounded-lg">
                                     <div>
-                                        <p className="font-medium text-emerald-400">Paid</p>
-                                        <p className="text-sm text-emerald-500">Payment received</p>
+                                        <p className="font-medium text-indigo-400">Paid</p>
+                                        <p className="text-sm text-indigo-500">Payment received</p>
                                     </div>
-                                    <p className="text-2xl font-bold text-emerald-400">{stats.paidOrders}</p>
+                                    <p className="text-2xl font-bold text-indigo-400">{stats.paidOrders}</p>
                                 </div>
                             </div>
                         </CardContent>
@@ -233,12 +233,12 @@ export default function AdminSalesReportsPage() {
                                         ৳{stats.pendingPayouts.toLocaleString()}
                                     </p>
                                 </div>
-                                <div className="flex items-center justify-between p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+                                <div className="flex items-center justify-between p-4 bg-indigo-500/10 border border-indigo-500/20 rounded-lg">
                                     <div>
-                                        <p className="font-medium text-emerald-400">Completed Payouts</p>
-                                        <p className="text-sm text-emerald-500">Paid to artisans</p>
+                                        <p className="font-medium text-indigo-400">Completed Payouts</p>
+                                        <p className="text-sm text-indigo-500">Paid to artisans</p>
                                     </div>
-                                    <p className="text-xl font-bold text-emerald-400">
+                                    <p className="text-xl font-bold text-indigo-400">
                                         ৳{stats.completedPayouts.toLocaleString()}
                                     </p>
                                 </div>

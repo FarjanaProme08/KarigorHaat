@@ -2,6 +2,7 @@
 
 import {
   ShoppingBag,
+  HeadphonesIcon,
   Palette,
   ShoppingCart,
   User,
@@ -20,7 +21,7 @@ export default function BuyerNavbar() {
 
   const navItems: NavItem[] = [
     { href: "/buyer/profile", label: "Profile", icon: User, exact: true },
-    { href: "/products", label: "Products", icon: ShoppingBag },
+    { href: "/buyer/orders", label: "My Orders", icon: ShoppingBag },
     {
       href: "/cart",
       label: "My Cart",
@@ -38,6 +39,7 @@ export default function BuyerNavbar() {
       label: "Custom Orders",
       icon: Palette,
     },
+    { href: "/buyer/support", label: "Support", icon: HeadphonesIcon },
   ];
 
   return (

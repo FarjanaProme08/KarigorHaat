@@ -28,7 +28,7 @@ import { Badge } from "@/components/ui/badge";
 const STATUS_COLORS: Record<string, string> = {
   DRAFT: "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200",
   PENDING_REVIEW: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400",
-  PUBLISHED: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400",
+  PUBLISHED: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400",
   PAUSED: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400",
   BANNED: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400",
 };
@@ -201,7 +201,7 @@ export default function AdminGigsPage() {
                     <div className="flex items-center gap-1 flex-shrink-0">
                       {gig.status === "PENDING_REVIEW" && (
                         <Button variant="ghost" size="sm" onClick={() => handleModerate(gig._id, "APPROVE")} title="Approve">
-                          <CheckCircle className="w-4 h-4 text-emerald-600" />
+                          <CheckCircle className="w-4 h-4 text-indigo-600" />
                         </Button>
                       )}
                       {gig.status === "PUBLISHED" && (

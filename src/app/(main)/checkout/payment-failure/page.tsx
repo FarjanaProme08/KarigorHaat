@@ -99,7 +99,7 @@ function PaymentFailureContent() {
     if (!mounted) {
         return (
             <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+                <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
             </div>
         );
     }
@@ -137,9 +137,9 @@ function PaymentFailureContent() {
                     </div>
 
                     {/* What's Next Options */}
-                    <div className="bg-emerald-50 rounded-lg p-6 border border-emerald-200">
-                        <h3 className="font-semibold text-emerald-900 mb-3">What would you like to do?</h3>
-                        <div className="space-y-2 text-sm text-emerald-800">
+                    <div className="bg-indigo-50 rounded-lg p-6 border border-indigo-200">
+                        <h3 className="font-semibold text-indigo-900 mb-3">What would you like to do?</h3>
+                        <div className="space-y-2 text-sm text-indigo-800">
                             <p>✓ <strong>Retry Payment</strong> - Try paying again for the same order</p>
                             <p>✓ <strong>Edit Cart</strong> - Go back to your cart (items are saved)</p>
                             <p>✓ <strong>Choose COD</strong> - Pay cash on delivery instead</p>
@@ -151,7 +151,7 @@ function PaymentFailureContent() {
                         <Button
                             onClick={handleRetryPayment}
                             disabled={isRetrying}
-                            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-lg"
+                            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white h-14 text-lg"
                             size="lg"
                         >
                             {isRetrying ? (
@@ -225,7 +225,7 @@ function PaymentFailureContent() {
                             Having trouble with online payment?{" "}
                             <button
                                 onClick={() => router.push("/checkout")}
-                                className="text-emerald-600 font-medium hover:underline"
+                                className="text-indigo-600 font-medium hover:underline"
                             >
                                 Try Cash on Delivery
                             </button>

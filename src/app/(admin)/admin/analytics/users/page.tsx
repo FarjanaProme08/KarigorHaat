@@ -223,8 +223,8 @@ export default function UserAnalyticsPage() {
                     label="Active Users"
                     value={activeUsers}
                     icon={ShieldCheck}
-                    iconColor="text-emerald-400"
-                    bgColor="bg-emerald-500/10"
+                    iconColor="text-indigo-400"
+                    bgColor="bg-indigo-500/10"
                 />
                 <KpiCard
                     label={`New Signups (${rangeLabel})`}

@@ -55,10 +55,10 @@ export async function GET(
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #374151; line-height: 1.6; }
         .invoice { max-width: 800px; margin: 0 auto; padding: 40px; }
-        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; border-bottom: 2px solid #8b5cf6; padding-bottom: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; border-bottom: 2px solid #4f46e5; padding-bottom: 20px; }
         .logo { display: flex; align-items: center; gap: 12px; }
         .logo img { height: 50px; }
-        .logo-text { font-size: 24px; font-weight: 700; color: #8b5cf6; }
+        .logo-text { font-size: 24px; font-weight: 700; color: #4f46e5; }
         .invoice-info { text-align: right; }
         .invoice-number { font-size: 20px; font-weight: 700; color: #1f2937; }
         .invoice-date { color: #6b7280; margin-top: 4px; }
@@ -98,8 +98,7 @@ export async function GET(
     <div class="invoice">
         <div class="header">
             <div class="logo">
-                <img src="/logo.png" alt="Sampurna" onerror="this.style.display='none'" />
-
+                <div class="logo-text">Karigor<span style="color: #ea580c;">Haat</span></div>
             </div>
             <div class="invoice-info">
                 <div class="invoice-number">${invoiceNumber}</div>
@@ -113,7 +112,7 @@ export async function GET(
         <div class="parties">
             <div class="party">
                 <div class="party-title">From</div>
-                <div class="party-name">Sampurna Ltd.</div>
+                <div class="party-name">KarigorHaat Ltd.</div>
                 <div class="party-details">
                     BRAC University<br>
                     Kha 224 Pragati Sarani<br>
@@ -187,7 +186,7 @@ export async function GET(
         ` : ""}
 
         <div class="footer">
-            <p><strong>Sampurna Ltd.</strong> - Empowering Local Artisans</p>
+            <p><strong>KarigorHaat Ltd.</strong> - Multi-Vendor Handicraft & Custom Order Marketplace</p>
             <p>BRAC University, Kha 224 Pragati Sarani, Merul Badda, Dhaka 1212, Bangladesh</p>
             <p style="margin-top: 10px;">Payout ID: ${id}</p>
         </div>

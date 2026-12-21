@@ -86,6 +86,7 @@ export default function HomePageClient() {
     async function fetchBlocks() {
       try {
         const res = await fetch("/api/content-blocks?page=homepage");
+        if (!res.ok) return;
         const data = await res.json();
         if (data.success && data.data?.blocks?.length > 0) {
           setBlocks(data.data.blocks);

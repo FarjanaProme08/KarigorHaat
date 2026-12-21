@@ -12,6 +12,7 @@ export default function RecommendedProducts() {
     async function fetchRecommendations() {
       try {
         const res = await fetch("/api/recommendations");
+        if (!res.ok) return;
         const data = await res.json();
 
         if (data.success && data.data.length > 0) {

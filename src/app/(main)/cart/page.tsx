@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useCartStore } from "@/lib/store";
+import { resolveProductImage } from "@/lib/media";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -171,7 +172,7 @@ export default function CartPage() {
                     <div className="flex items-start">
                       <div className="relative h-24 w-24 sm:h-32 sm:w-32 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
                         <Image
-                          src={item.image}
+                          src={resolveProductImage(item.image, undefined, item.title)}
                           alt={item.title}
                           fill
                           className="object-cover object-center"

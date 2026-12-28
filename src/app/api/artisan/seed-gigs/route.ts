@@ -4,6 +4,7 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { dbConnect } from "@/lib/db";
 import { GigModel } from "@/model/Gig";
 import { CategoryModel } from "@/model/Category";
+import { resolveServiceImage } from "@/lib/media";
 
 /* =========================================================
  * GET /api/artisan/seed-gigs
@@ -106,7 +107,12 @@ export async function GET(req: NextRequest) {
             faqs: [
               { question: "Do you offer revisions?", answer: "Yes, I offer up to 2 revisions to ensure you are fully satisfied." }
             ],
-            images: [], // Can't easily seed cloud images, so we leave it empty
+            images: [
+              {
+                url: resolveServiceImage(null, category.slug, `${category.name} ${sample.title}`),
+                alt: sample.title,
+              },
+            ],
             seoTitle: sample.title,
             seoDescription: sample.description.substring(0, 150),
             seoKeywords: sample.tags,

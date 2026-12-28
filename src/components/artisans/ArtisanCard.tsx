@@ -21,15 +21,19 @@ interface ArtisanCardProps {
     averageRating: number;
     reviewCount: number;
     heroImage?: { url: string; alt?: string };
+    artisanUserId?: string;
   };
 }
 
 export default function ArtisanCard({ artisan }: ArtisanCardProps) {
-  const initials = `${artisan.firstName[0]}${artisan.lastName[0]}`;
+  const initials = `${artisan.firstName?.[0] || "A"}${artisan.lastName?.[0] || ""}`;
+  const cardHref = artisan.slug
+    ? `/${artisan.slug}`
+    : `/products?artisanId=${artisan.artisanUserId || artisan._id}`;
 
   return (
     <Link
-      href={`/${artisan.slug}`}
+      href={cardHref}
       className="group block bg-card rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-500/50 dark:hover:border-indigo-400/50 transition-all duration-300"
     >
       {/* Hero Image or Gradient */}

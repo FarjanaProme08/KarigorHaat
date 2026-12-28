@@ -22,6 +22,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { resolveServiceImage } from "@/lib/media";
 
 function GigMarketplaceContent() {
   const router = useRouter();
@@ -193,27 +194,18 @@ function GigMarketplaceContent() {
 
                 return (
                   <div key={cat._id} className="flex flex-col group">
-                    {/* Category Image/Pattern Card */}
+                    {/* Category Image Card */}
                     <button
                       onClick={() => selectCategory(cat._id)}
-                      className="w-full aspect-[4/3] rounded-xl overflow-hidden relative shadow-sm group-hover:shadow-md transition-all duration-300 mb-4"
+                      className="w-full aspect-[4/3] rounded-xl overflow-hidden relative shadow-sm group-hover:shadow-md transition-all duration-300 mb-4 bg-muted"
                     >
-                      {cat.image?.url ? (
-                        <Image
-                          src={cat.image.url}
-                          alt={cat.name}
-                          fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div
-                          className="w-full h-full opacity-90 group-hover:opacity-100 transition-opacity duration-300"
-                          style={{ background: pattern }}
-                        >
-                          {/* Elegant pattern overlay (optional soft noise or shapes could go here) */}
-                          <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-300" />
-                        </div>
-                      )}
+                      <Image
+                        src={resolveServiceImage(cat.image?.url, cat.slug, cat.name)}
+                        alt={cat.name}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        unoptimized
+                      />
                     </button>
 
                     {/* Category Title + Subcategories */}
@@ -361,13 +353,17 @@ function GigMarketplaceContent() {
                   <div key={gig._id} className="group cursor-pointer" onClick={() => handleGigClick(gig._id)}>
                     {/* Thumbnail */}
                     <div className="relative aspect-video rounded-lg overflow-hidden bg-muted mb-3">
-                      {gig.images?.[0]?.url ? (
-                        <Image src={gig.images[0].url} alt={gig.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <Briefcase className="w-10 h-10 text-muted-foreground" />
-                        </div>
-                      )}
+                      <Image
+                        src={resolveServiceImage(
+                          gig.images?.[0]?.url,
+                          gig.category?.slug,
+                          `${gig.category?.name || ""} ${gig.title || ""}`,
+                        )}
+                        alt={gig.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        unoptimized
+                      />
                       {gig.isFeatured && (
                         <span className="absolute top-2 left-2 bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full font-medium">⭐ Featured</span>
                       )}

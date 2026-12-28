@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/lib/db";
 import { OrderModel } from "@/model/Order";
+import { resolveProductImage } from "@/lib/media";
 import { requireAuth } from "@/lib/api-utils";
 
 /**
@@ -41,7 +42,7 @@ export async function GET(
             price: item.unitPrice.amount,
             currency: item.unitPrice.currency,
             quantity: item.quantity,
-            image: item.productImage || "/placeholder.jpg",
+            image: resolveProductImage(item.productImage, item.productCategory, item.productTitle),
             artisanName: item.artisanName || "Unknown Artisan",
         }));
 

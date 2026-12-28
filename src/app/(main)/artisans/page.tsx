@@ -7,6 +7,7 @@ import Link from "next/link";
 import { dbConnect } from "@/lib/db";
 import { PortfolioModel } from "@/model/Portfolio";
 import { UserModel } from "@/model/User";
+import { resolveArtisanCover } from "@/lib/media";
 import PageContentBlocks from "@/components/home/PageContentBlocks";
 
 export const metadata: Metadata = {
@@ -135,11 +136,10 @@ async function getArtisans(searchParams: Record<string, string | undefined>) {
 
     pipeline.push(
       { $sort: sortStage },
-      { $skip: skip },
-      { $limit: limit },
       {
         $project: {
           _id: 1,
+          artisanId: "$artisanData._id",
           slug: 1,
           heroImage: 1,
           averageRating: 1,
@@ -178,18 +178,74 @@ async function getArtisans(searchParams: Record<string, string | undefined>) {
       },
     );
 
-    const artisans = await PortfolioModel.aggregate(pipeline);
+    const portfolioArtisans = await PortfolioModel.aggregate(pipeline);
+    const seenArtisanIds = new Set(
+      portfolioArtisans.map((a) => a.artisanId?.toString()).filter(Boolean),
+    );
 
-    const categoriesResult = await UserModel.aggregate([
-      { $match: { roles: { $in: ["ARTISAN"] }, status: "ACTIVE" } },
-      { $unwind: "$artisanMetadata.craftsmanshipCategories" },
-      { $group: { _id: "$artisanMetadata.craftsmanshipCategories" } },
-      { $sort: { _id: 1 } },
-    ]);
+    // Also include active ARTISAN users that don't yet have a Portfolio document
+    const userFilter: any = {
+      roles: { $in: ["ARTISAN"] },
+      status: "ACTIVE",
+      _id: { $nin: Array.from(seenArtisanIds) },
+    };
+    if (search) {
+      const searchRegex = new RegExp(search, "i");
+      userFilter.$or = [
+        { firstName: searchRegex },
+        { lastName: searchRegex },
+        { "artisanMetadata.displayName": searchRegex },
+        { "artisanMetadata.headline": searchRegex },
+        { "artisanMetadata.craftsmanshipCategories": searchRegex },
+      ];
+    }
+    if (category) {
+      userFilter["artisanMetadata.craftsmanshipCategories"] = category;
+    }
+    if (district) {
+      userFilter["profile.primaryAddress.district"] = district;
+    }
+    if (customOrderOnly) {
+      userFilter["artisanMetadata.isCustomOrderAvailable"] = true;
+    }
 
-    return {
-      artisans: artisans.map((a) => ({
+    const extraUsers = await UserModel.find(userFilter)
+      .select("firstName lastName artisanMetadata profile.avatar")
+      .lean();
+
+    const mappedExtra = extraUsers.map((u: any) => {
+      const cats: string[] = u.artisanMetadata?.craftsmanshipCategories || [];
+      return {
+        _id: u._id.toString(),
+        artisanUserId: u._id.toString(),
+        slug: "",
+        displayName:
+          u.artisanMetadata?.displayName ||
+          `${u.firstName || ""} ${u.lastName || ""}`.trim(),
+        firstName: u.firstName || "",
+        lastName: u.lastName || "",
+        headline: u.artisanMetadata?.headline || cats[0] || "Bangladeshi Artisan",
+        avatar: u.profile?.avatar,
+        categories: cats,
+        yearsOfExperience: u.artisanMetadata?.yearsOfExperience,
+        isCustomOrderAvailable: Boolean(u.artisanMetadata?.isCustomOrderAvailable),
+        averageRating: u.artisanMetadata?.averageRating || 0,
+        reviewCount: u.artisanMetadata?.reviewCount || 0,
+        heroImage: {
+          url: resolveArtisanCover(
+            null,
+            cats[0],
+            `${u.firstName} ${u.lastName} ${u.artisanMetadata?.displayName || ""}`,
+          ),
+          alt: `${u.firstName} ${u.lastName}`,
+        },
+      };
+    });
+
+    const mergedAll = [
+      ...portfolioArtisans.map((a) => ({
         _id: a._id.toString(),
+        artisanUserId: a.artisanId?.toString(),
         slug: a.slug,
         displayName: a.displayName,
         firstName: a.firstName,
@@ -201,9 +257,36 @@ async function getArtisans(searchParams: Record<string, string | undefined>) {
         isCustomOrderAvailable: a.isCustomOrderAvailable,
         averageRating: a.averageRating || 0,
         reviewCount: a.reviewCount || 0,
-        heroImage: a.heroImage,
+        heroImage: {
+          url: resolveArtisanCover(
+            a.heroImage?.url,
+            a.categories?.[0],
+            `${a.firstName} ${a.lastName} ${a.displayName}`,
+          ),
+          alt: a.heroImage?.alt || a.displayName,
+        },
       })),
-      pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+      ...mappedExtra,
+    ];
+
+    const mergedTotal = mergedAll.length;
+    const pagedArtisans = mergedAll.slice(skip, skip + limit);
+
+    const categoriesResult = await UserModel.aggregate([
+      { $match: { roles: { $in: ["ARTISAN"] }, status: "ACTIVE" } },
+      { $unwind: "$artisanMetadata.craftsmanshipCategories" },
+      { $group: { _id: "$artisanMetadata.craftsmanshipCategories" } },
+      { $sort: { _id: 1 } },
+    ]);
+
+    return {
+      artisans: pagedArtisans,
+      pagination: {
+        page,
+        limit,
+        total: mergedTotal,
+        totalPages: Math.ceil(mergedTotal / limit),
+      },
       filters: {
         categories: categoriesResult.map((c) => c._id).filter(Boolean),
       },

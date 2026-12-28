@@ -4,6 +4,14 @@ import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { UserModel, type IUser } from "../src/model/User";
 import { PortfolioModel } from "../src/model/Portfolio";
+import { ProductModel } from "../src/model/Product";
+import { CategoryModel } from "../src/model/Category";
+import { GigModel } from "../src/model/Gig";
+import {
+  getFallbackProductImage,
+  isInvalidOrPlaceholderImageUrl,
+  resolveServiceImage,
+} from "../src/lib/media";
 
 // Load environment variables from .env.local first, then .env
 config({ path: path.resolve(process.cwd(), ".env.local") });
@@ -163,9 +171,9 @@ async function seedDemoUsers(): Promise<void> {
         },
       },
       artisanMetadata: {
-        displayName: "Padma Pottery & Terracotta",
+        displayName: "Matir Chhoa Pottery",
         headline: "Hand-thrown pottery & traditional terracotta vessels",
-        craftsmanshipCategories: ["Pottery & Terracotta"],
+        craftsmanshipCategories: ["Terracotta & Pottery"],
         yearsOfExperience: 9,
         isCustomOrderAvailable: true,
         availabilityStatus: "AVAILABLE",
@@ -211,7 +219,7 @@ async function seedDemoUsers(): Promise<void> {
         },
       },
       artisanMetadata: {
-        displayName: "Sonargaon Jamdani & Handloom",
+        displayName: "Sonargaon Tant Ghar",
         headline: "Heritage Jamdani sarees & traditional handloom textiles",
         craftsmanshipCategories: ["Jamdani & Handloom"],
         yearsOfExperience: 12,
@@ -259,7 +267,7 @@ async function seedDemoUsers(): Promise<void> {
         },
       },
       artisanMetadata: {
-        displayName: "Sylhet Bamboo & Cane Craft",
+        displayName: "Sylhet Bet & Bash",
         headline: "Handwoven bamboo baskets, mats & cane home decor",
         craftsmanshipCategories: ["Bamboo & Cane Craft"],
         yearsOfExperience: 10,
@@ -270,6 +278,8 @@ async function seedDemoUsers(): Promise<void> {
     },
   ];
 
+  const upsertedUsers = new Map<string, any>();
+
   for (const account of demoUsers) {
     // Clear conflicting mobile if held by an unrelated older document
     await UserModel.updateMany(
@@ -279,13 +289,252 @@ async function seedDemoUsers(): Promise<void> {
 
     const doc = await UserModel.findOneAndUpdate(
       { email: account.email },
-      { $set: { ...account, passwordHash } },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      {
+        $set: {
+          ...account,
+          shopName: account.artisanMetadata?.displayName,
+          coverImage:
+            account.email === "karigorhaatbuyer+artisan1@gmail.com"
+              ? "/images/artisans/rafiqul-pottery.png"
+              : account.email === "karigorhaatbuyer+artisan2@gmail.com"
+                ? "/images/artisans/shamima-jamdani.png"
+                : account.email === "karigorhaatbuyer+artisan3@gmail.com"
+                  ? "/images/artisans/kamrul-bamboo.png"
+                  : undefined,
+          passwordHash,
+        },
+      },
+      { upsert: true, new: true, setDefaultsOnInsert: true, strict: false },
     );
 
+    upsertedUsers.set(account.email, doc);
     console.log(
       `Upserted ${doc.roles.join(",")} | ${doc.email} | ${doc.mobile} (id: ${doc._id})`,
     );
+  }
+
+  // Upsert public artisan portfolios so all demo artisans appear on /artisans & /[slug]
+  const artisanPortfolios = [
+    {
+      email: "karigorhaatbuyer+artisan1@gmail.com",
+      slug: "rafiqul-islam",
+      shopName: "Matir Chhoa Pottery",
+      title: "Matir Chhoa Pottery — Rafiqul Islam",
+      summary: "Hand-thrown Rajshahi clay pottery, terracotta vases, and traditional vessels.",
+      heroImage: {
+        url: "/images/artisans/rafiqul-pottery.png",
+        alt: "Matir Chhoa Pottery — Terracotta & Pottery",
+      },
+      skills: ["Terracotta & Pottery", "Clay Wheel Throwing", "Terracotta Etching"],
+      averageRating: 4.9,
+      reviewCount: 28,
+      district: "Rajshahi",
+      products: [
+        {
+          title: "Rajshahi Hand-Thrown Terracotta Vase Duo",
+          description: "Sun-dried and kiln-fired Rajshahi red terracotta vases finished with hand-etched geometric bands.",
+          category: "Pottery & Ceramics",
+          price: 1250,
+          stockQuantity: 18,
+          image: "/images/products/pottery-terracotta.jpg",
+          tags: ["terracotta", "pottery", "rajshahi", "handmade"],
+        },
+        {
+          title: "Traditional Glazed Earthenware Serving Bowl Set",
+          description: "Set of three rustic earthenware bowls shaped on a traditional potter wheel for everyday dining or decor.",
+          category: "Pottery & Ceramics",
+          price: 950,
+          stockQuantity: 24,
+          image: "/images/services/pottery-ceramics.jpg",
+          tags: ["pottery", "clay", "tableware", "terracotta"],
+        },
+      ],
+    },
+    {
+      email: "karigorhaatbuyer+artisan2@gmail.com",
+      slug: "shamima-akter",
+      shopName: "Sonargaon Tant Ghar",
+      title: "Sonargaon Tant Ghar — Shamima Akter",
+      summary: "Authentic Dhaka Jamdani sarees, handloom textiles, and Nakshi Kantha embroidery from Sonargaon.",
+      heroImage: {
+        url: "/images/artisans/shamima-jamdani.png",
+        alt: "Sonargaon Tant Ghar — Jamdani & Handloom",
+      },
+      skills: ["Jamdani & Handloom", "Nakshi Kantha Embroidery", "Handloom Pit Weaving"],
+      averageRating: 5.0,
+      reviewCount: 34,
+      district: "Narayanganj",
+      products: [
+        {
+          title: "Dhaka Indigo & Cream Jamdani Muslin Saree",
+          description: "Handwoven 84-count fine muslin Jamdani saree featuring classic floral and geometric motifs from Sonargaon.",
+          category: "Jamdani Weaving",
+          price: 9800,
+          stockQuantity: 7,
+          image: "/images/products/jamdani-handloom.jpg",
+          tags: ["jamdani", "handloom", "saree", "muslin"],
+        },
+        {
+          title: "Hand-Stitched Sonargaon Nakshi Kantha Throw Quilt",
+          description: "Intricate running-stitch cotton Nakshi Kantha quilt crafted with traditional folk heritage borders.",
+          category: "Nakshi Kantha Embroidery",
+          price: 3400,
+          stockQuantity: 12,
+          image: "/images/products/nakshi-kantha.jpg",
+          tags: ["nakshi kantha", "embroidery", "handloom"],
+        },
+      ],
+    },
+    {
+      email: "karigorhaatbuyer+artisan3@gmail.com",
+      slug: "kamrul-hasan",
+      shopName: "Sylhet Bet & Bash",
+      title: "Sylhet Bet & Bash — Kamrul Hasan",
+      summary: "Eco-friendly woven bamboo baskets, cane serving trays, and handcrafted home decor from Sylhet.",
+      heroImage: {
+        url: "/images/artisans/kamrul-bamboo.png",
+        alt: "Sylhet Bet & Bash — Bamboo & Cane Craft",
+      },
+      skills: ["Bamboo & Cane Craft", "Rattan Basketry", "Cane Home Decor"],
+      averageRating: 4.8,
+      reviewCount: 19,
+      district: "Sylhet",
+      products: [
+        {
+          title: "Sylhet Handwoven Bamboo Storage Basket Set",
+          description: "Three-piece nesting golden bamboo storage baskets with braided rim detailing for home organization.",
+          category: "Bamboo & Cane Work",
+          price: 1650,
+          stockQuantity: 15,
+          image: "/images/products/bamboo-cane.jpg",
+          tags: ["bamboo", "cane", "basket", "sylhet"],
+        },
+        {
+          title: "Braided Natural Cane Serving Tray & Jute Organizer",
+          description: "Sturdy handcrafted cane serving tray paired with hand-stitched golden jute and leather accents.",
+          category: "Bamboo & Cane Work",
+          price: 1350,
+          stockQuantity: 20,
+          image: "/images/products/jute-leather.svg",
+          tags: ["cane", "jute", "tray", "handmade"],
+        },
+      ],
+    },
+  ];
+
+  for (const entry of artisanPortfolios) {
+    const artisanUser = upsertedUsers.get(entry.email);
+    if (!artisanUser) continue;
+
+    const portfolio = await PortfolioModel.findOneAndUpdate(
+      { artisan: artisanUser._id },
+      {
+        $set: {
+          artisan: artisanUser._id,
+          slug: entry.slug,
+          title: entry.title,
+          summary: entry.summary,
+          metaTitle: `${artisanUser.firstName} ${artisanUser.lastName} — Artisan Portfolio`,
+          metaDescription: entry.summary,
+          heroImage: entry.heroImage,
+          skills: entry.skills,
+          isPublic: true,
+          averageRating: entry.averageRating,
+          reviewCount: entry.reviewCount,
+        },
+      },
+      { upsert: true, new: true, setDefaultsOnInsert: true },
+    );
+
+    await UserModel.updateOne(
+      { _id: artisanUser._id },
+      {
+        $set: {
+          "artisanMetadata.portfolioId": portfolio._id,
+          "artisanMetadata.averageRating": entry.averageRating,
+          "artisanMetadata.reviewCount": entry.reviewCount,
+        },
+      },
+    );
+
+    for (const prod of entry.products) {
+      await ProductModel.findOneAndUpdate(
+        { artisan: artisanUser._id, title: prod.title },
+        {
+          $set: {
+            artisan: artisanUser._id,
+            type: "READY_MADE",
+            title: prod.title,
+            description: prod.description,
+            category: prod.category,
+            tags: prod.tags,
+            language: "EN",
+            price: { amount: prod.price, currency: "BDT" },
+            stockQuantity: prod.stockQuantity,
+            manageStock: true,
+            images: [{ url: prod.image, alt: prod.title }],
+            status: "ACTIVE",
+            isCustomOrderEnabled: true,
+            isDeleted: false,
+            location: { district: entry.district, city: entry.district },
+            averageRating: entry.averageRating,
+            reviewCount: Math.max(4, Math.floor(entry.reviewCount / 2)),
+          },
+        },
+        { upsert: true, new: true, setDefaultsOnInsert: true },
+      );
+    }
+  }
+
+  // Repair any existing products with empty or broken placeholder image URLs
+  const allActiveProducts = await ProductModel.find({ isDeleted: false }).select(
+    "title category images",
+  );
+  let repairedProducts = 0;
+  for (const prod of allActiveProducts) {
+    const firstUrl = prod.images?.[0]?.url;
+    if (!prod.images?.length || isInvalidOrPlaceholderImageUrl(firstUrl)) {
+      prod.images = [
+        {
+          url: getFallbackProductImage(prod.category, prod.title),
+          alt: prod.title,
+        },
+      ];
+      await prod.save();
+      repairedProducts++;
+    }
+  }
+  if (repairedProducts > 0) {
+    console.log(`Repaired broken/missing images on ${repairedProducts} products.`);
+  }
+
+  // Sync GIG category images & repair gigs with empty images
+  const gigCategories = await CategoryModel.find({ type: "GIG", parent: null });
+  for (const cat of gigCategories) {
+    if (!cat.image?.url || isInvalidOrPlaceholderImageUrl(cat.image.url)) {
+      cat.image = {
+        url: resolveServiceImage(null, cat.slug, cat.name),
+        alt: cat.name,
+      };
+      await cat.save();
+    }
+  }
+
+  const gigsWithoutImages = await GigModel.find({
+    $or: [{ images: { $size: 0 } }, { images: { $exists: false } }],
+  }).populate("category", "slug name");
+  for (const gig of gigsWithoutImages as any[]) {
+    gig.images = [
+      {
+        url: resolveServiceImage(
+          null,
+          gig.category?.slug,
+          `${gig.category?.name || ""} ${gig.title}`,
+        ),
+        alt: gig.title,
+      },
+    ];
+    await gig.save();
   }
 
   // Normalize any legacy seeded artisan names in existing MongoDB records
@@ -294,21 +543,24 @@ async function seedDemoUsers(): Promise<void> {
       pattern: /istiak/i,
       firstName: "Rafiqul",
       lastName: "Islam",
-      displayName: "Rafiqul Islam - Pottery & Terracotta",
-      craft: "Pottery & Terracotta",
+      displayName: "Matir Chhoa Pottery",
+      coverImage: "/images/artisans/rafiqul-pottery.png",
+      craft: "Terracotta & Pottery",
     },
     {
       pattern: /jotee|joy/i,
       firstName: "Shamima",
       lastName: "Akter",
-      displayName: "Shamima Akter - Jamdani & Handloom",
+      displayName: "Sonargaon Tant Ghar",
+      coverImage: "/images/artisans/shamima-jamdani.png",
       craft: "Jamdani & Handloom",
     },
     {
       pattern: /sabid/i,
       firstName: "Kamrul",
       lastName: "Hasan",
-      displayName: "Kamrul Hasan - Bamboo & Cane Craft",
+      displayName: "Sylhet Bet & Bash",
+      coverImage: "/images/artisans/kamrul-bamboo.png",
       craft: "Bamboo & Cane Craft",
     },
   ];
@@ -337,8 +589,12 @@ async function seedDemoUsers(): Promise<void> {
         { artisan: legacyUser._id },
         {
           $set: {
-            title: item.displayName,
-            metaTitle: `${item.firstName} ${item.lastName} - Artisan Portfolio`,
+            title: `${item.displayName} — ${item.firstName} ${item.lastName}`,
+            metaTitle: `${item.firstName} ${item.lastName} — Artisan Portfolio`,
+            heroImage: {
+              url: item.coverImage,
+              alt: `${item.displayName} — ${item.craft}`,
+            },
           },
         },
       );

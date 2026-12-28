@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PRODUCT_LOCAL_IMAGES } from "@/lib/media";
 
 interface ProductImageGalleryProps {
     images: any[];
@@ -12,23 +13,25 @@ interface ProductImageGalleryProps {
 
 export default function ProductImageGallery({ images, title }: ProductImageGalleryProps) {
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const [failedUrls, setFailedUrls] = useState<Record<number, boolean>>({});
 
-    if (!images || images.length === 0) {
-        return (
-            <div className="w-full h-96 bg-gray-100 rounded-xl flex items-center justify-center text-gray-400">
-                No Images Available
-            </div>
-        );
-    }
+    const safeImages =
+        images && images.length > 0
+            ? images
+            : [{ url: PRODUCT_LOCAL_IMAGES.pottery, alt: title }];
 
-    const currentImage = images[selectedIndex];
+    const currentImage = safeImages[selectedIndex] || safeImages[0];
+    const currentUrl =
+        failedUrls[selectedIndex] || !currentImage?.url
+            ? PRODUCT_LOCAL_IMAGES.pottery
+            : currentImage.url;
 
     const handlePrevious = () => {
-        setSelectedIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+        setSelectedIndex((prev) => (prev === 0 ? safeImages.length - 1 : prev - 1));
     };
 
     const handleNext = () => {
-        setSelectedIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+        setSelectedIndex((prev) => (prev === safeImages.length - 1 ? 0 : prev + 1));
     };
 
     return (
@@ -36,15 +39,18 @@ export default function ProductImageGallery({ images, title }: ProductImageGalle
             {/* Main Image */}
             <div className="relative h-96 md:h-[500px] bg-gray-100 rounded-xl overflow-hidden">
                 <Image
-                    src={currentImage.url}
+                    src={currentUrl}
                     alt={currentImage.alt || title}
                     fill
+                    onError={() =>
+                        setFailedUrls((prev) => ({ ...prev, [selectedIndex]: true }))
+                    }
                     className="object-contain"
                     unoptimized
                 />
 
                 {/* Navigation Arrows (if multiple images) */}
-                {images.length > 1 && (
+                {safeImages.length > 1 && (
                     <>
                         <Button
                             variant="outline"
@@ -66,17 +72,17 @@ export default function ProductImageGallery({ images, title }: ProductImageGalle
                 )}
 
                 {/* Image Counter */}
-                {images.length > 1 && (
+                {safeImages.length > 1 && (
                     <div className="absolute bottom-4 right-4 bg-black/60 text-white text-sm px-3 py-1 rounded-full">
-                        {selectedIndex + 1} / {images.length}
+                        {selectedIndex + 1} / {safeImages.length}
                     </div>
                 )}
             </div>
 
             {/* Thumbnails */}
-            {images.length > 1 && (
+            {safeImages.length > 1 && (
                 <div className="flex gap-2 overflow-x-auto pb-2">
-                    {images.map((image, index) => (
+                    {safeImages.map((image, index) => (
                         <button
                             key={index}
                             onClick={() => setSelectedIndex(index)}
@@ -86,10 +92,17 @@ export default function ProductImageGallery({ images, title }: ProductImageGalle
                                 }`}
                         >
                             <Image
-                                src={image.thumbnailUrl || image.url}
+                                src={
+                                    failedUrls[index]
+                                        ? PRODUCT_LOCAL_IMAGES.pottery
+                                        : image.thumbnailUrl || image.url
+                                }
                                 alt={`Thumbnail ${index + 1}`}
                                 width={80}
                                 height={80}
+                                onError={() =>
+                                    setFailedUrls((prev) => ({ ...prev, [index]: true }))
+                                }
                                 className="object-cover w-full h-full"
                                 unoptimized
                             />

@@ -15,7 +15,6 @@ import {
   MapPin,
   Store,
 } from "lucide-react";
-import DynamicHero from "@/components/home/DynamicHero";
 import PromoBanner from "@/components/home/PromoBanner";
 import HomePopup from "@/components/home/HomePopup";
 import FairFeeSection from "@/components/home/FairFeeSection";
@@ -49,25 +48,29 @@ const CURATED_FEATURED_ARTISANS = [
   {
     _id: "featured-rafiqul",
     slug: "",
-    displayName: "Rafiqul Islam",
+    displayName: "Matir Chhoa Pottery",
     firstName: "Rafiqul",
     lastName: "Islam",
-    headline: "Pottery & Terracotta",
+    headline: "Rafiqul Islam • Terracotta & Pottery",
     district: "Rajshahi",
     yearsOfExperience: 9,
     averageRating: 4.9,
     reviewCount: 28,
-    categories: ["Pottery & Terracotta"],
+    categories: ["Terracotta & Pottery"],
     isCustomOrderAvailable: true,
     searchQuery: "Rafiqul Islam",
+    heroImage: {
+      url: "/images/artisans/rafiqul-pottery.png",
+      alt: "Matir Chhoa Pottery by Rafiqul Islam",
+    },
   },
   {
     _id: "featured-shamima",
     slug: "",
-    displayName: "Shamima Akter",
+    displayName: "Sonargaon Tant Ghar",
     firstName: "Shamima",
     lastName: "Akter",
-    headline: "Jamdani & Handloom",
+    headline: "Shamima Akter • Jamdani & Handloom",
     district: "Narayanganj",
     yearsOfExperience: 12,
     averageRating: 5.0,
@@ -75,14 +78,18 @@ const CURATED_FEATURED_ARTISANS = [
     categories: ["Jamdani & Handloom"],
     isCustomOrderAvailable: true,
     searchQuery: "Shamima Akter",
+    heroImage: {
+      url: "/images/artisans/shamima-jamdani.png",
+      alt: "Sonargaon Tant Ghar by Shamima Akter",
+    },
   },
   {
     _id: "featured-kamrul",
     slug: "",
-    displayName: "Kamrul Hasan",
+    displayName: "Sylhet Bet & Bash",
     firstName: "Kamrul",
     lastName: "Hasan",
-    headline: "Bamboo & Cane Craft",
+    headline: "Kamrul Hasan • Bamboo & Cane Craft",
     district: "Sylhet",
     yearsOfExperience: 10,
     averageRating: 4.8,
@@ -90,10 +97,14 @@ const CURATED_FEATURED_ARTISANS = [
     categories: ["Bamboo & Cane Craft"],
     isCustomOrderAvailable: true,
     searchQuery: "Kamrul Hasan",
+    heroImage: {
+      url: "/images/artisans/kamrul-bamboo.png",
+      alt: "Sylhet Bet & Bash by Kamrul Hasan",
+    },
   },
 ];
 
-function MarketplaceHero({ heroSlide }: { heroSlide?: any }) {
+function MarketplaceHero() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -106,18 +117,10 @@ function MarketplaceHero({ heroSlide }: { heroSlide?: any }) {
   };
 
   return (
-    <section className="relative bg-slate-950 text-white overflow-hidden">
-      <div className="absolute inset-0">
-        <Image
-          src={heroSlide?.image?.url || "/cover.jpg"}
-          alt="Bangladeshi artisans crafting pottery, handloom textiles, and bamboo works"
-          fill
-          priority
-          className="object-cover object-center opacity-45"
-          unoptimized
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-slate-950/95 via-slate-950/80 to-indigo-950/75" />
-      </div>
+    <section className="relative bg-linear-to-br from-slate-950 via-indigo-950 to-slate-900 text-white overflow-hidden">
+      {/* Subtle geometric backdrop (no photos) */}
+      <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-indigo-600/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-orange-600/20 blur-3xl" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="max-w-3xl space-y-6">
@@ -307,8 +310,6 @@ export default function HomePageClient() {
     );
   }
 
-  const heroBlock = blocks.find((b) => b.type === "HERO_CAROUSEL");
-  const heroSlides = heroBlock?.config?.slides || [];
   const popupBlock = blocks.find((b) => b.type === "POPUP");
   const promoBanners = blocks.filter(
     (b) => b.type === "BANNER" && b.identifier !== "homepage-cta",
@@ -317,11 +318,7 @@ export default function HomePageClient() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Editorial Hero + Search & Category Quick Links */}
-      {heroSlides.length > 1 && heroBlock ? (
-        <DynamicHero block={heroBlock as unknown as IContentBlock} />
-      ) : (
-        <MarketplaceHero heroSlide={heroSlides[0]} />
-      )}
+      <MarketplaceHero />
 
       {/* Value Pillars Bar */}
       <section className="border-b border-border bg-card">
@@ -452,40 +449,51 @@ export default function HomePageClient() {
                 <Link
                   key={artisan._id}
                   href={`/artisans?search=${encodeURIComponent(artisan.searchQuery)}`}
-                  className="group bg-card rounded-2xl border border-border p-6 shadow-sm hover:shadow-lg hover:border-indigo-500/40 transition-all flex flex-col justify-between"
+                  className="group bg-card rounded-2xl border border-border overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-500/40 transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="flex items-center gap-3.5">
-                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-indigo-600 to-orange-600 text-white font-bold flex items-center justify-center text-base shrink-0">
-                          {artisan.firstName[0]}
-                          {artisan.lastName[0]}
+                    <div className="relative h-40 w-full bg-muted overflow-hidden">
+                      <Image
+                        src={artisan.heroImage.url}
+                        alt={artisan.heroImage.alt}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        unoptimized
+                      />
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-start justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-3.5">
+                          <div className="w-11 h-11 rounded-full bg-linear-to-br from-indigo-600 to-orange-600 text-white font-bold flex items-center justify-center text-sm shrink-0">
+                            {artisan.firstName[0]}
+                            {artisan.lastName[0]}
+                          </div>
+                          <div>
+                            <h3 className="font-bold text-lg text-foreground group-hover:text-indigo-600 transition-colors">
+                              {artisan.displayName}
+                            </h3>
+                            <p className="text-sm text-orange-600 dark:text-orange-400 font-medium">
+                              {artisan.headline}
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <h3 className="font-bold text-lg text-foreground group-hover:text-indigo-600 transition-colors">
-                            {artisan.displayName}
-                          </h3>
-                          <p className="text-sm text-orange-600 dark:text-orange-400 font-medium">
-                            {artisan.headline}
-                          </p>
-                        </div>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 shrink-0">
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                          {artisan.averageRating.toFixed(1)}
+                        </span>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                        {artisan.averageRating.toFixed(1)}
-                      </span>
+                      <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3.5 w-3.5" />
+                          {artisan.district}, Bangladesh
+                        </span>
+                        <span>{artisan.yearsOfExperience}+ yrs craft experience</span>
+                      </div>
+                      <div className="pt-3 border-t border-border flex items-center justify-between text-sm font-medium text-indigo-600 dark:text-indigo-400">
+                        <span>Explore craft &amp; custom orders</span>
+                        <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
                     </div>
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5" />
-                        {artisan.district}, Bangladesh
-                      </span>
-                      <span>{artisan.yearsOfExperience}+ yrs craft experience</span>
-                    </div>
-                  </div>
-                  <div className="pt-3 border-t border-border flex items-center justify-between text-sm font-medium text-indigo-600 dark:text-indigo-400">
-                    <span>Explore craft &amp; custom orders</span>
-                    <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>
               ))}
@@ -496,6 +504,150 @@ export default function HomePageClient() {
 
       {/* Women's Empowerment & Fair Fee Structure */}
       <FairFeeSection />
+
+      {/* GramBangla Craft Heritage: Responsive Women & Men Crafting Visuals */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-950 text-white border-t border-slate-800">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-orange-400 mb-1.5">
+                GramBangla Artisan Community
+              </p>
+              <h2 className="text-3xl font-bold text-white tracking-tight">
+                Women &amp; Men Crafting Across GramBangla
+              </h2>
+              <p className="text-sm text-slate-300 mt-1.5 max-w-2xl">
+                Celebrating village craftspeople—male and female potters, weavers, bamboo artisans,
+                and needlework makers sustaining rural Bangladesh&apos;s living craft heritage.
+              </p>
+            </div>
+            <Link
+              href="/artisans"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-300 hover:text-orange-200 shrink-0"
+            >
+              Meet our craftspeople <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <Link
+              href="/products?category=Pottery%20%26%20Terracotta"
+              className="group relative md:col-span-7 h-72 sm:h-80 rounded-2xl overflow-hidden border border-slate-800"
+            >
+              <Image
+                src="/cover.jpg"
+                alt="Bangladeshi male potter shaping terracotta and female artisan weaving basketry in GramBangla studio"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                unoptimized
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-orange-600 text-white mb-2">
+                  GramBangla Workshops
+                </span>
+                <h3 className="text-xl font-bold text-white">
+                  Pottery, Terracotta &amp; Woven Basketry
+                </h3>
+                <p className="text-sm text-slate-200 mt-1">
+                  Master male &amp; female artisans working side by side from village studios
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              href="/products?category=Bamboo%20%26%20Cane%20Craft"
+              className="group relative md:col-span-5 h-72 sm:h-80 rounded-2xl overflow-hidden border border-slate-800"
+            >
+              <Image
+                src="/image2.png"
+                alt="Male artisan weaving bamboo basket alongside female artisan embroidering Nakshi Kantha"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                unoptimized
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-600 text-white mb-2">
+                  Bamboo &amp; Handloom
+                </span>
+                <h3 className="text-xl font-bold text-white">
+                  Sylhet Bamboo &amp; Nakshi Kantha
+                </h3>
+                <p className="text-sm text-slate-200 mt-1">
+                  Traditional craftsmanship preserved across rural cooperatives
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              href="/artisans"
+              className="group relative md:col-span-4 h-60 rounded-2xl overflow-hidden border border-slate-800"
+            >
+              <Image
+                src="/image1.png"
+                alt="Rural GramBangla male and female artisans collaborating digitally"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                unoptimized
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <h3 className="text-base font-bold text-white">
+                  Digital Village Collectives
+                </h3>
+                <p className="text-xs text-slate-200 mt-1">
+                  Direct mobile access to national &amp; global buyers
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              href="/buyer/custom-orders/create"
+              className="group relative md:col-span-4 h-60 rounded-2xl overflow-hidden border border-slate-800"
+            >
+              <Image
+                src="/image3.png"
+                alt="Male and female artisans co-creating custom textile and terracotta pieces"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                unoptimized
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <h3 className="text-base font-bold text-white">
+                  Bespoke Custom Commissions
+                </h3>
+                <p className="text-xs text-slate-200 mt-1">
+                  Tailored embroidery &amp; hand-painted home accents
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              href="/products"
+              className="group relative md:col-span-4 h-60 rounded-2xl overflow-hidden border border-slate-800"
+            >
+              <Image
+                src="/image4.png"
+                alt="Artisan-packed parcel delivered safely across Bangladesh"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                unoptimized
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <h3 className="text-base font-bold text-white">
+                  Doorstep Courier Protection
+                </h3>
+                <p className="text-xs text-slate-200 mt-1">
+                  Tracked nationwide delivery from GramBangla studios
+                </p>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Popup - rendered last if active */}
       {popupBlock && <HomePopup block={popupBlock as unknown as IContentBlock} />}

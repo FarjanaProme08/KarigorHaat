@@ -2,9 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useCartStore } from "@/lib/store";
+import { toast } from "sonner";
+import { ShoppingCart } from "lucide-react";
 import { MapPin, Star, Ticket } from "lucide-react";
 import { useSession } from "next-auth/react";
+import { getFallbackProductImage, resolveProductImage } from "@/lib/media";
 
 interface ProductBrowseCardProps {
   product: any;
@@ -15,6 +21,12 @@ export default function ProductBrowseCard({ product }: ProductBrowseCardProps) {
     ? product.activeCoupons[0]
     : null;
   const coverImage = product.images?.[0];
+  const initialImgSrc = resolveProductImage(
+    coverImage?.thumbnailUrl || coverImage?.url,
+    product.category,
+    product.title,
+  );
+  const [imgSrc, setImgSrc] = useState(initialImgSrc);
   const artisanName =
     product.artisan?.artisanMetadata?.displayName ||
     `${product.artisan?.firstName} ${product.artisan?.lastName}`;
@@ -24,23 +36,20 @@ export default function ProductBrowseCard({ product }: ProductBrowseCardProps) {
       <Card className="overflow-hidden bg-card border-border hover:shadow-lg transition-all cursor-pointer group">
         {/* Product Image */}
         <div className="relative h-56 bg-muted/30">
-          {coverImage ? (
-            <Image
-              src={coverImage.thumbnailUrl || coverImage.url}
-              alt={product.title}
-              fill
-              className={`object-cover transition-transform duration-300 ${
-                product.stockQuantity === 0
-                  ? "opacity-60 grayscale"
-                  : "group-hover:scale-105"
-              }`}
-              unoptimized
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-muted-foreground/50">
-              No Image
-            </div>
-          )}
+          <Image
+            src={imgSrc}
+            alt={product.title}
+            fill
+            onError={() =>
+              setImgSrc(getFallbackProductImage(product.category, product.title))
+            }
+            className={`object-cover transition-transform duration-300 ${
+              product.stockQuantity === 0
+                ? "opacity-60 grayscale"
+                : "group-hover:scale-105"
+            }`}
+            unoptimized
+          />
 
           {/* Out of Stock Overlay */}
           {product.stockQuantity === 0 && (
@@ -144,11 +153,6 @@ export default function ProductBrowseCard({ product }: ProductBrowseCardProps) {
     </Link>
   );
 }
-
-import { ShoppingCart } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useCartStore } from "@/lib/store";
-import { toast } from "sonner";
 
 function AddButton({ product }: { product: any }) {
   const { data: session } = useSession();

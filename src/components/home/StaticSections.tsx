@@ -1,4 +1,4 @@
-import { Star, ArrowRight } from "lucide-react";
+import { Star, ArrowRight, Store, Palette, MessageSquare, Compass } from "lucide-react";
 import Link from "next/link";
 
 export default function StaticSections() {
@@ -26,12 +26,16 @@ export default function StaticSections() {
       <section className="py-20 px-6 bg-muted/30">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           {/* Feature 1 */}
-          <div className="relative h-96 rounded-3xl overflow-hidden shadow-2xl">
-            <img
-              src="/image2.png"
-              alt="Artisan at work"
-              className="w-full h-full object-cover"
-            />
+          <div className="relative h-72 rounded-3xl overflow-hidden bg-linear-to-br from-indigo-600 to-indigo-800 text-white p-8 flex flex-col justify-between shadow-lg">
+            <Store className="h-10 w-10 text-orange-300" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-200 mb-1">
+                Verified Catalog
+              </p>
+              <p className="text-xl font-bold">
+                Authentic Bangladeshi Craft Storefronts
+              </p>
+            </div>
           </div>
           <div>
             <p className="text-indigo-600 dark:text-indigo-400 font-medium mb-4">FEATURE</p>
@@ -81,12 +85,16 @@ export default function StaticSections() {
               </Link>
             </div>
           </div>
-          <div className="relative h-96 rounded-3xl overflow-hidden shadow-2xl order-3 md:order-4">
-            <img
-              src="/image3.png"
-              alt="Custom designs"
-              className="w-full h-full object-cover"
-            />
+          <div className="relative h-72 rounded-3xl overflow-hidden bg-linear-to-br from-orange-600 to-amber-700 text-white p-8 flex flex-col justify-between shadow-lg order-3 md:order-4">
+            <Palette className="h-10 w-10 text-indigo-100" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-orange-100 mb-1">
+                Made To Order
+              </p>
+              <p className="text-xl font-bold">
+                Upload Design References &amp; Custom Specs
+              </p>
+            </div>
           </div>
 
 
@@ -115,12 +123,16 @@ export default function StaticSections() {
               </Link>
             </div>
           </div>
-          <div className="relative h-96 rounded-3xl overflow-hidden shadow-2xl order-7 md:order-8">
-            <img
-              src="/image4.png"
-              alt="Delivery"
-              className="w-full h-full object-cover"
-            />
+          <div className="relative h-72 rounded-3xl overflow-hidden bg-linear-to-br from-slate-800 to-indigo-900 text-white p-8 flex flex-col justify-between shadow-lg order-7 md:order-8">
+            <MessageSquare className="h-10 w-10 text-orange-400" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-200 mb-1">
+                Live Collaboration
+              </p>
+              <p className="text-xl font-bold">
+                Direct Buyer-to-Artisan Quote &amp; Delivery Tracking
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -234,12 +246,16 @@ export default function StaticSections() {
                 Get Started
               </Link>
             </div>
-            <div className="relative h-96 rounded-3xl overflow-hidden shadow-2xl">
-              <img
-                src="/image1.png"
-                alt="Artisan creating"
-                className="w-full h-full object-cover"
-              />
+            <div className="relative h-72 rounded-3xl overflow-hidden bg-linear-to-br from-indigo-700 via-indigo-800 to-orange-700 text-white p-8 flex flex-col justify-between shadow-lg">
+              <Compass className="h-10 w-10 text-orange-200" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-indigo-200 mb-1">
+                  Nationwide Network
+                </p>
+                <p className="text-xl font-bold">
+                  Connecting Rajshahi, Sonargaon &amp; Sylhet Makers
+                </p>
+              </div>
             </div>
           </div>
         </div>

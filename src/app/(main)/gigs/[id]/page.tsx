@@ -21,6 +21,7 @@ import {
   HelpCircle,
   Tag,
 } from "lucide-react";
+import { resolveServiceImage } from "@/lib/media";
 
 export default function GigDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -139,11 +140,17 @@ export default function GigDetailsPage() {
               {/* Image Gallery */}
               <div>
                 <div className="relative aspect-video rounded-lg overflow-hidden bg-muted">
-                  {gig.images?.[currentImage]?.url ? (
-                    <Image src={gig.images[currentImage].url} alt={gig.title} fill className="object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>
-                  )}
+                  <Image
+                    src={resolveServiceImage(
+                      gig.images?.[currentImage]?.url,
+                      gig.category?.slug,
+                      `${gig.category?.name || ""} ${gig.title || ""}`,
+                    )}
+                    alt={gig.title}
+                    fill
+                    className="object-cover"
+                    unoptimized
+                  />
                   {gig.images?.length > 1 && (
                     <>
                       <button

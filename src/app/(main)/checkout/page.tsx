@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { resolveProductImage } from "@/lib/media";
 
 type PaymentMethod = "COD" | "ONLINE";
 
@@ -750,7 +751,7 @@ export default function CheckoutPage() {
                     <div key={item.id} className="flex gap-4">
                       <div className="h-16 w-16 relative rounded-md overflow-hidden bg-gray-100 shrink-0">
                         <Image
-                          src={item.image || "/placeholder.jpg"}
+                          src={resolveProductImage(item.image, undefined, item.title)}
                           alt={item.title}
                           fill
                           className="object-cover"

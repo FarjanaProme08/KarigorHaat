@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b2314"/>
+      <stop offset="100%" stop-color="#6b3e26"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c68642"/>
+      <stop offset="100%" stop-color="#8d5524"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="300" r="210" fill="none" stroke="#d9a066" stroke-width="6" opacity="0.25"/>
+  <rect x="210" y="130" width="380" height="340" rx="24" fill="url(#wood)" stroke="#e0ac69" stroke-width="6"/>
+  <rect x="235" y="155" width="330" height="290" rx="14" fill="none" stroke="#5c3317" stroke-width="4"/>
+  <circle cx="400" cy="300" r="95" fill="#a0612d" stroke="#f1c27d" stroke-width="4"/>
+  <path d="M400 220 C425 260, 425 340, 400 380 C375 340, 375 260, 400 220 Z" fill="#f1c27d" opacity="0.85"/>
+  <path d="M320 300 C360 275, 440 275, 480 300 C440 325, 360 325, 320 300 Z" fill="#f1c27d" opacity="0.85"/>
+  <circle cx="400" cy="300" r="22" fill="#4b2810" stroke="#f1c27d" stroke-width="3"/>
+</svg>

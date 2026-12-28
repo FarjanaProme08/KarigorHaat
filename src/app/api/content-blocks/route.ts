@@ -5,7 +5,8 @@ import { ProductModel } from "@/model/Product";
 import { UserModel } from "@/model/User";
 import { PortfolioModel } from "@/model/Portfolio";
 import { errorResponse, successResponse } from "@/lib/api-utils";
-import { attachActiveCouponsToProducts } from "@/lib/coupon-helpers";
+import { attachActiveCouponsToProducts, } from "@/lib/coupon-helpers";
+import { resolveArtisanCover } from "@/lib/media";
 
 /**
  * GET /api/content-blocks?page=homepage
@@ -157,7 +158,14 @@ async function fetchArtisans(config: any) {
             p.artisan?.artisanMetadata?.isCustomOrderAvailable || false,
           averageRating: p.averageRating || 0,
           reviewCount: p.reviewCount || 0,
-          heroImage: p.heroImage,
+          heroImage: {
+            url: resolveArtisanCover(
+              p.heroImage?.url,
+              p.artisan?.artisanMetadata?.craftsmanshipCategories?.[0],
+              `${p.artisan?.firstName} ${p.artisan?.lastName} ${p.artisan?.artisanMetadata?.displayName || ""}`,
+            ),
+            alt: p.heroImage?.alt || p.artisan?.artisanMetadata?.displayName,
+          },
         }));
     }
 
@@ -253,7 +261,18 @@ async function fetchArtisans(config: any) {
       },
     );
 
-    return await PortfolioModel.aggregate(pipeline);
+    const rawArtisans = await PortfolioModel.aggregate(pipeline);
+    return rawArtisans.map((a: any) => ({
+      ...a,
+      heroImage: {
+        url: resolveArtisanCover(
+          a.heroImage?.url,
+          a.categories?.[0],
+          `${a.firstName} ${a.lastName} ${a.displayName}`,
+        ),
+        alt: a.heroImage?.alt || a.displayName,
+      },
+    }));
   } catch (error) {
     console.error("fetchArtisans error:", error);
     return [];

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/lib/db";
 import { CategoryModel } from "@/model/Category";
+import { resolveServiceImage } from "@/lib/media";
 
 /* =========================================================
  * GET /api/admin/seed-gig-categories
@@ -157,6 +158,10 @@ export async function GET(req: NextRequest) {
           slug: cat.slug,
           type: "GIG",
           pattern: cat.pattern,
+          image: {
+            url: resolveServiceImage(null, cat.slug, cat.name),
+            alt: cat.name,
+          },
           isActive: true,
           sortOrder: CATEGORIES.indexOf(cat),
         });

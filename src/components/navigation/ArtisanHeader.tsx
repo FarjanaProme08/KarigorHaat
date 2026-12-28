@@ -1,12 +1,13 @@
 "use client";
 
-import { Menu, MessageCircle, Palette } from "lucide-react";
+import { Menu, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import NotificationBell from "@/components/notifications/NotificationBell";
 import { useChatStore } from "@/lib/chatStore";
 import RoleSwitcher from "@/components/common/RoleSwitcher";
 import { Button } from "@/components/ui/button";
+import KarigorHaatLogo from "@/components/brand/KarigorHaatLogo";
 
 interface ArtisanHeaderProps {
   onOpenSidebar: () => void;
@@ -32,13 +33,8 @@ export default function ArtisanHeader({ onOpenSidebar, isFocusMode }: ArtisanHea
           <Menu className="h-6 w-6" />
         </button>
 
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
-            <Palette className="h-4 w-4" />
-          </span>
-          <span className="text-base md:text-lg font-bold tracking-tight text-foreground">
-            Karigor<span className="text-indigo-600 dark:text-indigo-400">Haat</span>
-          </span>
+        <Link href="/" className="flex items-center hover:opacity-90 transition-opacity">
+          <KarigorHaatLogo size="sm" />
         </Link>
       </div>
 

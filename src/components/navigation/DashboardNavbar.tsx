@@ -21,6 +21,7 @@ import RoleSwitcher from "@/components/common/RoleSwitcher";
 import NotificationBell from "@/components/notifications/NotificationBell";
 import { useChatStore } from "@/lib/chatStore";
 import { ThemeToggle } from "@/components/theme-toggle";
+import KarigorHaatLogo from "@/components/brand/KarigorHaatLogo";
 
 // ============================================================================
 // Types
@@ -152,13 +153,8 @@ export default function DashboardNavbar({
           >
             <Menu className="h-5 w-5" />
           </button>
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
-              <Palette className="h-4 w-4" />
-            </span>
-            <span className="text-lg font-bold tracking-tight text-foreground">
-              Karigor<span className="text-indigo-600 dark:text-indigo-400">Haat</span>
-            </span>
+          <Link href="/" className="flex items-center shrink-0 hover:opacity-90 transition-opacity">
+            <KarigorHaatLogo size="sm" />
           </Link>
 
           {/* Desktop nav links */}

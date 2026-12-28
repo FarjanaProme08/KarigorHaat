@@ -60,7 +60,7 @@ const CURATED_FEATURED_ARTISANS = [
     isCustomOrderAvailable: true,
     searchQuery: "Rafiqul Islam",
     heroImage: {
-      url: "/images/artisans/rafiqul-pottery.png",
+      url: "/images/artisans/pottery-cover.jpg",
       alt: "Matir Chhoa Pottery by Rafiqul Islam",
     },
   },
@@ -79,7 +79,7 @@ const CURATED_FEATURED_ARTISANS = [
     isCustomOrderAvailable: true,
     searchQuery: "Shamima Akter",
     heroImage: {
-      url: "/images/artisans/shamima-jamdani.png",
+      url: "/images/artisans/jamdani-cover.jpg",
       alt: "Sonargaon Tant Ghar by Shamima Akter",
     },
   },
@@ -98,7 +98,7 @@ const CURATED_FEATURED_ARTISANS = [
     isCustomOrderAvailable: true,
     searchQuery: "Kamrul Hasan",
     heroImage: {
-      url: "/images/artisans/kamrul-bamboo.png",
+      url: "/images/artisans/bamboo-cover.jpg",
       alt: "Sylhet Bet & Bash by Kamrul Hasan",
     },
   },
@@ -118,32 +118,32 @@ function MarketplaceHero() {
 
   return (
     <section className="relative bg-slate-950 text-white overflow-hidden">
-      {/* Subtle, low-opacity GramBangla Jamdani handloom weaving backdrop */}
+      {/* GramBangla Jamdani handloom background image + strong dark scrim for crisp contrast */}
       <div className="pointer-events-none absolute inset-0">
         <Image
-          src="/images/hero/jamdani-loom-hero.png"
+          src="/images/hero/jamdani-loom-hero.jpg"
           alt="GramBangla woman Jamdani handloom weaving craftsmanship"
           fill
           priority
-          className="object-cover object-center opacity-25"
+          className="object-cover object-center"
           unoptimized
         />
-        <div className="absolute inset-0 bg-linear-to-r from-slate-950/90 via-slate-950/80 to-indigo-950/75" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/60 to-black/35" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-orange-200 backdrop-blur-sm">
-            <Sparkles className="h-3.5 w-3.5 text-orange-400" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-900 shadow-sm">
+            <Sparkles className="h-3.5 w-3.5 text-orange-600" />
             Authentic Bangladeshi Handicrafts &amp; Custom Orders
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
-            Handcrafted with heritage,{" "}
-            <span className="text-orange-400">made for today</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] drop-shadow-sm">
+            Handcrafted with Heritage,{" "}
+            <span className="text-amber-400">made for today</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-white/90 max-w-2xl leading-relaxed drop-shadow-xs">
             Shop ready-made crafts or commission bespoke pieces directly from
             verified artisans across Bangladesh with transparent pricing and
             buyer-protected checkout.
@@ -161,7 +161,7 @@ function MarketplaceHero() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search Jamdani, terracotta, bamboo baskets, or artisan..."
-                className="w-full px-3 py-2.5 text-sm sm:text-base text-black placeholder:text-slate-500 bg-white focus:outline-none"
+                className="w-full px-3 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-500 bg-white focus:outline-none"
               />
             </div>
             <button
@@ -184,13 +184,13 @@ function MarketplaceHero() {
             </Link>
             <Link
               href="/buyer/custom-orders/create"
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold px-5 py-2.5 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-slate-100 text-slate-900 text-sm font-semibold px-5 py-2.5 shadow-md transition-colors"
             >
               Request Custom Order
             </Link>
             <Link
               href="/artisans"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-200 hover:text-white px-2 py-2 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-amber-300 px-2 py-2 transition-colors"
             >
               Meet Artisans
               <ArrowRight className="h-3.5 w-3.5" />
@@ -199,14 +199,14 @@ function MarketplaceHero() {
         </div>
 
         {/* Category Quick Links */}
-        <div className="mt-10 pt-8 border-t border-white/15">
+        <div className="mt-10 pt-8 border-t border-white/20">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <span className="text-xs font-semibold uppercase tracking-wider text-white/90">
               Explore by Craft Category
             </span>
             <Link
               href="/products"
-              className="text-xs font-medium text-orange-300 hover:text-orange-200"
+              className="text-xs font-semibold text-amber-300 hover:text-amber-200"
             >
               All categories →
             </Link>
@@ -216,7 +216,7 @@ function MarketplaceHero() {
               <Link
                 key={cat.query}
                 href={`/products?category=${encodeURIComponent(cat.query)}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-4 py-2 text-sm font-medium text-white backdrop-blur-xs transition-all"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900/70 hover:bg-slate-900/90 border border-white/25 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-all"
               >
                 <span>{cat.icon}</span>
                 <span>{cat.label}</span>

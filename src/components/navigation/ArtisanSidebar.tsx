@@ -26,6 +26,7 @@ import { useState, useEffect } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import RoleSwitcher from "@/components/common/RoleSwitcher";
 import { Badge } from "@/components/ui/badge";
+import KarigorHaatLogo from "@/components/brand/KarigorHaatLogo";
 
 interface NavItem {
   href: string;
@@ -98,13 +99,8 @@ export default function ArtisanSidebar({ isOpen, onClose, isHidden }: ArtisanSid
       >
         {/* Header */}
         <div className="h-16 px-6 flex items-center justify-between border-b border-border shrink-0">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
-              <Palette className="h-4 w-4" />
-            </span>
-            <span className="text-lg font-bold tracking-tight text-foreground">
-              Karigor<span className="text-indigo-600 dark:text-indigo-400">Haat</span>
-            </span>
+          <Link href="/" className="flex items-center hover:opacity-90 transition-opacity">
+            <KarigorHaatLogo size="sm" />
           </Link>
           <button
             onClick={onClose}

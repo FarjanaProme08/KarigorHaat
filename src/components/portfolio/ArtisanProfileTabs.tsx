@@ -7,6 +7,7 @@ import Image from "next/image";
 import { ShoppingBag, Palette, MapPin, Package } from "lucide-react";
 import WorkGallery from "@/components/portfolio/WorkGallery";
 import ReviewsSection from "@/components/portfolio/ReviewsSection";
+import { resolveProductImage } from "@/lib/media";
 
 interface ArtisanProfileTabsProps {
   portfolio: any;
@@ -122,23 +123,21 @@ export default function ArtisanProfileTabs({
                       >
                         {/* Product Image */}
                         <div className="relative h-56 bg-muted overflow-hidden">
-                          {coverImage ? (
-                            <Image
-                              src={coverImage.thumbnailUrl || coverImage.url}
-                              alt={product.title}
-                              fill
-                              className={`object-cover transition-transform duration-300 ${
-                                product.stockQuantity === 0
-                                  ? "opacity-60 grayscale"
-                                  : "group-hover:scale-105"
-                              }`}
-                              unoptimized
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-muted-foreground/30">
-                              <Package className="w-10 h-10" />
-                            </div>
-                          )}
+                          <Image
+                            src={resolveProductImage(
+                              coverImage?.thumbnailUrl || coverImage?.url,
+                              product.category,
+                              product.title,
+                            )}
+                            alt={product.title}
+                            fill
+                            className={`object-cover transition-transform duration-300 ${
+                              product.stockQuantity === 0
+                                ? "opacity-60 grayscale"
+                                : "group-hover:scale-105"
+                            }`}
+                            unoptimized
+                          />
 
                           {/* Out of Stock Overlay */}
                           {product.stockQuantity === 0 && (

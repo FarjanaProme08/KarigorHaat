@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="bodyClip">
+      <rect x="216" y="316" width="592" height="552"/>
+    </clipPath>
+    <clipPath id="goldCenterClip">
+      <polygon points="536,480 656,600 536,720 416,600"/>
+    </clipPath>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="#FAF7F2"/>
+  <g stroke-width="36" stroke-linecap="butt" fill="none">
+    <line x1="128" y1="340" x2="584" y2="106" stroke="#1E1B4B"/>
+    <line x1="896" y1="340" x2="440" y2="106" stroke="#C2410C"/>
+  </g>
+  <g clip-path="url(#bodyClip)" fill="none" stroke-width="36" stroke-linejoin="miter" stroke-linecap="butt">
+    <path d="M324 304 V434 L760 868" stroke="#C2410C"/>
+    <path d="M236 850 H324 V754 L766 316" stroke="#C2410C"/>
+    <line x1="340" y1="868" x2="896" y2="316" stroke="#C2410C"/>
+    <line x1="372" y1="428" x2="812" y2="868" stroke="#C2410C"/>
+    <line x1="234" y1="316" x2="234" y2="868" stroke="#1E1B4B"/>
+    <line x1="234" y1="592" x2="512" y2="316" stroke="#1E1B4B"/>
+    <line x1="234" y1="592" x2="512" y2="868" stroke="#1E1B4B"/>
+    <line x1="396" y1="316" x2="846" y2="766" stroke="#1E1B4B"/>
+    <line x1="536" y1="316" x2="846" y2="626" stroke="#1E1B4B"/>
+    <line x1="414" y1="868" x2="846" y2="436" stroke="#1E1B4B"/>
+    <g clip-path="url(#goldCenterClip)" stroke="#F59E0B" stroke-width="36">
+      <line x1="316" y1="762" x2="766" y2="316"/>
+      <line x1="340" y1="868" x2="896" y2="316"/>
+      <line x1="316" y1="426" x2="760" y2="868"/>
+      <line x1="372" y1="428" x2="812" y2="868"/>
+    </g>
+  </g>
+</svg>

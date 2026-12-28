@@ -25,6 +25,7 @@ import { useCartStore } from "@/lib/store";
 import { useState, useRef, useEffect, useCallback } from "react";
 import NotificationBell from "@/components/notifications/NotificationBell";
 import { ThemeToggle } from "@/components/theme-toggle";
+import KarigorHaatLogo from "@/components/brand/KarigorHaatLogo";
 
 // ============================================================================
 // Types & Constants
@@ -157,14 +158,9 @@ export default function PublicNavbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 hover:opacity-85 transition-opacity"
+            className="flex items-center hover:opacity-90 transition-opacity"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
-              <Palette className="h-5 w-5" />
-            </span>
-            <span className="text-xl font-bold tracking-tight text-foreground">
-              Karigor<span className="text-indigo-600 dark:text-indigo-400">Haat</span>
-            </span>
+            <KarigorHaatLogo size="md" />
           </Link>
 
           {/* Desktop Nav */}

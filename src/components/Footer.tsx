@@ -7,9 +7,9 @@ import {
   Twitter,
   Phone,
   MapPin,
-  Palette,
 } from "lucide-react";
 import Link from "next/link";
+import KarigorHaatLogo from "@/components/brand/KarigorHaatLogo";
 
 export default function Footer() {
   return (
@@ -20,14 +20,9 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-5 gap-12 relative z-10">
         {/* Brand & Newsletter Column that takes 2 columns width */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-orange-600 text-white shadow-sm">
-              <Palette className="h-5 w-5" />
-            </span>
-            <span>
-              Karigor<span className="text-orange-400">Haat</span>
-            </span>
-          </div>
+          <Link href="/" className="inline-flex items-center hover:opacity-90 transition-opacity">
+            <KarigorHaatLogo variant="light" size="lg" />
+          </Link>
           <p className="text-sm text-stone-400 leading-relaxed max-w-sm">
             A multi-vendor handicraft and custom order marketplace connecting
             skilled local artisans directly with buyers worldwide.

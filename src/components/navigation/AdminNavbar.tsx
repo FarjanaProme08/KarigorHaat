@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import KarigorHaatLogo from "@/components/brand/KarigorHaatLogo";
 
 // ============================================================================
 // Navigation Structure
@@ -248,7 +249,10 @@ export default function AdminNavbar() {
           <Menu className="h-6 w-6" />
         </button>
 
-        <span className="text-sidebar-foreground font-semibold">Admin Panel</span>
+        <span className="inline-flex items-center gap-2 text-sidebar-foreground font-semibold">
+          <KarigorHaatLogo iconOnly size="sm" />
+          <span>Admin</span>
+        </span>
 
         <div className="flex items-center gap-1">
           <ThemeToggle className="text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent" />
@@ -273,12 +277,12 @@ export default function AdminNavbar() {
       >
         {/* Sidebar Header */}
         <div className="h-16 px-4 flex items-center justify-between border-b border-sidebar-border flex-shrink-0">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-              <Shield className="h-5 w-5 text-white" />
-            </div>
-            <span className="text-sidebar-foreground font-bold">KarigorHaat Admin</span>
-          </div>
+          <Link href="/admin" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
+            <KarigorHaatLogo size="sm" />
+            <span className="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
+              Admin
+            </span>
+          </Link>
           <button
             onClick={() => setIsSidebarOpen(false)}
             className="lg:hidden p-2 rounded-lg text-sidebar-foreground/60 hover:bg-sidebar-accent"

@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { UserModel, type IUser } from "../src/model/User";
 import { PortfolioModel } from "../src/model/Portfolio";
+import { PortfolioWork } from "../src/model/PortfolioWork";
 import { ProductModel } from "../src/model/Product";
 import { CategoryModel } from "../src/model/Category";
 import { GigModel } from "../src/model/Gig";
@@ -292,15 +293,20 @@ async function seedDemoUsers(): Promise<void> {
       {
         $set: {
           ...account,
-          shopName: account.artisanMetadata?.displayName,
+          shopName:
+            account.email === "karigorhaatbuyer+admin@gmail.com"
+              ? "KarigorHaat HQ"
+              : account.artisanMetadata?.displayName,
           coverImage:
             account.email === "karigorhaatbuyer+artisan1@gmail.com"
-              ? "/images/artisans/rafiqul-pottery.png"
+              ? "/images/artisans/pottery-cover.jpg"
               : account.email === "karigorhaatbuyer+artisan2@gmail.com"
-                ? "/images/artisans/shamima-jamdani.png"
+                ? "/images/artisans/jamdani-cover.jpg"
                 : account.email === "karigorhaatbuyer+artisan3@gmail.com"
-                  ? "/images/artisans/kamrul-bamboo.png"
-                  : undefined,
+                  ? "/images/artisans/bamboo-cover.jpg"
+                  : account.email === "karigorhaatbuyer+admin@gmail.com"
+                    ? "/images/artisans/kantha-cover.jpg"
+                    : undefined,
           passwordHash,
         },
       },
@@ -322,7 +328,7 @@ async function seedDemoUsers(): Promise<void> {
       title: "Matir Chhoa Pottery — Rafiqul Islam",
       summary: "Hand-thrown Rajshahi clay pottery, terracotta vases, and traditional vessels.",
       heroImage: {
-        url: "/images/artisans/rafiqul-pottery.png",
+        url: "/images/artisans/pottery-cover.jpg",
         alt: "Matir Chhoa Pottery — Terracotta & Pottery",
       },
       skills: ["Terracotta & Pottery", "Clay Wheel Throwing", "Terracotta Etching"],
@@ -357,7 +363,7 @@ async function seedDemoUsers(): Promise<void> {
       title: "Sonargaon Tant Ghar — Shamima Akter",
       summary: "Authentic Dhaka Jamdani sarees, handloom textiles, and Nakshi Kantha embroidery from Sonargaon.",
       heroImage: {
-        url: "/images/artisans/shamima-jamdani.png",
+        url: "/images/artisans/jamdani-cover.jpg",
         alt: "Sonargaon Tant Ghar — Jamdani & Handloom",
       },
       skills: ["Jamdani & Handloom", "Nakshi Kantha Embroidery", "Handloom Pit Weaving"],
@@ -392,7 +398,7 @@ async function seedDemoUsers(): Promise<void> {
       title: "Sylhet Bet & Bash — Kamrul Hasan",
       summary: "Eco-friendly woven bamboo baskets, cane serving trays, and handcrafted home decor from Sylhet.",
       heroImage: {
-        url: "/images/artisans/kamrul-bamboo.png",
+        url: "/images/artisans/bamboo-cover.jpg",
         alt: "Sylhet Bet & Bash — Bamboo & Cane Craft",
       },
       skills: ["Bamboo & Cane Craft", "Rattan Basketry", "Cane Home Decor"],
@@ -484,6 +490,23 @@ async function seedDemoUsers(): Promise<void> {
         { upsert: true, new: true, setDefaultsOnInsert: true },
       );
     }
+
+    // Seed an idempotent PortfolioWork board item if the portfolio has none yet
+    const existingWorksCount = await PortfolioWork.countDocuments({
+      portfolio: portfolio._id,
+    });
+    if (existingWorksCount === 0 && entry.products[0]) {
+      await PortfolioWork.create({
+        portfolio: portfolio._id,
+        artisan: artisanUser._id,
+        title: { en: `${entry.shopName} Signature Work` },
+        description: { en: entry.summary },
+        images: [{ url: entry.heroImage.url, alt: entry.title }],
+        category: entry.skills[0],
+        isPublished: true,
+        displayOrder: 0,
+      });
+    }
   }
 
   // Repair any existing products with empty or broken placeholder image URLs
@@ -544,7 +567,7 @@ async function seedDemoUsers(): Promise<void> {
       firstName: "Rafiqul",
       lastName: "Islam",
       displayName: "Matir Chhoa Pottery",
-      coverImage: "/images/artisans/rafiqul-pottery.png",
+      coverImage: "/images/artisans/pottery-cover.jpg",
       craft: "Terracotta & Pottery",
     },
     {
@@ -552,7 +575,7 @@ async function seedDemoUsers(): Promise<void> {
       firstName: "Shamima",
       lastName: "Akter",
       displayName: "Sonargaon Tant Ghar",
-      coverImage: "/images/artisans/shamima-jamdani.png",
+      coverImage: "/images/artisans/jamdani-cover.jpg",
       craft: "Jamdani & Handloom",
     },
     {
@@ -560,7 +583,7 @@ async function seedDemoUsers(): Promise<void> {
       firstName: "Kamrul",
       lastName: "Hasan",
       displayName: "Sylhet Bet & Bash",
-      coverImage: "/images/artisans/kamrul-bamboo.png",
+      coverImage: "/images/artisans/bamboo-cover.jpg",
       craft: "Bamboo & Cane Craft",
     },
   ];
@@ -634,7 +657,7 @@ async function seedDemoUsers(): Promise<void> {
       extra.artisanMetadata.displayName = shop;
     }
     extra.set("shopName", shop, { strict: false });
-    extra.set("coverImage", "/images/artisans/nakshi-craft.png", { strict: false });
+    extra.set("coverImage", "/images/artisans/kantha-cover.jpg", { strict: false });
     await extra.save();
 
     await PortfolioModel.updateMany(
@@ -643,7 +666,7 @@ async function seedDemoUsers(): Promise<void> {
         $set: {
           title: `${shop} — ${extra.firstName} ${extra.lastName}`,
           heroImage: {
-            url: "/images/artisans/nakshi-craft.png",
+            url: "/images/artisans/kantha-cover.jpg",
             alt: `${shop} cover`,
           },
         },

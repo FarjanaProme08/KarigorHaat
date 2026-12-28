@@ -21,17 +21,19 @@ export const SERVICE_LOCAL_IMAGES: Record<string, string> = {
 };
 
 export const ARTISAN_COVER_IMAGES = {
-  rafiqul: "/images/artisans/rafiqul-pottery.png",
-  shamima: "/images/artisans/shamima-jamdani.png",
-  kamrul: "/images/artisans/kamrul-bamboo.png",
-  nakshi: "/images/artisans/nakshi-craft.png",
+  rafiqul: "/images/artisans/pottery-cover.jpg",
+  shamima: "/images/artisans/jamdani-cover.jpg",
+  kamrul: "/images/artisans/bamboo-cover.jpg",
+  kantha: "/images/artisans/kantha-cover.jpg",
+  terracotta: "/images/artisans/terracotta-cover.jpg",
 } as const;
 
 export const ARTISAN_COVER_LIST = [
   ARTISAN_COVER_IMAGES.rafiqul,
   ARTISAN_COVER_IMAGES.shamima,
   ARTISAN_COVER_IMAGES.kamrul,
-  ARTISAN_COVER_IMAGES.nakshi,
+  ARTISAN_COVER_IMAGES.kantha,
+  ARTISAN_COVER_IMAGES.terracotta,
 ] as const;
 
 export function resolveArtisanCover(
@@ -66,7 +68,7 @@ export function resolveArtisanCover(
     haystack.includes("embroid") ||
     haystack.includes("farjana")
   ) {
-    return ARTISAN_COVER_IMAGES.nakshi;
+    return ARTISAN_COVER_IMAGES.kantha;
   }
   if (
     haystack.includes("pottery") ||

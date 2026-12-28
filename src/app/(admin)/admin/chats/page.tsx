@@ -627,7 +627,7 @@ function ChatsPage() {
                         <div key={msg._id} className="group">
                           <div className="flex items-start gap-2.5">
                             {/* Avatar */}
-                            <div className="h-7 w-7 rounded-full bg-linear-to-br from-purple-400 to-indigo-600 flex items-center justify-center text-[10px] font-medium text-white shrink-0 mt-0.5">
+                            <div className="h-7 w-7 rounded-full bg-linear-to-br from-indigo-400 to-indigo-600 flex items-center justify-center text-[10px] font-medium text-white shrink-0 mt-0.5">
                               {msg.senderId?.firstName?.[0]?.toUpperCase() ||
                                 "?"}
                             </div>

@@ -86,7 +86,7 @@ interface OrderDetails {
 const STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }> = {
     PENDING: { color: "bg-amber-500/10 text-amber-600 dark:text-amber-500", icon: Clock, label: "Pending" },
     PROCESSING: { color: "bg-blue-500/10 text-blue-600 dark:text-blue-500", icon: Loader2, label: "Processing" },
-    SHIPPED: { color: "bg-purple-500/10 text-purple-600 dark:text-purple-500", icon: Truck, label: "Shipped" },
+    SHIPPED: { color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-500", icon: Truck, label: "Shipped" },
     DELIVERED: { color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-500", icon: CheckCircle2, label: "Delivered" },
     CANCELED: { color: "bg-red-500/10 text-red-600 dark:text-red-500", icon: XCircle, label: "Canceled" },
 };
@@ -175,7 +175,7 @@ export default function AdminOrderDetailsPage({ params }: { params: Promise<{ id
     if (loading) {
         return (
             <div className="flex items-center justify-center min-h-[60vh]">
-                <Loader2 className="h-8 w-8 animate-spin text-purple-500" />
+                <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
             </div>
         );
     }
@@ -282,7 +282,7 @@ export default function AdminOrderDetailsPage({ params }: { params: Promise<{ id
                                     />
                                 </div>
                                 <Button
-                                    className="w-full bg-purple-600 hover:bg-purple-700"
+                                    className="w-full bg-indigo-600 hover:bg-indigo-700"
                                     onClick={handleUpdateOrder}
                                     disabled={updating}
                                 >
@@ -304,7 +304,7 @@ export default function AdminOrderDetailsPage({ params }: { params: Promise<{ id
                     <Card className="bg-card border-border">
                         <CardHeader>
                             <CardTitle className="text-foreground flex items-center gap-2">
-                                <Package className="h-5 w-5 text-purple-500" />
+                                <Package className="h-5 w-5 text-indigo-500" />
                                 Order Items
                             </CardTitle>
                         </CardHeader>
@@ -432,7 +432,7 @@ export default function AdminOrderDetailsPage({ params }: { params: Promise<{ id
                     <Card className="bg-card border-border">
                         <CardHeader>
                             <CardTitle className="text-foreground flex items-center gap-2">
-                                <CreditCard className="h-5 w-5 text-purple-500" />
+                                <CreditCard className="h-5 w-5 text-indigo-500" />
                                 Payment Info
                             </CardTitle>
                         </CardHeader>

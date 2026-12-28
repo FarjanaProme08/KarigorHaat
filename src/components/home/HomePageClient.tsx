@@ -31,7 +31,7 @@ function DefaultHero() {
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900/70 to-gray-900/50 z-10"></div>
       <img
         src="/cover.jpg"
-        alt="Rural women crafting"
+        alt="Bangladeshi male and female artisans crafting handmade pottery and textiles"
         className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="relative z-20 text-center text-white px-6 max-w-4xl">

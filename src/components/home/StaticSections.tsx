@@ -258,7 +258,26 @@ export default function StaticSections() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {[1, 2, 3].map((i) => (
+            {[
+              {
+                name: "Rafiqul Islam",
+                role: "Pottery & Terracotta Artisan",
+                quote:
+                  "This platform has transformed my craft business. I can now reach customers from around the world and support my family.",
+              },
+              {
+                name: "Tanvir Ahmed",
+                role: "Customer",
+                quote:
+                  "I love how I can directly connect with artisans and commission unique pieces. The quality and craftsmanship is outstanding.",
+              },
+              {
+                name: "Shamima Akter",
+                role: "Jamdani & Handloom Artisan",
+                quote:
+                  "KarigorHaat has given me the opportunity to earn a sustainable income while preserving our traditional handloom techniques.",
+              },
+            ].map((item, i) => (
               <div key={i} className="bg-card p-8 rounded-3xl shadow-lg border border-border">
                 <div className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, j) => (
@@ -270,15 +289,13 @@ export default function StaticSections() {
                   ))}
                 </div>
                 <p className="text-muted-foreground mb-6 italic">
-                  &quot;This platform has transformed my craft business. I can
-                  now reach customers from around the world and support my
-                  family.&quot;
+                  &quot;{item.quote}&quot;
                 </p>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-muted rounded-full"></div>
                   <div>
-                    <p className="font-bold text-foreground">Priya Sharma</p>
-                    <p className="text-sm text-muted-foreground">Textile Artisan</p>
+                    <p className="font-bold text-foreground">{item.name}</p>
+                    <p className="text-sm text-muted-foreground">{item.role}</p>
                   </div>
                 </div>
               </div>

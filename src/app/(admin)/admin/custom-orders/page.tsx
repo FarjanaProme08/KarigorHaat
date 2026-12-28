@@ -84,7 +84,7 @@ const STATUS_CONFIG: Record<
     label: "Waiting for Quotes",
   },
   NEGOTIATION: {
-    color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400",
+    color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400",
     icon: MessageSquare,
     label: "Negotiation",
   },
@@ -382,7 +382,7 @@ function CustomOrdersPage() {
                       <td className="px-4 py-3">
                         {order.activeArtisanId ? (
                           <div className="flex items-center gap-2">
-                            <div className="h-7 w-7 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs font-bold border border-purple-500/20">
+                            <div className="h-7 w-7 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold border border-indigo-500/20">
                               {order.activeArtisanId.firstName[0]}
                               {order.activeArtisanId.lastName[0]}
                             </div>

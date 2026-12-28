@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -34,6 +34,39 @@ function VerifyForm() {
   const mobile = searchParams.get("mobile");
   const role = searchParams.get("role");
   const [isLoading, setIsLoading] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [resendCooldown]);
+
+  async function handleResend() {
+    if (!email || isResending || resendCooldown > 0) return;
+    setIsResending(true);
+    try {
+      const response = await fetch("/api/auth/verify", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        toast.error(data.message || "Failed to resend code");
+        return;
+      }
+      toast.success("A new verification code has been sent to your email.");
+      setResendCooldown(60);
+    } catch {
+      toast.error("Something went wrong while resending code");
+    } finally {
+      setIsResending(false);
+    }
+  }
 
   const form = useForm<z.infer<typeof verifySchema>>({
     resolver: zodResolver(verifySchema),
@@ -133,8 +166,17 @@ function VerifyForm() {
       <div className="mt-6 text-center">
         <p className="text-sm text-stone-500">
           Didn't receive the code?{" "}
-          <button className="font-medium text-indigo-600 hover:text-indigo-700 hover:underline underline-offset-4">
-            Resend
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={isResending || resendCooldown > 0}
+            className="font-medium text-indigo-600 hover:text-indigo-700 hover:underline underline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isResending
+              ? "Sending..."
+              : resendCooldown > 0
+                ? `Resend in ${resendCooldown}s`
+                : "Resend"}
           </button>
         </p>
       </div>

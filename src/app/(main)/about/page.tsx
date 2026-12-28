@@ -76,20 +76,20 @@ const features = [
 
 const team = [
   {
-    name: "Arif Islam",
+    name: "Farjana Prome",
     role: "Founder & CEO",
     description:
       "Passionate about rural development, digital empowerment, and sustainable sourcing across Bangladesh.",
     image:
-      "https://ui-avatars.com/api/?name=Arif+Islam&background=4f46e5&color=fff&size=512",
+      "https://ui-avatars.com/api/?name=Farjana+Prome&background=4f46e5&color=fff&size=512",
   },
   {
-    name: "Sadia Rahman",
+    name: "Fariha Tasnim",
     role: "Head of Artisan Outreach",
     description:
       "Working directly with artisans to preserve traditional aesthetics and ensure fair trade compliance.",
     image:
-      "https://ui-avatars.com/api/?name=Sadia+Rahman&background=ea580c&color=fff&size=512",
+      "https://ui-avatars.com/api/?name=Fariha+Tasnim&background=ea580c&color=fff&size=512",
   },
 ];
 

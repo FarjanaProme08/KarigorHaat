@@ -93,7 +93,7 @@ export default function AdminSalesReportsPage() {
     if (status === "loading" || loading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
+                <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
             </div>
         );
     }
@@ -108,19 +108,19 @@ export default function AdminSalesReportsPage() {
 
                 {/* Revenue Section */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                    <Card className="border-purple-500/30 bg-purple-500/10">
+                    <Card className="border-indigo-500/30 bg-indigo-500/10">
                         <CardContent className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <p className="text-purple-400 text-sm">Total Revenue</p>
+                                    <p className="text-indigo-400 text-sm">Total Revenue</p>
                                     <p className="text-3xl font-bold mt-1 text-white">
                                         ৳{stats.totalRevenue.toLocaleString()}
                                     </p>
-                                    <p className="text-purple-300 text-sm mt-2">
+                                    <p className="text-indigo-300 text-sm mt-2">
                                         From {stats.totalOrders} orders
                                     </p>
                                 </div>
-                                <TrendingUp className="h-12 w-12 text-purple-500/50" />
+                                <TrendingUp className="h-12 w-12 text-indigo-500/50" />
                             </div>
                         </CardContent>
                     </Card>
@@ -173,10 +173,10 @@ export default function AdminSalesReportsPage() {
                                 <p className="text-2xl font-bold text-blue-400">{stats.processingOrders}</p>
                                 <p className="text-sm text-blue-500">Processing</p>
                             </div>
-                            <div className="text-center p-4 bg-purple-500/10 border border-purple-500/20 rounded-lg">
-                                <Truck className="h-8 w-8 mx-auto text-purple-500 mb-2" />
-                                <p className="text-2xl font-bold text-purple-400">{stats.shippedOrders}</p>
-                                <p className="text-sm text-purple-500">Shipped</p>
+                            <div className="text-center p-4 bg-indigo-500/10 border border-indigo-500/20 rounded-lg">
+                                <Truck className="h-8 w-8 mx-auto text-indigo-500 mb-2" />
+                                <p className="text-2xl font-bold text-indigo-400">{stats.shippedOrders}</p>
+                                <p className="text-sm text-indigo-500">Shipped</p>
                             </div>
                             <div className="text-center p-4 bg-indigo-500/10 border border-indigo-500/20 rounded-lg">
                                 <CheckCircle2 className="h-8 w-8 mx-auto text-indigo-500 mb-2" />

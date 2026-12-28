@@ -76,7 +76,7 @@ export default function BuyerSignupPage() {
           Create account
         </h1>
         <p className="text-stone-500">
-          Join the marketplace to support rural artisans.
+          Join KarigorHaat to discover and support skilled artisans.
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export default function BuyerSignupPage() {
               <Input
                 id="firstName"
                 type="text"
-                placeholder="Priya"
+                placeholder="Tanvir"
                 value={formData.firstName}
                 onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                 className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all"
@@ -108,7 +108,7 @@ export default function BuyerSignupPage() {
               <Input
                 id="lastName"
                 type="text"
-                placeholder="Sen"
+                placeholder="Ahmed"
                 value={formData.lastName}
                 onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                 className="h-12 rounded-xl border-stone-200 bg-stone-50 pl-10 text-stone-900 placeholder:text-stone-400 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all"

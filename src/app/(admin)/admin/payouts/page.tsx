@@ -57,7 +57,7 @@ interface Payout {
 const STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }> = {
     PENDING: { color: "bg-muted text-muted-foreground dark:bg-muted/50 dark:text-muted-foreground", icon: Clock, label: "Pending" },
     REQUESTED: { color: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400", icon: AlertCircle, label: "Requested" },
-    PROCESSING: { color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400", icon: Loader2, label: "Processing" },
+    PROCESSING: { color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400", icon: Loader2, label: "Processing" },
     COMPLETED: { color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400", icon: CheckCircle2, label: "Completed" },
     REJECTED: { color: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400", icon: XCircle, label: "Rejected" },
 };
@@ -207,19 +207,19 @@ export default function AdminPayoutsPage() {
                         </CardContent>
                     </Card>
 
-                    <Card className="border-purple-500/20 bg-purple-500/5 dark:bg-purple-950/20">
+                    <Card className="border-indigo-500/20 bg-indigo-500/5 dark:bg-indigo-950/20">
                         <CardContent className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <p className="text-purple-600 dark:text-purple-400 text-sm font-medium">Processing</p>
+                                    <p className="text-indigo-600 dark:text-indigo-400 text-sm font-medium">Processing</p>
                                     <p className="text-2xl font-bold text-foreground">
                                         ৳{totalProcessing.toLocaleString()}
                                     </p>
-                                    <p className="text-sm text-purple-600/70 dark:text-purple-400/70">
+                                    <p className="text-sm text-indigo-600/70 dark:text-indigo-400/70">
                                         {payouts.filter((p) => p.status === "PROCESSING").length} in progress
                                     </p>
                                 </div>
-                                <Loader2 className="h-10 w-10 text-purple-500/30" />
+                                <Loader2 className="h-10 w-10 text-indigo-500/30" />
                             </div>
                         </CardContent>
                     </Card>

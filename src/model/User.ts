@@ -123,6 +123,10 @@ export interface IUser {
   isMobileVerified: boolean;
   isBlocked: boolean;
 
+  // Commission
+  commissionTier?: "standard" | "women_subsidized";
+  isVerifiedWomanArtisan?: boolean;
+
   // Presence
   lastSeen?: Date;
 }
@@ -163,6 +167,12 @@ const UserSchema = new Schema<IUser>(
     isEmailVerified: { type: Boolean, default: false },
     isMobileVerified: { type: Boolean, default: false },
     isBlocked: { type: Boolean, default: false },
+    commissionTier: {
+      type: String,
+      enum: ["standard", "women_subsidized"],
+      default: "standard",
+    },
+    isVerifiedWomanArtisan: { type: Boolean, default: false },
     lastSeen: Date,
   },
   { timestamps: true },

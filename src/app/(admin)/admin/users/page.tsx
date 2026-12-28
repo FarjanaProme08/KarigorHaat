@@ -89,7 +89,7 @@ const STATUS_COLORS: Record<string, string> = {
 
 const ROLE_COLORS: Record<string, string> = {
   ADMIN:
-    "bg-purple-100 text-purple-700 dark:bg-purple-500/10 dark:text-purple-400",
+    "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400",
   ARTISAN:
     "bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400",
   BUYER: "bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
@@ -252,7 +252,7 @@ function AdminUsersPage() {
               placeholder="Search by name, email, phone..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-background border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-background border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
             />
             {search && (
               <button

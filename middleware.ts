@@ -53,6 +53,19 @@ export async function middleware(req: NextRequest) {
     }
   }
 
+  // 2. Admin Routes
+  if (path.startsWith("/admin")) {
+    if (!token) {
+      return NextResponse.redirect(loginUrl);
+    }
+    const role = token.role as string;
+    const roles = (token.roles as string[]) || [];
+
+    if (role !== "ADMIN" && !roles.includes("ADMIN")) {
+      return NextResponse.redirect(new URL("/", req.url));
+    }
+  }
+
   // 3. Artisan Routes
   if (path.startsWith("/artisan")) {
     if (!token) {
@@ -83,5 +96,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/artisan/:path*", "/buyer/:path*"],
+  matcher: ["/admin/:path*", "/dashboard/:path*", "/artisan/:path*", "/buyer/:path*"],
 };

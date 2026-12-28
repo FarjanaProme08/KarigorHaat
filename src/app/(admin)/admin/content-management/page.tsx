@@ -1041,7 +1041,7 @@ export default function ContentManagementPage() {
                 </p>
                 <Button
                   onClick={openCreate}
-                  className="bg-purple-600 hover:bg-purple-700 text-white"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" /> Create Block
                 </Button>

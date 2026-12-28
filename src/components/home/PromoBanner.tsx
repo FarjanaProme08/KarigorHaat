@@ -16,7 +16,7 @@ export default function PromoBanner({ block }: PromoBannerProps) {
 
   if (!slide) return null;
 
-  const bgColor = config.backgroundColor || "#059669";
+  const bgColor = config.backgroundColor || "#312e81";
   const textColor = config.textColor || "#ffffff";
   const layout = config.layoutVariant || "contained";
 

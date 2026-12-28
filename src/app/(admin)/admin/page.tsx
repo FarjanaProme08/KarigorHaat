@@ -240,7 +240,7 @@ export default function AdminDashboardPage() {
           change={data?.stats.revenue.change}
           icon={CreditCard}
           href="/admin/payments"
-          color="bg-purple-500"
+          color="bg-indigo-500"
           loading={loading}
         />
         <StatCard
@@ -274,11 +274,11 @@ export default function AdminDashboardPage() {
                 href={action.href}
                 className="flex items-center gap-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/60 transition-colors group border border-transparent hover:border-border"
               >
-                <Icon className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+                <Icon className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                 <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground">
                   {action.label}
                 </span>
-                <ArrowRight className="h-4 w-4 text-muted-foreground/50 ml-auto group-hover:text-purple-600 dark:group-hover:text-purple-400" />
+                <ArrowRight className="h-4 w-4 text-muted-foreground/50 ml-auto group-hover:text-indigo-600 dark:group-hover:text-indigo-400" />
               </Link>
             );
           })}
@@ -297,8 +297,8 @@ export default function AdminDashboardPage() {
                 <AreaChart data={data?.charts?.revenue || []}>
                   <defs>
                     <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="text-border" vertical={false} />
@@ -331,7 +331,7 @@ export default function AdminDashboardPage() {
                   <Area
                     type="monotone"
                     dataKey="amount"
-                    stroke="#8b5cf6"
+                    stroke="#4f46e5"
                     strokeWidth={2}
                     fillOpacity={1}
                     fill="url(#colorRevenue)"
@@ -432,7 +432,7 @@ export default function AdminDashboardPage() {
                   count={data?.pending.customOrders || 0}
                   href="/admin/custom-orders"
                   icon={FileText}
-                  color="bg-purple-500"
+                  color="bg-indigo-500"
                 />
 
                 {!data?.pending.kyc &&
@@ -489,7 +489,7 @@ export default function AdminDashboardPage() {
             )}
             <Link
               href="/admin/users"
-              className="flex items-center justify-center gap-2 text-sm text-purple-600 dark:text-purple-400 hover:underline pt-2"
+              className="flex items-center justify-center gap-2 text-sm text-indigo-600 dark:text-indigo-400 hover:underline pt-2"
             >
               View all users <ArrowRight className="h-4 w-4" />
             </Link>

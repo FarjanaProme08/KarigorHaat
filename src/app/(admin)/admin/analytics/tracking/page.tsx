@@ -258,8 +258,8 @@ export default function TrackingAnalyticsPage() {
             <CardTitle className="text-sm font-medium text-slate-400">
               Products Sold
             </CardTitle>
-            <div className="h-10 w-10 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
-              <ShoppingBag className="h-5 w-5 text-purple-400" />
+            <div className="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+              <ShoppingBag className="h-5 w-5 text-indigo-400" />
             </div>
           </CardHeader>
           <CardContent>

@@ -228,7 +228,7 @@ function SettingsPage() {
                                                 setSettings({ ...settings, bannerImages: newBanners });
                                             }}
                                             placeholder="Image URL"
-                                            className="bg-background border-border hover:border-muted-foreground/30 focus-visible:border-purple-500 focus-visible:ring-1 focus-visible:ring-purple-500 transition-colors text-foreground flex-1"
+                                            className="bg-background border-border hover:border-muted-foreground/30 focus-visible:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-500 transition-colors text-foreground flex-1"
                                         />
                                         <Input
                                             value={banner.link || ""}
@@ -238,7 +238,7 @@ function SettingsPage() {
                                                 setSettings({ ...settings, bannerImages: newBanners });
                                             }}
                                             placeholder="Link (Optional)"
-                                            className="bg-background border-border hover:border-muted-foreground/30 focus-visible:border-purple-500 focus-visible:ring-1 focus-visible:ring-purple-500 transition-colors text-foreground flex-1"
+                                            className="bg-background border-border hover:border-muted-foreground/30 focus-visible:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-500 transition-colors text-foreground flex-1"
                                         />
                                         <Button
                                             variant="destructive"

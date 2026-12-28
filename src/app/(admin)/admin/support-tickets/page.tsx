@@ -104,7 +104,7 @@ interface TicketsData {
 
 const STATUS_CONFIG: Record<string, { color: string; icon: any }> = {
   OPEN: { color: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400", icon: AlertCircle },
-  IN_PROGRESS: { color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400", icon: Clock },
+  IN_PROGRESS: { color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400", icon: Clock },
   ON_HOLD: { color: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400", icon: Clock },
   RESOLVED: { color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400", icon: CheckCircle2 },
   CLOSED: { color: "bg-muted text-muted-foreground dark:bg-muted/50 dark:text-muted-foreground", icon: XCircle },
@@ -533,7 +533,7 @@ function SupportTicketsPage() {
                       <td className="px-4 py-3">
                         {ticket.assignedToId ? (
                           <div className="flex items-center gap-2">
-                            <div className="h-6 w-6 rounded-full bg-purple-600 flex items-center justify-center text-[10px] text-white font-semibold shrink-0">
+                            <div className="h-6 w-6 rounded-full bg-indigo-600 flex items-center justify-center text-[10px] text-white font-semibold shrink-0">
                               {ticket.assignedToId.firstName?.[0]}
                               {ticket.assignedToId.lastName?.[0]}
                             </div>

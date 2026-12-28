@@ -149,7 +149,7 @@ export default function UserAnalyticsPage() {
     if (loading) {
         return (
             <div className="flex items-center justify-center min-h-[400px]">
-                <Loader2 className="h-8 w-8 animate-spin text-purple-500" />
+                <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
             </div>
         );
     }
@@ -183,7 +183,7 @@ export default function UserAnalyticsPage() {
                             key={opt.value}
                             onClick={() => setRange(opt.value)}
                             className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${range === opt.value
-                                ? "bg-purple-500/20 text-purple-400 shadow-sm"
+                                ? "bg-indigo-500/20 text-indigo-400 shadow-sm"
                                 : "text-slate-400 hover:text-white"
                                 }`}
                         >
@@ -196,18 +196,18 @@ export default function UserAnalyticsPage() {
             {/* Product Analytics Banner */}
             <Link
                 href="/admin/analytics/tracking"
-                className="flex items-center justify-between px-5 py-4 rounded-xl bg-purple-500/10 border border-purple-500/20 hover:bg-purple-500/20 transition-colors group"
+                className="flex items-center justify-between px-5 py-4 rounded-xl bg-indigo-500/10 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors group"
             >
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                        <Activity className="h-5 w-5 text-purple-400" />
+                    <div className="h-10 w-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                        <Activity className="h-5 w-5 text-indigo-400" />
                     </div>
                     <div>
                         <p className="text-sm font-semibold text-white">Product &amp; Behavior Analytics</p>
                         <p className="text-xs text-slate-400">Most viewed products, top searches, purchase trends &amp; more</p>
                     </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-purple-400 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="h-4 w-4 text-indigo-400 group-hover:translate-x-1 transition-transform" />
             </Link>
 
             {/* KPI Cards */}
@@ -216,8 +216,8 @@ export default function UserAnalyticsPage() {
                     label="Total Users"
                     value={data.totalUsers}
                     icon={Users}
-                    iconColor="text-purple-400"
-                    bgColor="bg-purple-500/10"
+                    iconColor="text-indigo-400"
+                    bgColor="bg-indigo-500/10"
                 />
                 <KpiCard
                     label="Active Users"
@@ -468,8 +468,8 @@ export default function UserAnalyticsPage() {
                             icon={Mail}
                             verified={data.verificationStats.emailVerified}
                             total={data.totalUsers}
-                            color="bg-purple-500"
-                            trackColor="bg-purple-500/20"
+                            color="bg-indigo-500"
+                            trackColor="bg-indigo-500/20"
                         />
                         <VerificationBar
                             label="Mobile Verified"

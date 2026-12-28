@@ -125,7 +125,7 @@ interface Order {
 const ORDER_STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }> = {
     PENDING: { color: "bg-amber-500/10 text-amber-500", icon: Clock, label: "Pending" },
     PROCESSING: { color: "bg-blue-500/10 text-blue-500", icon: Clock, label: "Processing" },
-    SHIPPED: { color: "bg-purple-500/10 text-purple-500", icon: Package, label: "Shipped" },
+    SHIPPED: { color: "bg-indigo-500/10 text-indigo-500", icon: Package, label: "Shipped" },
     DELIVERED: { color: "bg-indigo-500/10 text-indigo-500", icon: CheckCircle2, label: "Delivered" },
     CANCELED: { color: "bg-red-500/10 text-red-500", icon: XCircle, label: "Canceled" },
 };
@@ -146,7 +146,7 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 const ROLE_COLORS: Record<string, string> = {
-    ADMIN: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
+    ADMIN: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     ARTISAN: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
     BUYER: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     COURIER_PARTNER: "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
@@ -446,7 +446,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
     if (loading) {
         return (
             <div className="flex items-center justify-center min-h-[60vh]">
-                <Loader2 className="h-8 w-8 animate-spin text-purple-500" />
+                <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
             </div>
         );
     }
@@ -519,7 +519,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                 <Card className="bg-card border-border">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">Total Orders</CardTitle>
-                        <ShoppingBag className="h-4 w-4 text-purple-400" />
+                        <ShoppingBag className="h-4 w-4 text-indigo-400" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold text-foreground">{user.stats?.totalOrders || 0}</div>
@@ -713,7 +713,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                         <div className="space-y-2">
                                             <p className="text-sm text-slate-400 font-medium">NID Front</p>
                                             <a href={user.nidInfo.frontImage.url} target="_blank" rel="noopener noreferrer" className="block group">
-                                                <img src={user.nidInfo.frontImage.url} alt="NID Front" className="w-full h-48 object-cover rounded-lg border border-slate-700 group-hover:border-purple-500 transition-colors" />
+                                                <img src={user.nidInfo.frontImage.url} alt="NID Front" className="w-full h-48 object-cover rounded-lg border border-slate-700 group-hover:border-indigo-500 transition-colors" />
                                             </a>
                                         </div>
                                     )}
@@ -721,7 +721,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                         <div className="space-y-2">
                                             <p className="text-sm text-slate-400 font-medium">NID Back</p>
                                             <a href={user.nidInfo.backImage.url} target="_blank" rel="noopener noreferrer" className="block group">
-                                                <img src={user.nidInfo.backImage.url} alt="NID Back" className="w-full h-48 object-cover rounded-lg border border-slate-700 group-hover:border-purple-500 transition-colors" />
+                                                <img src={user.nidInfo.backImage.url} alt="NID Back" className="w-full h-48 object-cover rounded-lg border border-slate-700 group-hover:border-indigo-500 transition-colors" />
                                             </a>
                                         </div>
                                     )}
@@ -756,7 +756,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                     <Card className="bg-slate-800/50 border-slate-700">
                         <CardHeader>
                             <CardTitle className="text-white flex items-center gap-2">
-                                <FileText className="h-5 w-5 text-purple-400" />
+                                <FileText className="h-5 w-5 text-indigo-400" />
                                 {user.nidInfo ? "Update KYC Data" : "Add KYC Manually"}
                             </CardTitle>
                             <CardDescription>
@@ -798,7 +798,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                 <Button
                                     onClick={handleKycSubmit}
                                     disabled={actionLoading === "kyc" || !kycForm.nidNumber.trim()}
-                                    className="bg-purple-600 hover:bg-purple-700 text-white"
+                                    className="bg-indigo-600 hover:bg-indigo-700 text-white"
                                 >
                                     {actionLoading === "kyc" ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
                                     {user.nidInfo ? "Update KYC" : "Add KYC"}
@@ -814,7 +814,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                     <Card className="bg-slate-800/50 border-slate-700">
                         <CardHeader>
                             <CardTitle className="text-white flex items-center gap-2">
-                                <Key className="h-5 w-5 text-purple-400" />
+                                <Key className="h-5 w-5 text-indigo-400" />
                                 Password Management
                             </CardTitle>
                             <CardDescription>
@@ -869,7 +869,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                     <Card className="bg-slate-800/50 border-slate-700">
                         <CardHeader>
                             <CardTitle className="text-white flex items-center gap-2">
-                                <MessageSquare className="h-5 w-5 text-purple-400" />
+                                <MessageSquare className="h-5 w-5 text-indigo-400" />
                                 Email Communication
                             </CardTitle>
                             <CardDescription>
@@ -884,7 +884,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                 <Button
                                     onClick={() => setShowEmailDialog(true)}
                                     disabled={!user.email}
-                                    className="bg-purple-600 hover:bg-purple-700 text-white"
+                                    className="bg-indigo-600 hover:bg-indigo-700 text-white"
                                 >
                                     <MessageSquare className="h-4 w-4 mr-2" />
                                     Compose Email
@@ -900,7 +900,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                     <Card className="bg-slate-800/50 border-slate-700">
                         <CardHeader>
                             <CardTitle className="text-white flex items-center gap-2">
-                                <Shield className="h-5 w-5 text-purple-400" />
+                                <Shield className="h-5 w-5 text-indigo-400" />
                                 Quick Actions
                             </CardTitle>
                         </CardHeader>
@@ -966,7 +966,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                                         <ShoppingBag className="h-5 w-5 text-slate-400" />
                                                     </div>
                                                     <div>
-                                                        <Link href={`/admin/orders/${order._id}`} className="font-medium text-white hover:text-purple-400 transition-colors">
+                                                        <Link href={`/admin/orders/${order._id}`} className="font-medium text-white hover:text-indigo-400 transition-colors">
                                                             {order.code}
                                                         </Link>
                                                         <p className="text-sm text-slate-400">
@@ -1052,7 +1052,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                                 setTempPassword("");
                                 setShowTempPassword(false);
                             }}
-                            className="bg-purple-600 hover:bg-purple-700 text-white"
+                            className="bg-indigo-600 hover:bg-indigo-700 text-white"
                         >
                             <Copy className="h-4 w-4 mr-2" />
                             Copy & Close
@@ -1066,7 +1066,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                 <DialogContent className="bg-slate-800 border-slate-700 max-w-lg">
                     <DialogHeader>
                         <DialogTitle className="text-white flex items-center gap-2">
-                            <MessageSquare className="h-5 w-5 text-purple-400" />
+                            <MessageSquare className="h-5 w-5 text-indigo-400" />
                             Send Custom Email
                         </DialogTitle>
                         <DialogDescription className="text-slate-400">
@@ -1105,7 +1105,7 @@ export default function AdminUserDetailsPage({ params }: { params: Promise<{ id:
                         <Button
                             onClick={handleSendCustomEmail}
                             disabled={actionLoading === "email" || !emailForm.subject.trim() || !emailForm.body.trim()}
-                            className="bg-purple-600 hover:bg-purple-700 text-white"
+                            className="bg-indigo-600 hover:bg-indigo-700 text-white"
                         >
                             {actionLoading === "email" ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
                             Send Email

@@ -19,6 +19,16 @@ import {
     Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
 import {
     Select,
     SelectContent,
@@ -42,6 +52,8 @@ interface Payment {
     mfsProvider?: string;
     payerId?: { firstName: string; lastName: string; email: string };
     gatewayPaymentId?: string;
+    isRefund?: boolean;
+    refundedPaymentId?: string;
     createdAt: string;
 }
 
@@ -61,10 +73,11 @@ interface PaymentsData {
 // ============================================================================
 
 const STATUS_CONFIG: Record<string, { color: string; icon: any; label: string }> = {
+    PAID: { color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400", icon: CheckCircle2, label: "Paid" },
     PENDING: { color: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400", icon: Clock, label: "Pending" },
     CAPTURED: { color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400", icon: CheckCircle2, label: "Captured" },
     FAILED: { color: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400", icon: XCircle, label: "Failed" },
-    REFUNDED: { color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400", icon: RotateCcw, label: "Refunded" },
+    REFUNDED: { color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400", icon: RotateCcw, label: "Refunded" },
 };
 
 // ============================================================================
@@ -77,6 +90,10 @@ function PaymentsPage() {
 
     const [data, setData] = useState<PaymentsData | null>(null);
     const [loading, setLoading] = useState(true);
+    const [refundTarget, setRefundTarget] = useState<Payment | null>(null);
+    const [refundAmount, setRefundAmount] = useState("");
+    const [refundReason, setRefundReason] = useState("");
+    const [refunding, setRefunding] = useState(false);
 
     // Fetch payments
     const fetchPayments = useCallback(async () => {
@@ -134,6 +151,74 @@ function PaymentsPage() {
         }).format(amount);
     };
 
+    const handleExportCsv = () => {
+        if (!data?.payments.length) {
+            toast.error("No payments available to export");
+            return;
+        }
+        const headers = ["Transaction ID", "Payer", "Email", "Amount", "Currency", "Method", "Status", "Date"];
+        const rows = data.payments.map((p) => [
+            p.gatewayPaymentId || p._id,
+            p.payerId ? `${p.payerId.firstName} ${p.payerId.lastName}` : "Guest / Unknown",
+            p.payerId?.email || "",
+            String(p.amount.amount),
+            p.amount.currency || "BDT",
+            p.mfsProvider || p.gateway,
+            p.status,
+            new Date(p.createdAt).toISOString(),
+        ]);
+        const csv = [headers, ...rows]
+            .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+            .join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `karigorhaat-payments-${new Date().toISOString().slice(0, 10)}.csv`;
+        link.click();
+        URL.revokeObjectURL(url);
+        toast.success("Payments exported to CSV");
+    };
+
+    const openRefundModal = (payment: Payment) => {
+        setRefundTarget(payment);
+        setRefundAmount(String(payment.amount.amount));
+        setRefundReason("");
+    };
+
+    const handleRefund = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!refundTarget) return;
+        const parsedAmount = Number(refundAmount);
+        if (!Number.isFinite(parsedAmount) || parsedAmount <= 0 || parsedAmount > refundTarget.amount.amount) {
+            toast.error(`Enter a valid amount up to ${refundTarget.amount.amount}`);
+            return;
+        }
+        setRefunding(true);
+        try {
+            const res = await fetch("/api/payment/refund", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    paymentId: refundTarget._id,
+                    refundAmount: parsedAmount,
+                    refundReason: refundReason.trim() || "Admin initiated refund",
+                }),
+            });
+            const json = await res.json();
+            if (!res.ok) {
+                throw new Error(json.error || json.message || "Refund failed");
+            }
+            toast.success("Refund initiated successfully");
+            setRefundTarget(null);
+            await fetchPayments();
+        } catch (err: any) {
+            toast.error(err.message || "Failed to process refund");
+        } finally {
+            setRefunding(false);
+        }
+    };
+
     return (
         <div className="space-y-6">
             {/* Header */}
@@ -179,6 +264,7 @@ function PaymentsPage() {
                         </SelectTrigger>
                         <SelectContent className="bg-card border-border text-foreground">
                             <SelectItem value="all">All Statuses</SelectItem>
+                            <SelectItem value="PAID">Paid</SelectItem>
                             <SelectItem value="CAPTURED">Captured</SelectItem>
                             <SelectItem value="PENDING">Pending</SelectItem>
                             <SelectItem value="FAILED">Failed</SelectItem>
@@ -213,7 +299,12 @@ function PaymentsPage() {
                         </Button>
                     )}
 
-                    <Button variant="outline" className="ml-auto border-border bg-background text-foreground hover:bg-muted transition-colors">
+                    <Button
+                        variant="outline"
+                        onClick={handleExportCsv}
+                        disabled={!data?.payments.length}
+                        className="ml-auto border-border bg-background text-foreground hover:bg-muted transition-colors"
+                    >
                         <Download className="h-4 w-4 mr-2" />
                         Export
                     </Button>
@@ -265,6 +356,9 @@ function PaymentsPage() {
                                     </th>
                                     <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                         Date
+                                    </th>
+                                    <th className="text-right px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                                        Actions
                                     </th>
                                 </tr>
                             </thead>
@@ -324,6 +418,21 @@ function PaymentsPage() {
                                                     {new Date(payment.createdAt).toLocaleDateString()}
                                                 </div>
                                             </td>
+                                            <td className="px-4 py-3 text-right">
+                                                {payment.status === "PAID" && !payment.isRefund && !payment.refundedPaymentId ? (
+                                                    <Button
+                                                        variant="outline"
+                                                        size="sm"
+                                                        onClick={() => openRefundModal(payment)}
+                                                        className="border-orange-500/30 text-orange-600 hover:bg-orange-500/10"
+                                                    >
+                                                        <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
+                                                        Refund
+                                                    </Button>
+                                                ) : (
+                                                    <span className="text-xs text-muted-foreground">-</span>
+                                                )}
+                                            </td>
                                         </tr>
                                     );
                                 })}
@@ -361,6 +470,71 @@ function PaymentsPage() {
                     </div>
                 )}
             </div>
+
+            <Dialog open={!!refundTarget} onOpenChange={(open) => !open && setRefundTarget(null)}>
+                <DialogContent className="bg-card border-border text-foreground sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle>Issue Payment Refund</DialogTitle>
+                        <DialogDescription>
+                            Refund transaction{" "}
+                            <span className="font-mono text-xs text-foreground">
+                                {refundTarget?.gatewayPaymentId || refundTarget?._id}
+                            </span>
+                        </DialogDescription>
+                    </DialogHeader>
+                    <form onSubmit={handleRefund} className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="refundAmount">
+                                Refund Amount ({refundTarget?.amount.currency || "BDT"})
+                            </Label>
+                            <Input
+                                id="refundAmount"
+                                type="number"
+                                step="0.01"
+                                min="1"
+                                max={refundTarget?.amount.amount}
+                                value={refundAmount}
+                                onChange={(e) => setRefundAmount(e.target.value)}
+                                required
+                            />
+                            <p className="text-xs text-muted-foreground">
+                                Max refundable:{" "}
+                                {refundTarget
+                                    ? formatCurrency(refundTarget.amount.amount, refundTarget.amount.currency)
+                                    : ""}
+                            </p>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="refundReason">Reason</Label>
+                            <Input
+                                id="refundReason"
+                                placeholder="e.g. Buyer requested cancellation"
+                                value={refundReason}
+                                onChange={(e) => setRefundReason(e.target.value)}
+                                required
+                            />
+                        </div>
+                        <DialogFooter>
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                onClick={() => setRefundTarget(null)}
+                                disabled={refunding}
+                            >
+                                Cancel
+                            </Button>
+                            <Button
+                                type="submit"
+                                disabled={refunding}
+                                className="bg-orange-600 hover:bg-orange-700 text-white"
+                            >
+                                {refunding && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
+                                Confirm Refund
+                            </Button>
+                        </DialogFooter>
+                    </form>
+                </DialogContent>
+            </Dialog>
         </div>
     );
 }
@@ -371,7 +545,7 @@ export default function PaymentsPageWrapper() {
         <Suspense
             fallback={
                 <div className="flex items-center justify-center min-h-screen">
-                    <div className="animate-spin h-8 w-8 border-4 border-purple-500 border-t-transparent rounded-full" />
+                    <div className="animate-spin h-8 w-8 border-4 border-indigo-500 border-t-transparent rounded-full" />
                 </div>
             }
         >

@@ -16,6 +16,7 @@ import {
     Receipt,
 } from "lucide-react";
 import { toast } from "sonner";
+import { calculatePlatformFee, type CommissionTier } from "@/lib/commission";
 
 interface PayoutOrder {
     orderId: string;
@@ -32,6 +33,8 @@ interface Payout {
     totalEarnings: { amount: number };
     totalPlatformFee: { amount: number };
     netAmount: { amount: number };
+    commissionTier?: CommissionTier;
+    artisanId?: { commissionTier?: CommissionTier };
     status: string;
     requestedAt?: string;
     completedAt?: string;
@@ -121,6 +124,28 @@ export default function ArtisanEarningsPage() {
         .filter((p) => p.status === "COMPLETED")
         .reduce((acc, p) => acc + p.netAmount.amount, 0);
 
+    const resolvePayoutTier = (payout: Payout): CommissionTier => {
+        const explicitTier =
+            payout.commissionTier ||
+            payout.artisanId?.commissionTier ||
+            (session?.user as { commissionTier?: CommissionTier } | undefined)?.commissionTier;
+        if (explicitTier === "women_subsidized" || explicitTier === "standard") {
+            return explicitTier;
+        }
+        if (
+            payout.totalEarnings.amount > 0 &&
+            payout.totalPlatformFee.amount / payout.totalEarnings.amount <= 0.06
+        ) {
+            return "women_subsidized";
+        }
+        return "standard";
+    };
+
+    const isSubsidizedArtisan =
+        (session?.user as { commissionTier?: CommissionTier } | undefined)?.commissionTier ===
+            "women_subsidized" ||
+        payouts.some((p) => resolvePayoutTier(p) === "women_subsidized");
+
     if (status === "loading" || loading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
@@ -176,7 +201,9 @@ export default function ArtisanEarningsPage() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-muted-foreground text-sm">Platform Fee</p>
-                                    <p className="text-2xl font-bold text-foreground mt-1">10%</p>
+                                    <p className="text-2xl font-bold text-foreground mt-1">
+                                        {isSubsidizedArtisan ? "5% Women Artisan Discount" : "10%"}
+                                    </p>
                                     <p className="text-muted-foreground text-sm mt-2">Deducted on payout</p>
                                 </div>
                                 <Receipt className="h-12 w-12 text-muted-foreground/20" />
@@ -232,6 +259,21 @@ export default function ArtisanEarningsPage() {
                             <div className="space-y-4">
                                 {payouts.map((payout) => {
                                     const statusConfig = getStatusConfig(payout.status);
+                                    const tier = resolvePayoutTier(payout);
+                                    const grossPrice = payout.totalEarnings.amount;
+                                    const calculated = calculatePlatformFee(Math.max(0, grossPrice), tier);
+                                    const feeAmount =
+                                        payout.totalPlatformFee?.amount !== undefined && !payout.commissionTier
+                                            ? payout.totalPlatformFee.amount
+                                            : calculated.feeAmount;
+                                    const netPayout =
+                                        payout.netAmount?.amount !== undefined && !payout.commissionTier
+                                            ? payout.netAmount.amount
+                                            : calculated.netPayout;
+                                    const feeLabel =
+                                        tier === "women_subsidized"
+                                            ? "5% Women Artisan Discount"
+                                            : "10%";
                                     return (
                                         <div
                                             key={payout._id}
@@ -247,22 +289,22 @@ export default function ArtisanEarningsPage() {
                                                     {statusConfig.label}
                                                 </Badge>
                                                 <span className="text-lg font-bold text-amber-600 dark:text-amber-400">
-                                                    ৳{payout.netAmount.amount.toLocaleString()}
+                                                    ৳{netPayout.toLocaleString()}
                                                 </span>
                                             </div>
 
                                             <div className="text-sm text-muted-foreground space-y-1">
                                                 <div className="flex justify-between">
-                                                    <span>Total Earnings</span>
-                                                    <span className="text-foreground">৳{payout.totalEarnings.amount.toLocaleString()}</span>
+                                                    <span>Gross Price</span>
+                                                    <span className="text-foreground">৳{grossPrice.toLocaleString()}</span>
                                                 </div>
                                                 <div className="flex justify-between text-red-600 dark:text-red-400">
-                                                    <span>Platform Fee (10%)</span>
-                                                    <span>-৳{payout.totalPlatformFee.amount.toLocaleString()}</span>
+                                                    <span>Platform Fee ({feeLabel})</span>
+                                                    <span>-৳{feeAmount.toLocaleString()}</span>
                                                 </div>
                                                 <div className="flex justify-between font-medium pt-1 border-t border-border">
                                                     <span className="text-foreground">Net Payout</span>
-                                                    <span className="text-foreground">৳{payout.netAmount.amount.toLocaleString()}</span>
+                                                    <span className="text-foreground">৳{netPayout.toLocaleString()}</span>
                                                 </div>
                                             </div>
 

@@ -809,7 +809,7 @@ function KycVerificationPage() {
             <Button
               onClick={handleManualKycSubmit}
               disabled={actionLoading === "manual" || !selectedUser || !manualKycForm.nidNumber.trim()}
-              className="bg-purple-600 hover:bg-purple-700 text-white"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white"
             >
               {actionLoading === "manual" ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <UserPlus className="h-4 w-4 mr-2" />}
               Add KYC
@@ -827,7 +827,7 @@ export default function KycVerificationPageWrapper() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center min-h-screen">
-          <div className="animate-spin h-8 w-8 border-4 border-purple-500 border-t-transparent rounded-full" />
+          <div className="animate-spin h-8 w-8 border-4 border-indigo-500 border-t-transparent rounded-full" />
         </div>
       }
     >

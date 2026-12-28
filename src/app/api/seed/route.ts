@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
 <style>
   .sp-mission { padding: 80px 24px; }
   .sp-mission__inner { max-width: 1120px; margin: auto; text-align: center; }
-  .sp-mission__tag { color: #059669; font-weight: 500; margin-bottom: 16px; letter-spacing: 0.05em; }
+  .sp-mission__tag { color: #4f46e5; font-weight: 500; margin-bottom: 16px; letter-spacing: 0.05em; }
   .sp-mission__title { font-size: 2.5rem; font-weight: 700; margin-bottom: 24px; color: #111827; line-height: 1.2; }
   .sp-mission__desc { color: #4b5563; max-width: 640px; margin: auto; font-size: 1.125rem; }
   @media (max-width: 768px) {
@@ -109,12 +109,12 @@ export async function GET(req: NextRequest) {
   .sp-features__grid { max-width: 1120px; margin: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 64px; align-items: center; }
   .sp-features__img { position: relative; height: 384px; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
   .sp-features__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .sp-features__tag { color: #059669; font-weight: 500; margin-bottom: 16px; }
+  .sp-features__tag { color: #4f46e5; font-weight: 500; margin-bottom: 16px; }
   .sp-features__title { font-size: 1.875rem; font-weight: 700; margin-bottom: 16px; color: #111827; }
   .sp-features__desc { color: #4b5563; margin-bottom: 24px; font-size: 1.125rem; }
   .sp-features__links { display: flex; gap: 16px; }
   .sp-features__links a { text-decoration: none; }
-  .sp-features__links a:first-child { color: #059669; font-weight: 500; }
+  .sp-features__links a:first-child { color: #4f46e5; font-weight: 500; }
   .sp-features__links a:last-child { color: #9ca3af; }
   @media (max-width: 768px) {
     .sp-features { padding: 48px 16px; }
@@ -188,7 +188,7 @@ export async function GET(req: NextRequest) {
 <style>
   .sp-impact { padding: 80px 24px; }
   .sp-impact__header { max-width: 1120px; margin: 0 auto 64px; text-align: center; }
-  .sp-impact__tag { color: #059669; font-weight: 500; margin-bottom: 16px; letter-spacing: 0.05em; }
+  .sp-impact__tag { color: #4f46e5; font-weight: 500; margin-bottom: 16px; letter-spacing: 0.05em; }
   .sp-impact__title { font-size: 2.5rem; font-weight: 700; margin-bottom: 24px; color: #111827; line-height: 1.2; }
   .sp-impact__desc { color: #4b5563; max-width: 640px; margin: auto; font-size: 1.125rem; }
   .sp-impact__cards { max-width: 960px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
@@ -213,7 +213,7 @@ export async function GET(req: NextRequest) {
 <section class="sp-impact">
   <div class="sp-impact__header">
     <p class="sp-impact__tag">IMPACT</p>
-    <h2 class="sp-impact__title">Empowering rural women<br/>through digital craft</h2>
+    <h2 class="sp-impact__title">Empowering skilled artisans<br/>through digital craft</h2>
     <p class="sp-impact__desc">Our platform is changing lives by connecting traditional artisans with global opportunities</p>
   </div>
   <div class="sp-impact__cards">
@@ -225,7 +225,7 @@ export async function GET(req: NextRequest) {
     <div class="sp-impact__card sp-impact__card--yellow">
       <div class="sp-impact__icon"></div>
       <h3>Fostering independence</h3>
-      <p>Creating sustainable income streams for women entrepreneurs</p>
+      <p>Creating sustainable income streams for male and female artisan entrepreneurs</p>
     </div>
     <div class="sp-impact__card sp-impact__card--pink">
       <div class="sp-impact__icon"></div>
@@ -249,20 +249,20 @@ export async function GET(req: NextRequest) {
         config: {
           htmlContent: `
 <style>
-  .sp-hiw { padding: 80px 24px; background: linear-gradient(180deg, #ecfdf5, #ffffff); }
+  .sp-hiw { padding: 80px 24px; background: linear-gradient(180deg, #eef2ff, #ffffff); }
   .sp-hiw__inner { max-width: 1120px; margin: auto; }
   .sp-hiw__header { text-align: center; margin-bottom: 64px; }
-  .sp-hiw__tag { color: #059669; font-weight: 500; margin-bottom: 16px; letter-spacing: 0.05em; }
+  .sp-hiw__tag { color: #4f46e5; font-weight: 500; margin-bottom: 16px; letter-spacing: 0.05em; }
   .sp-hiw__title { font-size: 2.5rem; font-weight: 700; margin-bottom: 24px; color: #111827; }
   .sp-hiw__desc { color: #4b5563; max-width: 640px; margin: auto; font-size: 1.125rem; }
   .sp-hiw__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 64px; align-items: center; }
   .sp-hiw__steps { display: flex; flex-direction: column; gap: 32px; }
   .sp-hiw__step { display: flex; gap: 16px; align-items: flex-start; }
-  .sp-hiw__num { flex-shrink: 0; width: 48px; height: 48px; background: #10b981; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .sp-hiw__num { flex-shrink: 0; width: 48px; height: 48px; background: #4f46e5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
   .sp-hiw__step h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: #111827; }
   .sp-hiw__step p { color: #4b5563; }
-  .sp-hiw__cta { display: inline-block; margin-top: 32px; background: #10b981; color: white; padding: 12px 32px; border-radius: 9999px; font-weight: 500; text-decoration: none; }
-  .sp-hiw__cta:hover { background: #059669; }
+  .sp-hiw__cta { display: inline-block; margin-top: 32px; background: linear-gradient(90deg, #4f46e5, #ea580c); color: white; padding: 12px 32px; border-radius: 9999px; font-weight: 500; text-decoration: none; }
+  .sp-hiw__cta:hover { background: linear-gradient(90deg, #4338ca, #c2410c); }
   .sp-hiw__img { position: relative; height: 384px; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
   .sp-hiw__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   @media (max-width: 768px) {
@@ -363,8 +363,8 @@ export async function GET(req: NextRequest) {
         <div class="sp-test__author">
           <div class="sp-test__avatar"></div>
           <div>
-            <p class="sp-test__name">Priya Sharma</p>
-            <p class="sp-test__role">Textile Artisan</p>
+            <p class="sp-test__name">Rafiqul Islam</p>
+            <p class="sp-test__role">Pottery & Terracotta Artisan</p>
           </div>
         </div>
       </div>
@@ -374,7 +374,7 @@ export async function GET(req: NextRequest) {
         <div class="sp-test__author">
           <div class="sp-test__avatar"></div>
           <div>
-            <p class="sp-test__name">Anika Rahman</p>
+            <p class="sp-test__name">Tanvir Ahmed</p>
             <p class="sp-test__role">Customer</p>
           </div>
         </div>
@@ -385,8 +385,8 @@ export async function GET(req: NextRequest) {
         <div class="sp-test__author">
           <div class="sp-test__avatar"></div>
           <div>
-            <p class="sp-test__name">Fatima Begum</p>
-            <p class="sp-test__role">Pottery Artisan</p>
+            <p class="sp-test__name">Shamima Akter</p>
+            <p class="sp-test__role">Jamdani & Handloom Artisan</p>
           </div>
         </div>
       </div>
@@ -405,7 +405,7 @@ export async function GET(req: NextRequest) {
         isActive: true,
         sortOrder: 6,
         config: {
-          backgroundColor: "#14532d",
+          backgroundColor: "#312e81",
           textColor: "#ffffff",
           layoutVariant: "contained",
           slides: [

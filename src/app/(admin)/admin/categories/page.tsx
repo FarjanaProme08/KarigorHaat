@@ -44,7 +44,7 @@ const TABS: { type: CategoryType; label: string; icon: React.ReactNode; color: s
 const TAB_COLORS: Record<CategoryType, { active: string; btn: string }> = {
   PRODUCT: { active: "border-indigo-500 text-indigo-400", btn: "bg-indigo-500 hover:bg-indigo-600 shadow-indigo-500/20" },
   ARTISAN: { active: "border-blue-500 text-blue-400", btn: "bg-blue-500 hover:bg-blue-600 shadow-blue-500/20" },
-  GIG: { active: "border-purple-500 text-purple-400", btn: "bg-purple-500 hover:bg-purple-600 shadow-purple-500/20" },
+  GIG: { active: "border-indigo-500 text-indigo-400", btn: "bg-indigo-500 hover:bg-indigo-600 shadow-indigo-500/20" },
 };
 
 interface FormState {

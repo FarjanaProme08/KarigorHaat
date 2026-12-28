@@ -201,7 +201,7 @@ function AdminPortfoliosPage() {
               placeholder="Search by title or artisan name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-slate-900 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             {search && (
               <button
@@ -261,7 +261,7 @@ function AdminPortfoliosPage() {
       <div className="bg-slate-800/50 rounded-xl border border-slate-700 overflow-hidden">
         {loading ? (
           <div className="p-8 flex items-center justify-center">
-            <div className="animate-spin h-8 w-8 border-4 border-purple-500 border-t-transparent rounded-full" />
+            <div className="animate-spin h-8 w-8 border-4 border-indigo-500 border-t-transparent rounded-full" />
           </div>
         ) : data?.portfolios.length === 0 ? (
           <div className="p-8 text-center">
@@ -365,7 +365,7 @@ function AdminPortfoliosPage() {
                     <Link
                       href={`/${portfolio.slug}`}
                       target="_blank"
-                      className="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1"
+                      className="text-indigo-400 hover:text-indigo-300 text-sm flex items-center gap-1"
                     >
                       View <ExternalLink className="h-3.5 w-3.5" />
                     </Link>
@@ -415,7 +415,7 @@ export default function AdminPortfoliosPageWrapper() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center min-h-screen">
-          <div className="animate-spin h-8 w-8 border-4 border-purple-500 border-t-transparent rounded-full" />
+          <div className="animate-spin h-8 w-8 border-4 border-indigo-500 border-t-transparent rounded-full" />
         </div>
       }
     >

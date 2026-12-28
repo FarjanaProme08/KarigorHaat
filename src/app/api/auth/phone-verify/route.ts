@@ -128,11 +128,15 @@ export async function PUT(req: Request) {
     // OTP is valid - delete it
     await OTPModel.deleteOne({ _id: otpRecord._id });
 
-    // Update user's phone verification status
-    await UserModel.updateOne(
-      { mobile: normalizedPhone },
-      { $set: { isMobileVerified: true } }
-    );
+    // Update user's phone verification status (and activate pending accounts)
+    const user = await UserModel.findOne({ mobile: normalizedPhone });
+    if (user) {
+      user.isMobileVerified = true;
+      if (user.status === "PENDING_VERIFICATION") {
+        user.status = "ACTIVE";
+      }
+      await user.save();
+    }
 
     return NextResponse.json(
       {

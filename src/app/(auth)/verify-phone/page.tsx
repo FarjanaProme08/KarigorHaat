@@ -177,8 +177,14 @@ function VerifyPhoneForm() {
 
       toast.success("Phone verified successfully!");
 
-      // Redirect to dashboard after verification
-      router.push("/dashboard");
+      // Redirect artisans to KYC onboarding, otherwise go to dashboard
+      if (role === "artisan" && userId) {
+        router.push(
+          `/kyc-verification?userId=${encodeURIComponent(userId)}&mobile=${encodeURIComponent(phoneNumber)}`
+        );
+      } else {
+        router.push("/dashboard");
+      }
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Verification failed");
       setOtp("");

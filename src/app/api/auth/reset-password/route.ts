@@ -3,6 +3,7 @@ import { dbConnect } from "@/lib/db";
 import { UserModel } from "@/model/User";
 import { OTPModel } from "@/model/OTP";
 import bcrypt from "bcryptjs";
+import { normalizeMobile, validateMobile } from "@/lib/validation";
 import { z } from "zod";
 
 const resetPasswordSchema = z.object({
@@ -18,8 +19,16 @@ export async function POST(req: Request) {
 
     await dbConnect();
 
+    const rawIdentifier = identifier.trim();
+    const isEmail = rawIdentifier.includes("@");
+    const normalizedIdentifier = isEmail
+      ? rawIdentifier.toLowerCase()
+      : validateMobile(rawIdentifier).isValid
+        ? normalizeMobile(rawIdentifier)
+        : rawIdentifier;
+
     const otpRecord = await OTPModel.findOne({
-      identifier,
+      identifier: normalizedIdentifier,
       otp,
       type: "PASSWORD_RESET",
       expiresAt: { $gt: new Date() },
@@ -32,14 +41,17 @@ export async function POST(req: Request) {
       );
     }
 
-    // Determine if identifier is email or phone
-    const isEmail = identifier.includes("@");
     let user;
 
     if (isEmail) {
-      user = await UserModel.findOne({ email: identifier });
+      user = await UserModel.findOne({ email: normalizedIdentifier });
     } else {
-      user = await UserModel.findOne({ mobile: identifier });
+      const localFormat = normalizedIdentifier.startsWith("+880")
+        ? "0" + normalizedIdentifier.slice(4)
+        : normalizedIdentifier;
+      user = await UserModel.findOne({
+        mobile: { $in: [normalizedIdentifier, localFormat, rawIdentifier] },
+      });
     }
 
     if (!user) {

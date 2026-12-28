@@ -47,9 +47,14 @@ export async function GET(request: NextRequest) {
 
         const total = await PaymentModel.countDocuments(query);
 
-        // Calculate total revenue (captured payments)
+        // Calculate total revenue (paid/captured non-refund payments)
         const revenueAgg = await PaymentModel.aggregate([
-            { $match: { status: "CAPTURED" } },
+            {
+                $match: {
+                    status: { $in: ["PAID", "CAPTURED", "COMPLETED"] },
+                    isRefund: { $ne: true },
+                },
+            },
             { $group: { _id: null, total: { $sum: "$amount.amount" } } },
         ]);
         const totalRevenue = revenueAgg[0]?.total || 0;

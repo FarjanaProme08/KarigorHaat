@@ -4,6 +4,7 @@ import { UserModel } from "@/model/User";
 import { OTPModel } from "@/model/OTP";
 import bcrypt from "bcryptjs";
 import { sendVerificationEmail } from "@/lib/email";
+import { sendOTP } from "@/lib/sms";
 import { z } from "zod";
 import {
   validateEmail,
@@ -130,7 +131,6 @@ export async function POST(req: Request) {
       await sendVerificationEmail(email, otp);
     }
 
-    // TODO: Implement SMS OTP for mobile verification
     if (normalizedMobile) {
       await OTPModel.create({
         identifier: normalizedMobile,
@@ -138,7 +138,14 @@ export async function POST(req: Request) {
         type: "PHONE",
         expiresAt,
       });
-      // await sendVerificationSMS(normalizedMobile, otp); // Implement later
+      try {
+        const smsResult = await sendOTP(normalizedMobile, otp);
+        if (!smsResult.success) {
+          console.error("Signup SMS failed:", smsResult.message);
+        }
+      } catch (smsError) {
+        console.error("Signup SMS error:", smsError);
+      }
     }
 
     return NextResponse.json(

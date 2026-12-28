@@ -94,7 +94,13 @@ export async function GET(request: NextRequest) {
     try {
       const { PaymentModel } = await import("@/model/Payment");
       const revenueAgg = await PaymentModel.aggregate([
-        { $match: { status: "CAPTURED", createdAt: { $gte: startOfMonth } } },
+        {
+          $match: {
+            status: { $in: ["PAID", "CAPTURED", "COMPLETED"] },
+            isRefund: { $ne: true },
+            createdAt: { $gte: startOfMonth },
+          },
+        },
         { $group: { _id: null, total: { $sum: "$amount.amount" } } },
       ]);
       revenueThisMonth = revenueAgg[0]?.total || 0;
@@ -102,7 +108,8 @@ export async function GET(request: NextRequest) {
       const revenueLastMonthAgg = await PaymentModel.aggregate([
         {
           $match: {
-            status: "CAPTURED",
+            status: { $in: ["PAID", "CAPTURED", "COMPLETED"] },
+            isRefund: { $ne: true },
             createdAt: { $gte: startOfLastMonth, $lte: endOfLastMonth },
           },
         },
@@ -173,7 +180,8 @@ export async function GET(request: NextRequest) {
       revenueHistory = await PaymentModel.aggregate([
         {
           $match: {
-            status: "CAPTURED",
+            status: { $in: ["PAID", "CAPTURED", "COMPLETED"] },
+            isRefund: { $ne: true },
             createdAt: { $gte: thirtyDaysAgo }
           }
         },

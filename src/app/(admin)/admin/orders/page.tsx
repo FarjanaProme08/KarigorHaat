@@ -101,7 +101,7 @@ const STATUS_CONFIG: Record<
     label: "Processing",
   },
   SHIPPED: {
-    color: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
+    color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
     icon: Truck,
     label: "Shipped",
   },
@@ -356,11 +356,11 @@ export default function AdminOrdersPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                  className="pl-10 bg-background border-border text-foreground placeholder-muted-foreground focus-visible:ring-purple-500"
+                  className="pl-10 bg-background border-border text-foreground placeholder-muted-foreground focus-visible:ring-indigo-500"
                 />
               </div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="w-40 bg-background border-border text-foreground focus:ring-purple-500">
+                <SelectTrigger className="w-40 bg-background border-border text-foreground focus:ring-indigo-500">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent className="bg-card border-border text-foreground">
@@ -373,7 +373,7 @@ export default function AdminOrdersPage() {
                 </SelectContent>
               </Select>
               <Select value={paymentFilter} onValueChange={setPaymentFilter}>
-                <SelectTrigger className="w-40 bg-background border-border text-foreground focus:ring-purple-500">
+                <SelectTrigger className="w-40 bg-background border-border text-foreground focus:ring-indigo-500">
                   <SelectValue placeholder="Payment" />
                 </SelectTrigger>
                 <SelectContent className="bg-card border-border text-foreground">
@@ -387,14 +387,14 @@ export default function AdminOrdersPage() {
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-40 bg-background border-border text-foreground focus-visible:ring-purple-500 scheme-light dark:scheme-dark [&::-webkit-calendar-picker-indicator]:opacity-70 [&::-webkit-calendar-picker-indicator]:hover:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:hover:bg-purple-500/20 [&::-webkit-calendar-picker-indicator]:p-1 [&::-webkit-calendar-picker-indicator]:rounded"
+                  className="w-40 bg-background border-border text-foreground focus-visible:ring-indigo-500 scheme-light dark:scheme-dark [&::-webkit-calendar-picker-indicator]:opacity-70 [&::-webkit-calendar-picker-indicator]:hover:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:hover:bg-indigo-500/20 [&::-webkit-calendar-picker-indicator]:p-1 [&::-webkit-calendar-picker-indicator]:rounded"
                   aria-label="Start date"
                 />
                 <Input
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-40 bg-background border-border text-foreground focus-visible:ring-purple-500 scheme-light dark:scheme-dark [&::-webkit-calendar-picker-indicator]:opacity-70 [&::-webkit-calendar-picker-indicator]:hover:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:hover:bg-purple-500/20 [&::-webkit-calendar-picker-indicator]:p-1 [&::-webkit-calendar-picker-indicator]:rounded"
+                  className="w-40 bg-background border-border text-foreground focus-visible:ring-indigo-500 scheme-light dark:scheme-dark [&::-webkit-calendar-picker-indicator]:opacity-70 [&::-webkit-calendar-picker-indicator]:hover:opacity-100 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:hover:bg-indigo-500/20 [&::-webkit-calendar-picker-indicator]:p-1 [&::-webkit-calendar-picker-indicator]:rounded"
                   aria-label="End date"
                 />
               </div>
@@ -701,7 +701,7 @@ export default function AdminOrdersPage() {
                     }))
                   }
                 >
-                  <SelectTrigger className="bg-background border-border focus:ring-purple-500 text-foreground">
+                  <SelectTrigger className="bg-background border-border focus:ring-indigo-500 text-foreground">
                     <SelectValue placeholder="Keep current" />
                   </SelectTrigger>
                   <SelectContent className="bg-card border-border text-foreground">
@@ -724,7 +724,7 @@ export default function AdminOrdersPage() {
                     }))
                   }
                   placeholder="Add a note about this update"
-                  className="bg-background border-border focus-visible:ring-purple-500 placeholder-muted-foreground text-foreground"
+                  className="bg-background border-border focus-visible:ring-indigo-500 placeholder-muted-foreground text-foreground"
                 />
               </div>
                <Button

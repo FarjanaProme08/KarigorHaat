@@ -14,6 +14,7 @@ import {
 import { CreateOrderSchema } from "@/lib/validation";
 import { batchReserveStock } from "@/lib/inventory.service";
 import { getShippingFee } from "@/lib/constants";
+import { calculatePlatformFee, CommissionTier } from "@/lib/commission";
 
 /**
  * Generate order code in format: SP-YYMMDD-XXXXXX
@@ -68,7 +69,7 @@ export async function POST(request: NextRequest) {
             _id: { $in: regularProductIds },
             isDeleted: false,
             status: "ACTIVE",
-          }).populate("artisan", "firstName lastName")
+          }).populate("artisan", "firstName lastName commissionTier")
         : [];
 
     if (regularProducts.length !== regularItems.length) {
@@ -160,6 +161,9 @@ export async function POST(request: NextRequest) {
     // Build order items with snapshots and calculate totals
     const orderItems = [];
     let itemsTotal = 0;
+    let platformFeeAmount = 0;
+    let artisanNetPayout = 0;
+    const feeRates = new Set<number>();
     const artisanIds = new Set<string>();
 
     // ── Build regular product order items ──
@@ -176,6 +180,15 @@ export async function POST(request: NextRequest) {
       itemsTotal += subtotal;
       artisanIds.add(product.artisan._id.toString());
 
+      const artisanTier: CommissionTier =
+        product.artisan?.commissionTier === "women_subsidized"
+          ? "women_subsidized"
+          : "standard";
+      const feeBreakdown = calculatePlatformFee(subtotal, artisanTier);
+      platformFeeAmount = Math.round((platformFeeAmount + feeBreakdown.feeAmount) * 100) / 100;
+      artisanNetPayout = Math.round((artisanNetPayout + feeBreakdown.netPayout) * 100) / 100;
+      feeRates.add(feeBreakdown.rate);
+
       orderItems.push({
         productId: product._id,
         artisanId: product.artisan._id,
@@ -189,6 +202,13 @@ export async function POST(request: NextRequest) {
         },
       });
     }
+
+    const platformFeeRate =
+      feeRates.size === 1
+        ? Array.from(feeRates)[0]
+        : itemsTotal > 0
+          ? Math.round((platformFeeAmount / itemsTotal) * 10000) / 10000
+          : 0.1;
 
 
 
@@ -342,6 +362,12 @@ export async function POST(request: NextRequest) {
           amount: shippingFee,
           currency: "BDT",
         },
+        ...(platformFeeAmount > 0 && {
+          platformFee: {
+            amount: platformFeeAmount,
+            currency: "BDT",
+          },
+        }),
         ...(discountAmount > 0 && {
           discount: {
             amount: discountAmount,
@@ -353,6 +379,9 @@ export async function POST(request: NextRequest) {
           currency: "BDT",
         },
       },
+      platformFeeRate,
+      platformFeeAmount,
+      artisanNetPayout,
       shippingAddress: validated.shippingAddress,
       ...(couponId && { couponId }),
       ...(couponCode && { couponCode }),

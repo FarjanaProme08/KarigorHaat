@@ -117,10 +117,19 @@ function MarketplaceHero() {
   };
 
   return (
-    <section className="relative bg-linear-to-br from-slate-950 via-indigo-950 to-slate-900 text-white overflow-hidden">
-      {/* Subtle geometric backdrop (no photos) */}
-      <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-indigo-600/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-orange-600/20 blur-3xl" />
+    <section className="relative bg-slate-950 text-white overflow-hidden">
+      {/* Subtle, low-opacity GramBangla Jamdani handloom weaving backdrop */}
+      <div className="pointer-events-none absolute inset-0">
+        <Image
+          src="/images/hero/jamdani-loom-hero.png"
+          alt="GramBangla woman Jamdani handloom weaving craftsmanship"
+          fill
+          priority
+          className="object-cover object-center opacity-25"
+          unoptimized
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-slate-950/90 via-slate-950/80 to-indigo-950/75" />
+      </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="max-w-3xl space-y-6">
@@ -439,8 +448,8 @@ export default function HomePageClient() {
 
           {artisans.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {artisans.slice(0, 3).map((artisan) => (
-                <ArtisanCard key={artisan._id} artisan={artisan} />
+              {artisans.slice(0, 3).map((artisan, idx) => (
+                <ArtisanCard key={artisan._id} artisan={artisan} index={idx} />
               ))}
             </div>
           ) : (

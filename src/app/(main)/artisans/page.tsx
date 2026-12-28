@@ -213,7 +213,7 @@ async function getArtisans(searchParams: Record<string, string | undefined>) {
       .select("firstName lastName artisanMetadata profile.avatar")
       .lean();
 
-    const mappedExtra = extraUsers.map((u: any) => {
+    const mappedExtra = extraUsers.map((u: any, idx: number) => {
       const cats: string[] = u.artisanMetadata?.craftsmanshipCategories || [];
       return {
         _id: u._id.toString(),
@@ -236,6 +236,7 @@ async function getArtisans(searchParams: Record<string, string | undefined>) {
             null,
             cats[0],
             `${u.firstName} ${u.lastName} ${u.artisanMetadata?.displayName || ""}`,
+            portfolioArtisans.length + idx,
           ),
           alt: `${u.firstName} ${u.lastName}`,
         },
@@ -243,7 +244,7 @@ async function getArtisans(searchParams: Record<string, string | undefined>) {
     });
 
     const mergedAll = [
-      ...portfolioArtisans.map((a) => ({
+      ...portfolioArtisans.map((a, idx) => ({
         _id: a._id.toString(),
         artisanUserId: a.artisanId?.toString(),
         slug: a.slug,
@@ -262,6 +263,7 @@ async function getArtisans(searchParams: Record<string, string | undefined>) {
             a.heroImage?.url,
             a.categories?.[0],
             `${a.firstName} ${a.lastName} ${a.displayName}`,
+            idx,
           ),
           alt: a.heroImage?.alt || a.displayName,
         },
@@ -445,8 +447,8 @@ function ArtisansGrid({ artisans }: { artisans: any[] }) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-      {artisans.map((artisan) => (
-        <ArtisanCard key={artisan._id} artisan={artisan} />
+      {artisans.map((artisan, idx) => (
+        <ArtisanCard key={artisan._id} artisan={artisan} index={idx} />
       ))}
     </div>
   );

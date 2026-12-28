@@ -24,12 +24,21 @@ export const ARTISAN_COVER_IMAGES = {
   rafiqul: "/images/artisans/rafiqul-pottery.png",
   shamima: "/images/artisans/shamima-jamdani.png",
   kamrul: "/images/artisans/kamrul-bamboo.png",
+  nakshi: "/images/artisans/nakshi-craft.png",
 } as const;
+
+export const ARTISAN_COVER_LIST = [
+  ARTISAN_COVER_IMAGES.rafiqul,
+  ARTISAN_COVER_IMAGES.shamima,
+  ARTISAN_COVER_IMAGES.kamrul,
+  ARTISAN_COVER_IMAGES.nakshi,
+] as const;
 
 export function resolveArtisanCover(
   url?: string | null,
   category?: string,
   nameOrHeadline?: string,
+  fallbackIndex = 0,
 ): string {
   if (!isInvalidOrPlaceholderImageUrl(url)) {
     return url!.trim();
@@ -47,12 +56,28 @@ export function resolveArtisanCover(
     haystack.includes("jamdani") ||
     haystack.includes("handloom") ||
     haystack.includes("tant") ||
-    haystack.includes("shamima") ||
-    haystack.includes("kantha")
+    haystack.includes("shamima")
   ) {
     return ARTISAN_COVER_IMAGES.shamima;
   }
-  return ARTISAN_COVER_IMAGES.rafiqul;
+  if (
+    haystack.includes("nakshi") ||
+    haystack.includes("kantha") ||
+    haystack.includes("embroid") ||
+    haystack.includes("farjana")
+  ) {
+    return ARTISAN_COVER_IMAGES.nakshi;
+  }
+  if (
+    haystack.includes("pottery") ||
+    haystack.includes("terracotta") ||
+    haystack.includes("clay") ||
+    haystack.includes("rafiqul") ||
+    haystack.includes("matir chhoa")
+  ) {
+    return ARTISAN_COVER_IMAGES.rafiqul;
+  }
+  return ARTISAN_COVER_LIST[fallbackIndex % ARTISAN_COVER_LIST.length];
 }
 
 const BROKEN_IMAGE_HOSTS = [

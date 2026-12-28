@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Star, Clock, Sparkles, MessageSquare, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useSession } from "next-auth/react";
+import { ARTISAN_COVER_LIST, resolveArtisanCover } from "@/lib/media";
 
 interface ArtisanCardProps {
+  index?: number;
   artisan: {
     _id: string;
     slug: string;
@@ -25,28 +28,36 @@ interface ArtisanCardProps {
   };
 }
 
-export default function ArtisanCard({ artisan }: ArtisanCardProps) {
+export default function ArtisanCard({ artisan, index = 0 }: ArtisanCardProps) {
   const initials = `${artisan.firstName?.[0] || "A"}${artisan.lastName?.[0] || ""}`;
   const cardHref = artisan.slug
     ? `/${artisan.slug}`
     : `/products?artisanId=${artisan.artisanUserId || artisan._id}`;
+  const resolvedCover = resolveArtisanCover(
+    artisan.heroImage?.url,
+    artisan.categories?.[0],
+    `${artisan.firstName || ""} ${artisan.lastName || ""} ${artisan.displayName || ""} ${artisan.headline || ""}`,
+    index,
+  );
+  const [coverSrc, setCoverSrc] = useState(resolvedCover);
 
   return (
     <Link
       href={cardHref}
       className="group block bg-card rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-500/50 dark:hover:border-indigo-400/50 transition-all duration-300"
     >
-      {/* Hero Image or Gradient */}
+      {/* Hero Image */}
       <div className="relative h-32 bg-linear-to-br from-indigo-500/20 to-orange-500/20 overflow-hidden">
-        {artisan.heroImage?.url && (
-          <Image
-            src={artisan.heroImage.url}
-            alt={artisan.heroImage.alt || `${artisan.displayName}'s work`}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
-            unoptimized
-          />
-        )}
+        <Image
+          src={coverSrc}
+          alt={artisan.heroImage?.alt || `${artisan.displayName}'s shop cover`}
+          fill
+          onError={() =>
+            setCoverSrc(ARTISAN_COVER_LIST[index % ARTISAN_COVER_LIST.length])
+          }
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
+          unoptimized
+        />
 
         {/* Custom Order Badge */}
         {artisan.isCustomOrderAvailable && (

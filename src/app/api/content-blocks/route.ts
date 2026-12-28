@@ -141,7 +141,7 @@ async function fetchArtisans(config: any) {
 
       return portfolios
         .filter((p: any) => p.artisan?.status === "ACTIVE")
-        .map((p: any) => ({
+        .map((p: any, idx: number) => ({
           _id: p._id,
           slug: p.slug,
           displayName:
@@ -163,6 +163,7 @@ async function fetchArtisans(config: any) {
               p.heroImage?.url,
               p.artisan?.artisanMetadata?.craftsmanshipCategories?.[0],
               `${p.artisan?.firstName} ${p.artisan?.lastName} ${p.artisan?.artisanMetadata?.displayName || ""}`,
+              idx,
             ),
             alt: p.heroImage?.alt || p.artisan?.artisanMetadata?.displayName,
           },
@@ -262,13 +263,14 @@ async function fetchArtisans(config: any) {
     );
 
     const rawArtisans = await PortfolioModel.aggregate(pipeline);
-    return rawArtisans.map((a: any) => ({
+    return rawArtisans.map((a: any, idx: number) => ({
       ...a,
       heroImage: {
         url: resolveArtisanCover(
           a.heroImage?.url,
           a.categories?.[0],
           `${a.firstName} ${a.lastName} ${a.displayName}`,
+          idx,
         ),
         alt: a.heroImage?.alt || a.displayName,
       },

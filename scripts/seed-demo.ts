@@ -577,12 +577,21 @@ async function seedDemoUsers(): Promise<void> {
     for (const legacyUser of legacyUsers) {
       legacyUser.firstName = item.firstName;
       legacyUser.lastName = item.lastName;
+      legacyUser.passwordHash = passwordHash;
+      legacyUser.status = "ACTIVE";
+      legacyUser.isEmailVerified = true;
+      legacyUser.isMobileVerified = true;
+      if (legacyUser.nidInfo) {
+        legacyUser.nidInfo.verificationStatus = "VERIFIED";
+      }
       if (legacyUser.artisanMetadata) {
         legacyUser.artisanMetadata.displayName = item.displayName;
         if (!legacyUser.artisanMetadata.craftsmanshipCategories?.length) {
           legacyUser.artisanMetadata.craftsmanshipCategories = [item.craft];
         }
       }
+      legacyUser.set("shopName", item.displayName, { strict: false });
+      legacyUser.set("coverImage", item.coverImage, { strict: false });
       await legacyUser.save();
 
       await PortfolioModel.updateMany(
@@ -599,6 +608,47 @@ async function seedDemoUsers(): Promise<void> {
         },
       );
     }
+  }
+
+  // Ensure any other active ARTISAN accounts (e.g., Farjana Prome showcase) have password 123456, shopName & unique cover
+  const extraArtisans = await UserModel.find({
+    roles: { $in: ["ARTISAN"] },
+    email: { $nin: Array.from(upsertedUsers.keys()) },
+  });
+  for (const extra of extraArtisans) {
+    const shop = extra.artisanMetadata?.displayName || "Dhaka Heritage Craft Studio";
+    extra.passwordHash = passwordHash;
+    extra.status = "ACTIVE";
+    extra.isEmailVerified = true;
+    extra.isMobileVerified = true;
+    if (!extra.artisanMetadata) {
+      extra.artisanMetadata = {
+        displayName: shop,
+        headline: "Traditional Bangladeshi Nakshi & Handicrafts",
+        craftsmanshipCategories: ["Nakshi Kantha"],
+        isCustomOrderAvailable: true,
+        availabilityStatus: "AVAILABLE",
+        isProfilePublic: true,
+      };
+    } else if (!extra.artisanMetadata.displayName) {
+      extra.artisanMetadata.displayName = shop;
+    }
+    extra.set("shopName", shop, { strict: false });
+    extra.set("coverImage", "/images/artisans/nakshi-craft.png", { strict: false });
+    await extra.save();
+
+    await PortfolioModel.updateMany(
+      { artisan: extra._id },
+      {
+        $set: {
+          title: `${shop} — ${extra.firstName} ${extra.lastName}`,
+          heroImage: {
+            url: "/images/artisans/nakshi-craft.png",
+            alt: `${shop} cover`,
+          },
+        },
+      },
+    );
   }
 }
 

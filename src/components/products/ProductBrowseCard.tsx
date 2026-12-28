@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, Star } from "lucide-react";
+import { MapPin, Star, Ticket } from "lucide-react";
 import { useSession } from "next-auth/react";
 
 interface ProductBrowseCardProps {
@@ -11,6 +11,9 @@ interface ProductBrowseCardProps {
 }
 
 export default function ProductBrowseCard({ product }: ProductBrowseCardProps) {
+  const topCoupon = Array.isArray(product.activeCoupons)
+    ? product.activeCoupons[0]
+    : null;
   const coverImage = product.images?.[0];
   const artisanName =
     product.artisan?.artisanMetadata?.displayName ||
@@ -50,7 +53,7 @@ export default function ProductBrowseCard({ product }: ProductBrowseCardProps) {
 
           {/* Stock Status Badge (for in stock items) */}
           {product.stockQuantity > 0 && (
-            <div className="absolute top-2 left-2">
+            <div className="absolute top-2 left-2 flex flex-col gap-1 items-start">
               <span
                 className={`text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded-sm shadow-xs border ${
                   product.stockQuantity <= 10
@@ -60,6 +63,15 @@ export default function ProductBrowseCard({ product }: ProductBrowseCardProps) {
               >
                 {product.stockQuantity <= 10 ? "Low Stock" : "In Stock"}
               </span>
+              {topCoupon && (
+                <span className="inline-flex items-center gap-1 bg-orange-600 text-white text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded-sm shadow-sm">
+                  <Ticket className="w-3 h-3" />
+                  {topCoupon.code} •{" "}
+                  {topCoupon.type === "PERCENTAGE"
+                    ? `${topCoupon.value}% OFF`
+                    : `৳${topCoupon.value} OFF`}
+                </span>
+              )}
             </div>
           )}
 
@@ -150,7 +162,10 @@ function AddButton({ product }: { product: any }) {
     e.preventDefault(); // Prevent navigation
     e.stopPropagation();
 
-    const coverImage = product.images?.[0];
+    const topCoupon = Array.isArray(product.activeCoupons)
+    ? product.activeCoupons[0]
+    : null;
+  const coverImage = product.images?.[0];
     const artisanName =
       product.artisan?.artisanMetadata?.displayName ||
       `${product.artisan?.firstName} ${product.artisan?.lastName}`;

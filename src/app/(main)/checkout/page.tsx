@@ -71,6 +71,7 @@ export default function CheckoutPage() {
   // Coupon state
   const [couponCode, setCouponCode] = useState("");
   const [couponLoading, setCouponLoading] = useState(false);
+  const [availableCoupons, setAvailableCoupons] = useState<any[]>([]);
   const [appliedCoupon, setAppliedCoupon] = useState<{
     code: string;
     discount: number;
@@ -145,7 +146,7 @@ export default function CheckoutPage() {
   const total = getTotalPrice();
   const shippingFee = getShippingFee(formData.district, total);
   const discount = appliedCoupon?.discount || 0;
-  const grandTotal = total + shippingFee - discount;
+  const grandTotal = Math.max(0, total + shippingFee - discount);
 
   // Phone validation — Bangladesh format
   const validatePhone = (phone: string): boolean => {
@@ -175,8 +176,10 @@ export default function CheckoutPage() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const applyCoupon = async () => {
-    if (!couponCode.trim()) return;
+  const applyCoupon = async (overrideCode?: string) => {
+    const codeToUse = (overrideCode ?? couponCode).trim();
+    if (!codeToUse) return;
+    if (overrideCode) setCouponCode(overrideCode);
     setCouponLoading(true);
     setCouponError("");
     try {
@@ -184,7 +187,7 @@ export default function CheckoutPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          code: couponCode.trim(),
+          code: codeToUse,
           items: items.map((item) => ({
             productId: item.productId,
             quantity: item.quantity,
@@ -209,6 +212,34 @@ export default function CheckoutPage() {
       setCouponLoading(false);
     }
   };
+
+  // Auto-apply ?coupon= passed from cart & fetch available coupons for cart artisans
+  useEffect(() => {
+    if (!mounted || items.length === 0) return;
+
+    const artisanIds = Array.from(
+      new Set(items.map((i) => i.artisanId).filter(Boolean)),
+    );
+    if (artisanIds.length > 0) {
+      fetch(`/api/coupons/public?artisanIds=${artisanIds.join(",")}`, {
+        cache: "no-store",
+      })
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.success && Array.isArray(data.data?.coupons)) {
+            setAvailableCoupons(data.data.coupons);
+          }
+        })
+        .catch(() => {});
+    }
+
+    if (status === "authenticated" && !appliedCoupon) {
+      const paramCode = new URLSearchParams(window.location.search).get("coupon");
+      if (paramCode) {
+        applyCoupon(paramCode.toUpperCase());
+      }
+    }
+  }, [mounted, status, items.length]);
 
   const removeCoupon = () => {
     setAppliedCoupon(null);
@@ -789,12 +820,12 @@ export default function CheckoutPage() {
                               e.key === "Enter" &&
                               (e.preventDefault(), applyCoupon())
                             }
-                            className="font-mono text-sm"
+                            className="font-mono text-sm text-black bg-white placeholder:text-gray-500"
                           />
                           <Button
                             type="button"
                             variant="outline"
-                            onClick={applyCoupon}
+                            onClick={() => applyCoupon()}
                             disabled={couponLoading || !couponCode.trim()}
                             className="shrink-0"
                           >
@@ -807,6 +838,34 @@ export default function CheckoutPage() {
                         </div>
                         {couponError && (
                           <p className="text-xs text-red-500">{couponError}</p>
+                        )}
+                        {availableCoupons.length > 0 && (
+                          <div className="pt-2 space-y-1.5">
+                            <p className="text-xs font-medium text-gray-600">
+                              Available coupons:
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {availableCoupons.map((c) => (
+                                <button
+                                  key={c._id}
+                                  type="button"
+                                  onClick={() => applyCoupon(c.code)}
+                                  className="text-xs px-2 py-1 rounded border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-mono transition-colors"
+                                  title={
+                                    c.minOrderAmount
+                                      ? `Min order ৳${c.minOrderAmount}`
+                                      : undefined
+                                  }
+                                >
+                                  {c.code} (
+                                  {c.type === "PERCENTAGE"
+                                    ? `${c.value}%`
+                                    : `৳${c.value}`}
+                                  )
+                                </button>
+                              ))}
+                            </div>
+                          </div>
                         )}
                       </div>
                     )}

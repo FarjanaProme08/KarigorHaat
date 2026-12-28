@@ -291,7 +291,12 @@ export async function POST(request: NextRequest) {
             if (applies) applicableSubtotal += oi.subtotal.amount;
           }
 
-          if (!coupon.minOrderAmount || itemsTotal >= coupon.minOrderAmount) {
+          const minSpendBase =
+            coupon.scope === "ARTISAN" ? applicableSubtotal : itemsTotal;
+          if (
+            applicableSubtotal > 0 &&
+            (!coupon.minOrderAmount || minSpendBase >= coupon.minOrderAmount)
+          ) {
             if (coupon.type === "PERCENTAGE") {
               discountAmount = Math.round(
                 (applicableSubtotal * coupon.value) / 100,

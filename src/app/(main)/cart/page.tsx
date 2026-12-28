@@ -30,6 +30,7 @@ export default function CartPage() {
   // Coupon preview state
   const [couponCode, setCouponCode] = useState("");
   const [couponLoading, setCouponLoading] = useState(false);
+  const [availableCoupons, setAvailableCoupons] = useState<any[]>([]);
   const [appliedCoupon, setAppliedCoupon] = useState<{
     code: string;
     discount: number;
@@ -37,8 +38,10 @@ export default function CartPage() {
   } | null>(null);
   const [couponError, setCouponError] = useState("");
 
-  const applyCoupon = async () => {
-    if (!couponCode.trim()) return;
+  const applyCoupon = async (overrideCode?: string) => {
+    const codeToUse = (overrideCode ?? couponCode).trim();
+    if (!codeToUse) return;
+    if (overrideCode) setCouponCode(overrideCode);
     setCouponLoading(true);
     setCouponError("");
     try {
@@ -46,7 +49,7 @@ export default function CartPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          code: couponCode.trim(),
+          code: codeToUse,
           items: items.map((item) => ({
             productId: item.productId,
             quantity: item.quantity,
@@ -79,6 +82,27 @@ export default function CartPage() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (!items.length) {
+      setAvailableCoupons([]);
+      return;
+    }
+    const artisanIds = Array.from(
+      new Set(items.map((i) => i.artisanId).filter(Boolean)),
+    );
+    if (!artisanIds.length) return;
+    fetch(`/api/coupons/public?artisanIds=${artisanIds.join(",")}`, {
+      cache: "no-store",
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.data?.coupons)) {
+          setAvailableCoupons(data.data.coupons);
+        }
+      })
+      .catch(() => {});
+  }, [items]);
 
   if (!mounted) {
     return (
@@ -307,11 +331,11 @@ export default function CartPage() {
                             e.key === "Enter" &&
                             (e.preventDefault(), applyCoupon())
                           }
-                          className="font-mono text-sm"
+                          className="font-mono text-sm text-black bg-white placeholder:text-gray-500"
                         />
                         <Button
                           variant="outline"
-                          onClick={applyCoupon}
+                          onClick={() => applyCoupon()}
                           disabled={couponLoading || !couponCode.trim()}
                           className="shrink-0"
                         >
@@ -324,6 +348,34 @@ export default function CartPage() {
                       </div>
                       {couponError && (
                         <p className="text-xs text-red-500">{couponError}</p>
+                      )}
+                      {availableCoupons.length > 0 && (
+                        <div className="pt-2 space-y-1.5">
+                          <p className="text-xs font-medium text-gray-600">
+                            Available coupons for your cart:
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {availableCoupons.map((c) => (
+                              <button
+                                key={c._id}
+                                type="button"
+                                onClick={() => applyCoupon(c.code)}
+                                className="text-xs px-2 py-1 rounded border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-mono transition-colors"
+                                title={
+                                  c.minOrderAmount
+                                    ? `Min order ৳${c.minOrderAmount}`
+                                    : undefined
+                                }
+                              >
+                                {c.code} (
+                                {c.type === "PERCENTAGE"
+                                  ? `${c.value}%`
+                                  : `৳${c.value}`}
+                                )
+                              </button>
+                            ))}
+                          </div>
+                        </div>
                       )}
                     </div>
                   )}

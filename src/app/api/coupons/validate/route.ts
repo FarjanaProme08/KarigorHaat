@@ -112,17 +112,19 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Check minimum order amount (against full subtotal)
-    if (coupon.minOrderAmount && fullSubtotal < coupon.minOrderAmount) {
+    if (applicableSubtotal === 0) {
       return errorResponse(
-        `Minimum order amount of ৳${coupon.minOrderAmount.toLocaleString()} required`,
+        "This coupon does not apply to any items in your cart",
         400,
       );
     }
 
-    if (applicableSubtotal === 0) {
+    // Check minimum order amount (against artisan subtotal for ARTISAN coupons)
+    const minSpendBase =
+      coupon.scope === "ARTISAN" ? applicableSubtotal : fullSubtotal;
+    if (coupon.minOrderAmount && minSpendBase < coupon.minOrderAmount) {
       return errorResponse(
-        "This coupon does not apply to any items in your cart",
+        `Minimum order amount of ৳${coupon.minOrderAmount.toLocaleString()}${coupon.scope === "ARTISAN" ? " from this artisan" : ""} required`,
         400,
       );
     }
@@ -157,6 +159,9 @@ export async function POST(request: NextRequest) {
           : "Coupon is valid but no discount applies to your cart",
     });
   } catch (error: any) {
+    if (error?.message === "Unauthorized") {
+      return errorResponse("Please log in to apply a coupon", 401);
+    }
     console.error("Coupon validation error:", error);
     if (error.name === "ZodError") {
       return errorResponse("Validation error", 400, error.errors);

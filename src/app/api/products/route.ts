@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { dbConnect } from "@/lib/db";
 import { ProductModel } from "@/model/Product";
 import { UserModel } from "@/model/User";
+import { attachActiveCouponsToProducts } from "@/lib/coupon-helpers";
 import {
   errorResponse,
   successResponse,
@@ -129,7 +130,7 @@ export async function GET(request: NextRequest) {
     else if (sortParam === "price_high") sortOption = { "price.amount": -1 };
     else if (sortParam === "best_selling") sortOption = { soldQuantity: -1 };
 
-    const [products, totalFiltered] = await Promise.all([
+    const [rawProducts, totalFiltered] = await Promise.all([
       ProductModel.find(filter)
         .populate(
           "artisan",
@@ -141,6 +142,8 @@ export async function GET(request: NextRequest) {
         .lean(),
       ProductModel.countDocuments(filter),
     ]);
+
+    const products = await attachActiveCouponsToProducts(rawProducts as any[]);
 
     return successResponse({
       products,

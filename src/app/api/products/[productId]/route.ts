@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { dbConnect } from "@/lib/db";
 import { ProductModel } from "@/model/Product";
 import { PortfolioModel } from "@/model/Portfolio";
+import { attachActiveCouponsToProducts } from "@/lib/coupon-helpers";
 import {
     errorResponse,
     successResponse,
@@ -54,7 +55,9 @@ export async function GET(
             product.artisan.portfolioSlug = portfolio.slug;
         }
 
-        return successResponse(product);
+        const [enrichedProduct] = await attachActiveCouponsToProducts([product]);
+
+        return successResponse(enrichedProduct);
     } catch (error: any) {
         console.error("Product fetch error:", error);
         return errorResponse(error.message || "Failed to fetch product", 500);

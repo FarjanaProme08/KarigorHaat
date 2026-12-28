@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, Package, Star, ArrowLeft, ShoppingCart, MessageSquare } from "lucide-react";
+import { MapPin, Package, Star, ArrowLeft, ShoppingCart, MessageSquare, Ticket, Copy } from "lucide-react";
 import { useSession } from "next-auth/react";
 import ProductImageGallery from "@/components/products/ProductImageGallery";
 import ProductBrowseCard from "@/components/products/ProductBrowseCard";
@@ -21,6 +21,7 @@ export default function ProductDetailPage() {
   const params = useParams();
   const router = useRouter();
   const [product, setProduct] = useState<any>(null);
+  const [liveCoupons, setLiveCoupons] = useState<any[]>([]);
   const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -39,6 +40,23 @@ export default function ProductDetailPage() {
 
         if (data.success) {
           setProduct(data.data);
+          setLiveCoupons(data.data.activeCoupons || []);
+
+          // Live coupon sync for artisan/product
+          const artisanId = data.data.artisan?._id;
+          if (artisanId) {
+            fetch(
+              `/api/coupons/public?artisanId=${artisanId}&productId=${data.data._id}&category=${encodeURIComponent(data.data.category || "")}`,
+              { cache: "no-store" },
+            )
+              .then((r) => r.json())
+              .then((cJson) => {
+                if (cJson.success && Array.isArray(cJson.data?.coupons)) {
+                  setLiveCoupons(cJson.data.coupons);
+                }
+              })
+              .catch(() => {});
+          }
 
           // Track the product view
           trackEvent({
@@ -89,6 +107,26 @@ export default function ProductDetailPage() {
 
     fetchProductData();
   }, [params.productId, router]);
+
+  // Refresh active coupons when returning to tab so artisan edits appear live
+  useEffect(() => {
+    if (!product?._id || !product?.artisan?._id) return;
+    const refreshCoupons = () => {
+      fetch(
+        `/api/coupons/public?artisanId=${product.artisan._id}&productId=${product._id}&category=${encodeURIComponent(product.category || "")}`,
+        { cache: "no-store" },
+      )
+        .then((r) => r.json())
+        .then((cJson) => {
+          if (cJson.success && Array.isArray(cJson.data?.coupons)) {
+            setLiveCoupons(cJson.data.coupons);
+          }
+        })
+        .catch(() => {});
+    };
+    window.addEventListener("focus", refreshCoupons);
+    return () => window.removeEventListener("focus", refreshCoupons);
+  }, [product?._id, product?.artisan?._id, product?.category]);
 
   const handleAddToCart = () => {
     if (!product) return;
@@ -213,6 +251,66 @@ export default function ProductDetailPage() {
               </p>
               <p className="text-sm text-muted-foreground">{product.price.currency}</p>
             </div>
+
+            {/* Active Artisan Coupons */}
+            {liveCoupons.length > 0 && (
+              <div className="rounded-xl border border-orange-200 dark:border-orange-500/30 bg-orange-50/70 dark:bg-orange-950/20 p-4 space-y-3">
+                <div className="flex items-center gap-2 text-sm font-semibold text-orange-800 dark:text-orange-300">
+                  <Ticket className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+                  Available Artisan Coupons ({liveCoupons.length})
+                </div>
+                <div className="space-y-2">
+                  {liveCoupons.map((coupon) => (
+                    <div
+                      key={coupon._id}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg bg-white dark:bg-card border border-orange-200/80 dark:border-border px-3 py-2.5"
+                    >
+                      <div className="space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono font-bold text-sm text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-700">
+                            {coupon.code}
+                          </span>
+                          <span className="text-sm font-semibold text-slate-900 dark:text-white">
+                            {coupon.type === "PERCENTAGE"
+                              ? `${coupon.value}% OFF`
+                              : `৳${coupon.value} OFF`}
+                            {coupon.maxDiscount ? ` (up to ৳${coupon.maxDiscount.toLocaleString()})` : ""}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-slate-600 dark:text-muted-foreground">
+                          <span>
+                            {coupon.minOrderAmount
+                              ? `Min spend ৳${coupon.minOrderAmount.toLocaleString()}`
+                              : "No min spend"}
+                          </span>
+                          <span>
+                            Expires {new Date(coupon.validUntil).toLocaleDateString()}
+                          </span>
+                          <span>
+                            {coupon.remainingUses !== null
+                              ? `${coupon.remainingUses} uses left`
+                              : "Unlimited uses"}
+                          </span>
+                        </div>
+                      </div>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="shrink-0 text-xs border-indigo-200 text-indigo-700 hover:bg-indigo-50"
+                        onClick={() => {
+                          navigator.clipboard.writeText(coupon.code);
+                          toast.success(`Copied coupon ${coupon.code}`);
+                        }}
+                      >
+                        <Copy className="w-3.5 h-3.5 mr-1" />
+                        Copy
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Stock Status */}
             <div className="flex items-center gap-2">

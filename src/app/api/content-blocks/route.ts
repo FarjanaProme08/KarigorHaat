@@ -5,6 +5,7 @@ import { ProductModel } from "@/model/Product";
 import { UserModel } from "@/model/User";
 import { PortfolioModel } from "@/model/Portfolio";
 import { errorResponse, successResponse } from "@/lib/api-utils";
+import { attachActiveCouponsToProducts } from "@/lib/coupon-helpers";
 
 /**
  * GET /api/content-blocks?page=homepage
@@ -67,7 +68,7 @@ async function fetchProducts(config: any) {
 
     // If manually curated product IDs are provided
     if (config?.productIds?.length) {
-      return await ProductModel.find({
+      const items = await ProductModel.find({
         _id: { $in: config.productIds },
         status: "ACTIVE",
         isDeleted: false,
@@ -75,6 +76,7 @@ async function fetchProducts(config: any) {
         .populate("artisan", "firstName lastName artisanMetadata.displayName")
         .limit(limit)
         .lean();
+      return await attachActiveCouponsToProducts(items as any[]);
     }
 
     // Query-based filtering
@@ -107,11 +109,12 @@ async function fetchProducts(config: any) {
         sort = { createdAt: -1 };
     }
 
-    return await ProductModel.find(query)
+    const items = await ProductModel.find(query)
       .populate("artisan", "firstName lastName artisanMetadata.displayName")
       .sort(sort)
       .limit(limit)
       .lean();
+    return await attachActiveCouponsToProducts(items as any[]);
   } catch (error) {
     console.error("fetchProducts error:", error);
     return [];

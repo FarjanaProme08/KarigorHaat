@@ -126,6 +126,7 @@ export interface IUser {
   // Commission
   commissionTier?: "standard" | "women_subsidized";
   isVerifiedWomanArtisan?: boolean;
+  payoutAccountName?: string;
 
   // Presence
   lastSeen?: Date;
@@ -173,6 +174,7 @@ const UserSchema = new Schema<IUser>(
       default: "standard",
     },
     isVerifiedWomanArtisan: { type: Boolean, default: false },
+    payoutAccountName: { type: String, trim: true },
     lastSeen: Date,
   },
   { timestamps: true },

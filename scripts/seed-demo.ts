@@ -3,6 +3,7 @@ import path from "node:path";
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { UserModel, type IUser } from "../src/model/User";
+import { PortfolioModel } from "../src/model/Portfolio";
 
 // Load environment variables from .env.local first, then .env
 config({ path: path.resolve(process.cwd(), ".env.local") });
@@ -219,6 +220,54 @@ async function seedDemoUsers(): Promise<void> {
         isProfilePublic: true,
       },
     },
+    {
+      firstName: "Kamrul",
+      lastName: "Hasan",
+      email: "karigorhaatbuyer+artisan3@gmail.com",
+      mobile: toBdE164("01700000005"),
+      roles: ["ARTISAN"],
+      status: "ACTIVE",
+      isEmailVerified: true,
+      isMobileVerified: true,
+      isBlocked: false,
+      commissionTier: "standard",
+      isVerifiedWomanArtisan: false,
+      nidInfo: {
+        nidNumber: "1987000000005",
+        verificationStatus: "VERIFIED",
+        verifiedAt: now,
+      },
+      mfsAccounts: [
+        {
+          provider: "BKASH",
+          accountNumberMasked: "017****0005",
+          isPrimary: true,
+          verificationStatus: "VERIFIED",
+        },
+      ],
+      profile: {
+        gender: "MALE",
+        bio: "Traditional bamboo and cane basketry craftsman from Sylhet.",
+        languages: ["BN", "EN"],
+        primaryAddress: {
+          label: "Workshop",
+          line1: "Balaganj Craft Para",
+          city: "Sylhet",
+          district: "Sylhet",
+          postalCode: "3100",
+          country: "Bangladesh",
+        },
+      },
+      artisanMetadata: {
+        displayName: "Sylhet Bamboo & Cane Craft",
+        headline: "Handwoven bamboo baskets, mats & cane home decor",
+        craftsmanshipCategories: ["Bamboo & Cane Craft"],
+        yearsOfExperience: 10,
+        isCustomOrderAvailable: true,
+        availabilityStatus: "AVAILABLE",
+        isProfilePublic: true,
+      },
+    },
   ];
 
   for (const account of demoUsers) {
@@ -237,6 +286,63 @@ async function seedDemoUsers(): Promise<void> {
     console.log(
       `Upserted ${doc.roles.join(",")} | ${doc.email} | ${doc.mobile} (id: ${doc._id})`,
     );
+  }
+
+  // Normalize any legacy seeded artisan names in existing MongoDB records
+  const legacyReplacements = [
+    {
+      pattern: /istiak/i,
+      firstName: "Rafiqul",
+      lastName: "Islam",
+      displayName: "Rafiqul Islam - Pottery & Terracotta",
+      craft: "Pottery & Terracotta",
+    },
+    {
+      pattern: /jotee|joy/i,
+      firstName: "Shamima",
+      lastName: "Akter",
+      displayName: "Shamima Akter - Jamdani & Handloom",
+      craft: "Jamdani & Handloom",
+    },
+    {
+      pattern: /sabid/i,
+      firstName: "Kamrul",
+      lastName: "Hasan",
+      displayName: "Kamrul Hasan - Bamboo & Cane Craft",
+      craft: "Bamboo & Cane Craft",
+    },
+  ];
+
+  for (const item of legacyReplacements) {
+    const legacyUsers = await UserModel.find({
+      $or: [
+        { firstName: item.pattern },
+        { lastName: item.pattern },
+        { "artisanMetadata.displayName": item.pattern },
+      ],
+    });
+
+    for (const legacyUser of legacyUsers) {
+      legacyUser.firstName = item.firstName;
+      legacyUser.lastName = item.lastName;
+      if (legacyUser.artisanMetadata) {
+        legacyUser.artisanMetadata.displayName = item.displayName;
+        if (!legacyUser.artisanMetadata.craftsmanshipCategories?.length) {
+          legacyUser.artisanMetadata.craftsmanshipCategories = [item.craft];
+        }
+      }
+      await legacyUser.save();
+
+      await PortfolioModel.updateMany(
+        { artisan: legacyUser._id },
+        {
+          $set: {
+            title: item.displayName,
+            metaTitle: `${item.firstName} ${item.lastName} - Artisan Portfolio`,
+          },
+        },
+      );
+    }
   }
 }
 

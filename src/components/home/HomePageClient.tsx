@@ -9,6 +9,7 @@ import PromoBanner from "@/components/home/PromoBanner";
 import HTMLBlock from "@/components/home/HTMLBlock";
 import HomePopup from "@/components/home/HomePopup";
 import StaticSections from "@/components/home/StaticSections";
+import FairFeeSection from "@/components/home/FairFeeSection";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -129,6 +130,7 @@ export default function HomePageClient() {
     <div className="min-h-screen bg-background text-foreground">
         <DefaultHero />
         <StaticSections />
+        <FairFeeSection />
       </div>
     );
   }
@@ -149,6 +151,9 @@ export default function HomePageClient() {
       {contentBlocks.map((block) => (
         <BlockRenderer key={block._id} block={block} />
       ))}
+
+      {/* Women's Empowerment & Fair Fee Structure */}
+      <FairFeeSection />
 
       {/* Popup - rendered last */}
       {popupBlock && <BlockRenderer block={popupBlock} />}

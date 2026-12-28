@@ -200,7 +200,7 @@ function RequirementField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={3}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-sm bg-gray-50 focus:bg-white placeholder:text-gray-400"
+          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-sm text-black focus:text-black bg-gray-50 focus:bg-white placeholder:text-gray-500"
           placeholder="Type your answer here..."
         />
       )}
@@ -232,7 +232,7 @@ function RequirementField({
                 onChange={() => onChange(option)}
                 className="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-gray-300"
               />
-              <span className="text-sm text-gray-700">{option}</span>
+              <span className="text-sm text-black">{option}</span>
             </label>
           ))}
         </div>
@@ -661,7 +661,7 @@ function CreateCustomOrderForm() {
                     value={additionalNotes}
                     onChange={(e) => setAdditionalNotes(e.target.value)}
                     rows={3}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-sm bg-gray-50 focus:bg-white placeholder:text-gray-400"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-sm text-black focus:text-black bg-gray-50 focus:bg-white placeholder:text-gray-500"
                     placeholder="Any additional information for the artisan..."
                   />
                 </div>
@@ -773,7 +773,7 @@ function CreateCustomOrderForm() {
                   id="title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm text-black focus:text-black bg-gray-50 focus:bg-white placeholder:text-gray-500"
                   placeholder="e.g., Custom Handwoven Wall Tapestry"
                   required
                 />
@@ -788,7 +788,7 @@ function CreateCustomOrderForm() {
                   id="category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm text-black focus:text-black bg-gray-50 focus:bg-white placeholder:text-gray-500"
                 >
                   <option value="">Select a category</option>
                   {categories.map((cat) => (
@@ -810,7 +810,7 @@ function CreateCustomOrderForm() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   rows={6}
-                  className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-sm bg-gray-50 focus:bg-white placeholder:text-gray-400"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none text-sm text-black focus:text-black bg-gray-50 focus:bg-white placeholder:text-gray-500"
                   placeholder="Describe exactly what you need: size, colors, patterns, materials, intended use, etc. (minimum 50 characters)"
                   required
                 />
@@ -859,17 +859,17 @@ function CreateCustomOrderForm() {
                     onChange={(e) => setBudgetMin(e.target.value)}
                     min="0"
                     step="100"
-                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm bg-gray-50 focus:bg-white"
+                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-black focus:text-black bg-gray-50 focus:bg-white placeholder:text-gray-500"
                     placeholder="Min (৳)"
                   />
-                  <span className="text-gray-300">—</span>
+                  <span className="text-gray-400">—</span>
                   <input
                     type="number"
                     value={budgetMax}
                     onChange={(e) => setBudgetMax(e.target.value)}
                     min="0"
                     step="100"
-                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm bg-gray-50 focus:bg-white"
+                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-black focus:text-black bg-gray-50 focus:bg-white placeholder:text-gray-500"
                     placeholder="Max (৳)"
                   />
                 </div>
@@ -886,7 +886,7 @@ function CreateCustomOrderForm() {
                   value={desiredDeliveryDate}
                   onChange={(e) => setDesiredDeliveryDate(e.target.value)}
                   min={new Date().toISOString().split("T")[0]}
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-black focus:text-black bg-gray-50 focus:bg-white scheme-light"
                 />
               </div>
             </div>

@@ -103,6 +103,11 @@ export interface IOrder {
     grandTotal: Money;
   };
 
+  grossAmount?: number;
+  appliedFeeRate?: number;
+  platformFeeAmount?: number;
+  netArtisanPayout?: number;
+
   shippingAddress: Address;
 
   paymentIds?: Types.ObjectId[];
@@ -159,6 +164,10 @@ const OrderSchema = new Schema<IOrder>(
       discount: MoneySchema,
       grandTotal: { type: MoneySchema, required: true },
     },
+    grossAmount: { type: Number },
+    appliedFeeRate: { type: Number },
+    platformFeeAmount: { type: Number },
+    netArtisanPayout: { type: Number },
     shippingAddress: { type: AddressSchema, required: true },
     paymentIds: [{ type: Schema.Types.ObjectId, ref: "Payment" }],
     shipmentIds: [{ type: Schema.Types.ObjectId, ref: "Shipment" }],

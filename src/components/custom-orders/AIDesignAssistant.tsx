@@ -201,7 +201,7 @@ export default function AIDesignAssistant({
                     }
                   }}
                   rows={4}
-                  className="w-full px-4 py-3 border border-purple-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all resize-none"
+                  className="w-full px-4 py-3 border border-purple-300 rounded-lg bg-white text-black focus:text-black placeholder:text-gray-500 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all resize-none"
                   placeholder="e.g., A traditional Bengali Nakshi Kantha with colorful floral patterns and geometric designs"
                   disabled={isGenerating}
                 />

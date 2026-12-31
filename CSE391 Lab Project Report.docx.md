@@ -1,6 +1,6 @@
 ![][image1]
 
-**CSE471: System Analysis and Design**  
+**CSE391: System Analysis and Design**  
 **Project Report**  
 **Project Title:** Project Title Here
 
